@@ -153,6 +153,21 @@ export const summary =
 
 export const experience: TimelineEntry[] = [
   {
+    id: "cuatrodia",
+    title: "Artificial Intelligence Engineer Intern",
+    org: "Cuatrodia Creative Circle",
+    location: "Indonesia",
+    kind: "work",
+    start: "2026-11",
+    end: "present",
+    display: "Nov 2026 to Present",
+    bullets: [
+      "Build AI software that automates workflows across the company's divisions.",
+      "Developed a web-based image enhancer that connects to several AI providers and is driven by a browser extension, plus an Electron desktop application for design and motion assets.",
+      "Built a Python file converter and a video transcriber that identifies speakers and drafts minutes of meeting (MoM) on local AI models. Combined these tools in one internal application; currently building a generative AI video web application.",
+    ],
+  },
+  {
     id: "rhetoric-academy",
     title: "Social Media Specialist (Part-Time)",
     org: "Rhetoric Academy",

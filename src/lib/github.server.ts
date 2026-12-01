@@ -147,7 +147,7 @@ async function fetchGitHubRepos(): Promise<Repo[]> {
  * on GitHub is added by the fetch, which is the point of the layer.
  */
 function mergeWithFallback(live: Repo[]): Repo[] {
-  if (live.length === 0) return [...repoFallback].sort(byLatestPush);
+  if (live.length === 0) return repoFallback.toSorted(byLatestPush);
 
   const seen = new Set(live.map((repo) => repo.name));
   const curatedMissing = repoFallback.filter((repo) => !seen.has(repo.name));
