@@ -304,12 +304,6 @@ export function buildWorkRows(projects: Project[]): WorkRow[] {
   return [...rows, contentRow];
 }
 
-/**
- * The curated list on its own. Server callers that can reach GitHub use
- * `getWorkRows()` from `lib/work.server.ts`, which adds the repository records.
- */
-export const workRows: WorkRow[] = buildWorkRows(projectList);
-
 // Re-exported so server callers keep a single import for this list. Client
 // Components must import it from work-filters instead, which is why that module
 // exists.
@@ -318,17 +312,6 @@ export { isWorkFilter, WORK_FILTERS, type WorkFilter };
 /* ------------------------------------------------------------------ *
  * Lookups                                                             *
  * ------------------------------------------------------------------ */
-
-export function getProject(slug: string): Project | undefined {
-  return projectList.find((project) => project.slug === slug);
-}
-
-export function getNextProject(slug: string): Project {
-  const index = projectList.findIndex((project) => project.slug === slug);
-  const next = index === -1 ? undefined : projectList[(index + 1) % projectList.length];
-  // projectList is non-empty, so this cannot be undefined in practice.
-  return next ?? (projectList[0] as Project);
-}
 
 export function getFeaturedWriting(): WritingItem | undefined {
   return writingList.find((item) => item.featured);

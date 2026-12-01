@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 /**
- * Spec 6: /work, /content, /writing, /about, and /contact redirect to the
- * matching anchor on the one long Home page.
+ * Spec 6: /work, /content, /writing, and /contact redirect to the matching
+ * anchor on the one long Home page. /about is the exception: the About section
+ * was folded into /cv, so that redirect targets the page rather than an anchor
+ * that no longer exists.
  *
  * Note on hashes: verify each redirect by hand after deploying. A hash-only
  * redirect that lands at the top of the page looks identical to a broken link
@@ -77,7 +79,7 @@ const nextConfig: NextConfig = {
       { source: "/work", destination: "/#all", permanent: true },
       { source: "/content", destination: "/#content", permanent: true },
       { source: "/writing", destination: "/#writing", permanent: true },
-      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/about", destination: "/cv", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },
     ];
   },
