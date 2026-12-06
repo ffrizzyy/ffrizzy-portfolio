@@ -26,7 +26,7 @@ export function LogoStage() {
         theme={dark ? "dark" : "light"}
         color={dark ? "#e8ecff" : "#1d2eb8"}
         glowColor={dark ? "#7c8dff" : "#4a5cf0"}
-        scale={0.62}
+        scale={0.5}
         intensity={1}
         glow={1}
         thickness={1.5}

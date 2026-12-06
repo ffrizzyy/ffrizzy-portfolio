@@ -1,17 +1,15 @@
 import { Fragment } from "react";
-import { siFigma, siGo, siPython } from "simple-icons";
 
+import { HeroCard } from "@/components/home/HeroCard";
 import { HeroIntro } from "@/components/home/HeroIntro";
-import { HeroPortrait } from "@/components/home/HeroPortrait";
 import { Icon } from "@/components/shared/Icon";
 import { Magnetic } from "@/components/shared/Magnetic";
-import { Sticker } from "@/components/shared/decor";
 import { CvLink } from "@/components/shared/TrackedLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { LAYOUT, SITE } from "@/lib/constants";
 
 /**
- * Spec 4.1 hero. Text in columns 1 to 7, the taped portrait and stickers in
+ * Spec 4.1 hero. Text in columns 1 to 7, the flippable metal portrait card in
  * columns 8 to 12. Three text elements only: headline, subtext, CTAs. Nothing
  * else is allowed here, so there is deliberately no tagline, trust strip, or
  * scroll cue.
@@ -19,25 +17,10 @@ import { LAYOUT, SITE } from "@/lib/constants";
  * Motion: the entrance is a GSAP timeline in HeroIntro (see the note there for
  * why it is the one JS-driven sequence on the page). Every moving part carries a
  * `data-hero` hook, so this file stays a Server Component and the timeline is a
- * client leaf that only ever touches the DOM it was scoped to. The sticker delays
- * are timed to land after the last word rather than over it.
+ * client leaf that only ever touches the DOM it was scoped to.
  *
- * Sticker note: spec 4.1 names Python, Go, Tableau, and Figma. Tableau has no
- * entry in simple-icons 16, and spec 1.1 says to drop a missing brand rather
- * than hand-draw it, so three stickers ship instead of four.
- */
-const STICKERS = [
-  { key: "python", name: "Python", path: siPython.path, className: "-left-5 top-6", spin: -7, delay: 1.12 },
-  { key: "go", name: "Go", path: siGo.path, className: "-right-6 top-24", spin: 6, delay: 1.24 },
-  { key: "figma", name: "Figma", path: siFigma.path, className: "-left-6 bottom-16", spin: 5, delay: 1.36 },
-];
-
-/**
- * The headline as words, because the entrance moves them one at a time. Text
- * content is identical to the plain sentence, spaces included, so copying the
- * heading and reading it with a screen reader are both unaffected. Only "tell the
- * story." is marked; the full stop rides inside the last word so the bar closes
- * on the sentence rather than leaving a stripe of paper before the period.
+ * The portrait side is the flippable metal card (HeroCard): portrait on the
+ * front, a short bio on the back.
  */
 const HEADLINE: { text: string; marked?: boolean }[] = [
   { text: "I" },
@@ -139,22 +122,8 @@ export function Hero() {
         <div data-hero="portrait" className="relative md:col-span-5">
           <div className="relative mx-auto max-w-sm md:ml-auto md:mr-0">
             <div data-hero="photo">
-              <HeroPortrait />
+              <HeroCard />
             </div>
-
-            {STICKERS.map((sticker) => (
-              <Sticker
-                key={sticker.key}
-                label={sticker.name}
-                spin={sticker.spin}
-                delay={sticker.delay}
-                className={`absolute hidden sm:grid ${sticker.className}`}
-              >
-                <svg viewBox="0 0 24 24" className="size-6 fill-ink" aria-hidden>
-                  <path d={sticker.path} />
-                </svg>
-              </Sticker>
-            ))}
           </div>
         </div>
       </HeroIntro>

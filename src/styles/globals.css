@@ -808,6 +808,94 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
 }
 
 /* ------------------------------------------------------------------ *
+ * Hero flip. Two ReflectiveCard faces share one 3D shell: portrait on  *
+ * the front, bio on the back. The button is the whole card.           *
+ * ------------------------------------------------------------------ */
+.hero-flip {
+  position: relative;
+  width: 100%;
+  perspective: 1600px;
+}
+
+.hero-flip__button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-flip__button:focus-visible {
+  border-radius: 4px;
+  outline: 3px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.hero-flip__inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+  transition: transform 780ms cubic-bezier(0.3, 0.7, 0.18, 1);
+  will-change: transform;
+}
+
+.hero-flip.is-flipped .hero-flip__inner {
+  transform: rotateY(180deg);
+}
+
+.hero-flip__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hero-flip__face > .reflective-card {
+  height: 100%;
+}
+
+.hero-flip__face--back {
+  transform: rotateY(180deg);
+}
+
+.hero-flip__badge {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  pointer-events: none;
+  transition: transform 200ms ease;
+}
+
+.hero-flip__button:hover .hero-flip__badge {
+  transform: rotate(-20deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flip__inner {
+    transition: none;
+  }
+
+  .hero-flip__button:hover .hero-flip__badge {
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
  * LogoLoop. React Bits tool rails; theme colors come from the page.  *
  * ------------------------------------------------------------------ */
 .logoloop {

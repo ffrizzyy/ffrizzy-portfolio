@@ -19,14 +19,44 @@ import { formatMonthYear } from "@/lib/utils";
  * a RAG system with citations, a local model pipeline). Every card links to its
  * case study and, where one exists, to the deployment. The full public list
  * stays below in Open source, minus the six already shown.
+ *
+ * Covers: live apps use a screenshot of the deployed page; offline tools use
+ * their own mark, centred on the plate. A card with neither falls back to an
+ * initials plate rather than a fabricated image.
  */
-const SELECTED: { name: string; title: string; kicker: string }[] = [
-  { name: "djournl", title: "Djournl", kicker: "AI journaling app" },
+const SELECTED: {
+  name: string;
+  title: string;
+  kicker: string;
+  cover?: string;
+  logo?: string;
+}[] = [
+  {
+    name: "djournl",
+    title: "Djournl",
+    kicker: "AI journaling app",
+    cover: "/images/shots/djournl-live.webp",
+  },
   { name: "prepo", title: "Prepo", kicker: "AI meeting agent" },
-  { name: "aim-with-purpose", title: "Aim with Purpose", kicker: "Local media downloader" },
-  { name: "khaleev", title: "Khaleev", kicker: "RAG with citations" },
-  { name: "pantrified", title: "Pantrified", kicker: "AI meal planner" },
-  { name: "ayo-sudoku", title: "Ayo Sudoku", kicker: "Offline game PWA" },
+  {
+    name: "aim-with-purpose",
+    title: "Aim with Purpose",
+    kicker: "Local media downloader",
+    logo: "/images/logos/aim-with-purpose.svg",
+  },
+  {
+    name: "khaleev",
+    title: "Khaleev",
+    kicker: "RAG with citations",
+    logo: "/images/logos/khaleev-mark.png",
+  },
+  { name: "kerinci-lang", title: "KerinciLang", kicker: "Programming language" },
+  {
+    name: "ayo-sudoku",
+    title: "Ayo Sudoku",
+    kicker: "Offline game PWA",
+    cover: "/images/shots/ayo-sudoku.webp",
+  },
 ];
 
 const initialsOf = (title: string) =>
@@ -74,8 +104,8 @@ export async function WorkSection() {
         </p>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {selected.map(({ name, title, kicker, repo }, index) => {
-            const cover = coverFor(repo.projectSlug);
+          {selected.map(({ name, title, kicker, cover: itemCover, logo, repo }, index) => {
+            const cover = itemCover ?? coverFor(repo.projectSlug);
             const caseHref = repo.projectSlug ? `/work/${repo.projectSlug}` : undefined;
 
             return (
@@ -96,9 +126,27 @@ export async function WorkSection() {
                         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                         className="transition-transform duration-300 ease-zine group-hover:scale-[1.03]"
                       />
+                    ) : logo ? (
+                      <span className="flex h-full flex-col justify-between p-4">
+                        <span className="num self-end text-[0.6rem] uppercase tracking-[0.16em] text-ink-muted">
+                          {String(index + 1).padStart(2, "0")} / Selected
+                        </span>
+                        <span className="flex flex-1 items-center justify-center">
+                          {/* The tool's own mark, not a fabricated screenshot. */}
+                          <img
+                            src={logo}
+                            alt=""
+                            loading="lazy"
+                            className="max-h-24 w-auto max-w-[14rem] object-contain"
+                          />
+                        </span>
+                        <span className="num truncate text-[0.6rem] uppercase tracking-[0.14em] text-ink-muted">
+                          {repo.topics.slice(0, 3).join(" / ") || repo.language}
+                        </span>
+                      </span>
                     ) : (
                       <span className="flex h-full flex-col justify-between p-4">
-                        <span className="num text-[0.6rem] uppercase tracking-[0.16em] text-ink-muted">
+                        <span className="num self-end text-[0.6rem] uppercase tracking-[0.16em] text-ink-muted">
                           {String(index + 1).padStart(2, "0")} / Selected
                         </span>
                         <span
