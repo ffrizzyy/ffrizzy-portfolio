@@ -167,7 +167,7 @@ export function Hero() {
                     <div className="relative h-full w-full">
                       <CoverImage
                         src="/images/portrait.webp"
-                        alt="Placeholder card standing in for the portrait of Muhammad Farrel Al-Wafi Frizzy"
+                        alt="Muhammad Farrel Al-Wafi Frizzy outdoors in a black tee and clear glasses"
                         sizes="(min-width: 768px) 32vw, 80vw"
                         priority
                       />
