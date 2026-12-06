@@ -837,6 +837,23 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
     color: #000000 !important;
   }
 
+  /* Printing from the dark theme would carry cream ink onto white paper, so
+     the token palette is nailed to black on white for the print pipeline. */
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --paper: #ffffff;
+    --paper-raised: #ffffff;
+    --paper-sunken: #f2f1ec;
+    --ink: #000000;
+    --ink-muted: #333333;
+    --line: #bbbbbb;
+    --signal: #000000;
+    --on-signal: #ffffff;
+    --shadow-color: #000000;
+    --hard-shadow: none;
+  }
+
   main {
     padding-top: 0 !important;
   }
@@ -859,8 +876,7 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
   /* The split-flap is a screen effect. On paper the name is the plain span
      beside each flap block, so the tiles and the seams come out entirely. */
   .split-flap-text,
-  .galaxy-frame,
-  .repo-orbit {
+  .galaxy-frame {
     display: none !important;
   }
 
