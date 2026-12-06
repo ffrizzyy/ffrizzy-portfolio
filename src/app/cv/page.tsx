@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import SplitFlapText from "@/components/reactbits/SplitFlapText";
 import { CopyNameButton } from "@/components/shared/CopyNameButton";
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { TrackedLink } from "@/components/shared/TrackedLink";
@@ -403,36 +402,34 @@ export default async function CvPage() {
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
                 Curriculum vitae
               </p>
-              <div className="mt-2 flex flex-wrap items-start gap-3">
-                <h1 aria-label={SITE.name} className="flex flex-col items-start gap-1">
-                  {["Muhammad Farrel", "Al-Wafi Frizzy"].map((line) => (
-                    <div key={line}>
-                      <SplitFlapText
-                        text={line}
-                        loop={false}
-                        intro
-                        tileStyle="board"
-                        tileRadius={0}
-                        gap={4}
-                        fontSize="clamp(19px, 5.4vw, 40px)"
-                        textColor="var(--ink)"
-                        tileColor="var(--paper-sunken)"
-                        aria-hidden="true"
-                        className="print:hidden"
-                      />
-                      <span className="hidden text-3xl print:block md:text-4xl">{line}</span>
-                    </div>
-                  ))}
+              <div className="relative mt-2">
+                <span
+                  aria-hidden
+                  className="absolute -right-2 -top-3 hidden rotate-3 border-2 border-ink bg-paper px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink sm:block"
+                >
+                  CV / 2026
+                </span>
+                <h1
+                  aria-label={SITE.name}
+                  className="font-display text-[clamp(2.1rem,5.2vw,4.4rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.04em]"
+                >
+                  <span className="block text-ink">Muhammad Farrel</span>
+                  <span className="cv-name-outline block">Al-Wafi Frizzy</span>
                 </h1>
-                {/* The name is long and hyphenated, so a form or an email wants
-                    it copied verbatim rather than retyped. Hidden in print,
-                    where there is nothing to click. */}
-                <CopyNameButton name={SITE.name} className="no-print mt-1 shrink-0" />
+                <div className="mt-3 flex items-center gap-3">
+                  <span aria-hidden className="block h-1.5 w-24 bg-signal" />
+                  {/* The name is long and hyphenated, so a form or an email
+                      wants it copied verbatim rather than retyped. */}
+                  <CopyNameButton name={SITE.name} className="no-print shrink-0" />
+                </div>
               </div>
               <p className="mt-2 text-base text-ink-muted">
                 {SITE.role} / AI web apps, data dashboards, and content
               </p>
-              <p className="num mt-1 text-sm text-ink-muted">{SITE.location}</p>
+              <p className="num mt-1 inline-flex items-center gap-1.5 text-sm text-ink-muted">
+                <Icon name="MapPin" size={14} />
+                {SITE.location}
+              </p>
             </div>
 
             {/* The downloads now carry the primary treatment the print button
