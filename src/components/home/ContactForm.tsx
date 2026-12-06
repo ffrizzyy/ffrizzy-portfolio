@@ -26,10 +26,10 @@ import { LAYOUT, SITE } from "@/lib/constants";
  * the shell has painted.
  *
  * One caution for whoever measures this. These four libraries share a chunk
- * with Motion, which the hero's FlipCard still loads on the first paint, so the
- * split removes the form's own share rather than a whole file. The size of that
- * share cannot be read off statically; the split still keeps Turnstile and the
- * form stack off the first load, which is the point.
+ * with Motion, which the layout's BackToTop still loads on the first paint, so
+ * the split removes the form's own share rather than a whole file. The size of
+ * that share cannot be read off statically; the split still keeps Turnstile and
+ * the form stack off the first load, which is the point.
  *
  * The heading, the intro sentence, and the mailto link stay in this shell on
  * purpose. They are CSS-only, they cost nothing, and keeping them here means

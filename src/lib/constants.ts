@@ -53,9 +53,9 @@ export const LAYOUT = {
  * anchor, and the bars branch on `isRouteHref` instead of guessing.
  */
 export const NAV_LINKS = [
+  { label: "About", href: "/cv", icon: "UserCircle" },
   { label: "Work", href: "#work", icon: "Briefcase" },
   { label: "Writing", href: "#writing", icon: "PenNib" },
-  { label: "About", href: "/cv", icon: "UserCircle" },
   { label: "Contact", href: "#contact", icon: "EnvelopeSimple" },
 ] as const;
 

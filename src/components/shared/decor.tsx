@@ -3,9 +3,9 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * The zine layer. Spec 2.6 allows tape, stickers, and the marker
- * highlight in exactly three places, and none of them may sit behind or over
- * body text, forms, or the experience timeline.
+ * The zine layer. Spec 2.6 allows stickers and the marker highlight in
+ * exactly three places, and none of them may sit behind or over body text,
+ * forms, or the experience timeline.
  */
 
 /** Spec 2.3: emphasis is the marker highlight or bold of the same family. */
@@ -56,37 +56,6 @@ export function Sticker({
     >
       {children}
     </span>
-  );
-}
-
-/**
- * A photograph taped to the page: rotated at most 2 degrees, with the hard
- * offset shadow. Spec 2.6 and 4.1.
- */
-export function TapedPhoto({
-  children,
-  rotate = -2,
-  className,
-  caption,
-}: {
-  children: ReactNode;
-  rotate?: number;
-  className?: string;
-  caption?: string;
-}) {
-  return (
-    <figure className={cn("relative", className)}>
-      <div
-        className="relative border-2 border-ink bg-paper-raised p-2 shadow-hard"
-        style={{ transform: `rotate(${rotate}deg)` }}
-      >
-        <span aria-hidden className="tape -top-3 left-1/2 -translate-x-1/2 rotate-[-2deg]" />
-        {children}
-      </div>
-      {caption ? (
-        <figcaption className="mt-4 text-sm text-ink-muted">{caption}</figcaption>
-      ) : null}
-    </figure>
   );
 }
 

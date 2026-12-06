@@ -2,15 +2,13 @@ import { Fragment } from "react";
 import { siFigma, siGo, siPython } from "simple-icons";
 
 import { HeroIntro } from "@/components/home/HeroIntro";
-import FlipCard from "@/components/reactbits/FlipCard";
-import { CoverImage } from "@/components/shared/CoverImage";
+import { HeroPortrait } from "@/components/home/HeroPortrait";
 import { Icon } from "@/components/shared/Icon";
 import { Magnetic } from "@/components/shared/Magnetic";
-import { Sticker, TapedPhoto } from "@/components/shared/decor";
+import { Sticker } from "@/components/shared/decor";
 import { CvLink } from "@/components/shared/TrackedLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { LAYOUT, SITE } from "@/lib/constants";
-import { summary } from "@/lib/content";
 
 /**
  * Spec 4.1 hero. Text in columns 1 to 7, the taped portrait and stickers in
@@ -131,8 +129,9 @@ export function Hero() {
           </div>
         </div>
 
-        {/* The zine layer: a taped portrait with stickers overlapping the photo
-            edges, never the face. Spec 4.1 and 2.6.
+        {/* The zine layer, now on metal: a reflective plate with the portrait
+            inset in a window and the name and status printed on the steel.
+            Spec 4.1 and 2.6.
 
             Two nesting levels on purpose: `portrait` is what the scroll parallax
             moves, `photo` is what the entrance moves. One element cannot carry
@@ -140,87 +139,7 @@ export function Hero() {
         <div data-hero="portrait" className="relative md:col-span-5">
           <div className="relative mx-auto max-w-sm md:ml-auto md:mr-0">
             <div data-hero="photo">
-              <TapedPhoto
-                rotate={-2}
-                caption="Tap the portrait for the short version."
-              >
-                {/* The frame, the tape, and the stickers hold still; only the
-                    photograph turns. The back is the CV summary, so a reader who
-                    does not scroll gets the one-paragraph version here. The
-                    registry card owns the turn; its width and height props are
-                    overridden by the aspect box so the portrait keeps the 4:5
-                    crop it shares with every other cover on the page. */}
-                <FlipCard
-                  ariaLabel="Flip the portrait to show the short summary"
-                  axis="y"
-                  draggable={false}
-                  tilt={false}
-                  glare
-                  glareOpacity={0.16}
-                  hoverScale={1}
-                  background="transparent"
-                  radius={0}
-                  shadow={false}
-                  width={360}
-                  height={450}
-                  className="flip-card-control aspect-[4/5] h-auto! w-full!"
-                  front={
-                    <div className="relative h-full w-full">
-                      <CoverImage
-                        src="/images/portrait.webp"
-                        alt="Muhammad Farrel Al-Wafi Frizzy outdoors in a black tee and clear glasses"
-                        sizes="(min-width: 768px) 32vw, 80vw"
-                        priority
-                      />
-                      <span
-                        aria-hidden
-                        className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/60 to-transparent p-3 pt-10"
-                      >
-                        <span className="border border-white/60 bg-black/65 px-2 py-1 font-mono text-[0.58rem] uppercase leading-tight tracking-[0.14em] text-white backdrop-blur-sm">
-                          Farrel Frizzy
-                          <span className="block text-[0.52rem] text-white/70">
-                            Portraits / 2026
-                          </span>
-                        </span>
-                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/85">
-                          Jakarta
-                        </span>
-                      </span>
-                    </div>
-                  }
-                  back={
-                    <div className="flex h-full flex-col justify-center gap-3 overflow-y-auto p-4 text-left sm:p-6">
-                      <div>
-                        <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ink-muted">
-                          Short version
-                        </p>
-                        <p className="mt-2 text-[0.8rem] leading-5 text-ink">{summary}</p>
-                      </div>
-
-                      <dl className="flex flex-col gap-1.5 border-t border-line pt-3 text-[0.7rem]">
-                        <div className="flex gap-3">
-                          <dt className="num w-12 shrink-0 uppercase tracking-[0.14em] text-ink-muted">
-                            Based
-                          </dt>
-                          <dd className="text-ink">{SITE.location}</dd>
-                        </div>
-                        <div className="flex gap-3">
-                          <dt className="num w-12 shrink-0 uppercase tracking-[0.14em] text-ink-muted">
-                            Study
-                          </dt>
-                          <dd className="text-ink">Information Systems, 3.97 GPA</dd>
-                        </div>
-                        <div className="flex gap-3">
-                          <dt className="num w-12 shrink-0 uppercase tracking-[0.14em] text-ink-muted">
-                            Now
-                          </dt>
-                          <dd className="text-ink">AI web apps and data tools</dd>
-                        </div>
-                      </dl>
-                    </div>
-                  }
-                />
-              </TapedPhoto>
+              <HeroPortrait />
             </div>
 
             {STICKERS.map((sticker) => (

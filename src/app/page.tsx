@@ -3,18 +3,16 @@ import { Hero } from "@/components/home/Hero";
 import { LogoSection } from "@/components/home/LogoSection";
 import { SkillsSection } from "@/components/home/SkillsSection";
 import { StatsStrip } from "@/components/home/StatsStrip";
-import { TapeMarquee } from "@/components/home/TapeMarquee";
 import { WorkSection } from "@/components/home/WorkSection";
 import { WritingSection } from "@/components/home/WritingSection";
 import { reportMissingAssets } from "@/lib/assets.server";
 import { projectList, writingList } from "@/lib/content";
 
 /**
- * The reading path: who this is, the numbers, the work, the tools, the
+ * The reading path: who this is, the numbers, the work, the skills, the
  * published work, the mark, and the way in.
  *
- * The tape band carries the claims the hero has no room for. Skills moved back
- * onto Home as a logo rail once the CV kept only the taxonomy; the logo
+ * Skills map the areas the CV names to the tools behind each one, and the logo
  * showcase gives the mark a room of its own after the writing, where a reader
  * who has scrolled this far is deciding whether to trust the brand.
  */
@@ -36,7 +34,6 @@ export default function Home() {
     <>
       <Hero />
       <StatsStrip />
-      <TapeMarquee />
       <WorkSection />
       <SkillsSection />
       <WritingSection />

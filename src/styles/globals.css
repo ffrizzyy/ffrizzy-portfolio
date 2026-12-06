@@ -202,23 +202,6 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
   box-decoration-break: clone;
 }
 
-/* CSS tape strip: a semi-transparent rectangle with a clipped edge.
-   No hand-drawn SVG. Spec 2.6. */
-.tape {
-  position: absolute;
-  width: 96px;
-  height: 28px;
-  background-color: color-mix(in srgb, var(--signal) 55%, transparent);
-  clip-path: polygon(2% 0%, 98% 4%, 100% 96%, 0% 100%);
-  opacity: 0.75;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .tape {
-    transition: none;
-  }
-}
-
 /* ------------------------------------------------------------------ *
  * Motion. Spec 2.8. CSS first; Motion only where CSS cannot.          *
  * ------------------------------------------------------------------ */
@@ -762,13 +745,285 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
 }
 
 /* ------------------------------------------------------------------ *
- * React Bits surfaces. The registry components style themselves with *
- * Tailwind, but one detail belongs to the page: the hero card needs  *
- * a focus ring the component does not ship.                          *
+ * ReflectiveCard. The hero portrait sits on a WebGL2 metal plate.     *
+ * The component sets its own theme variables inline; the page only    *
+ * owns the shell.                                                     *
  * ------------------------------------------------------------------ */
-.flip-card-control:focus-visible {
-  outline: 3px solid var(--signal);
-  outline-offset: 3px;
+.reflective-card {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--rc-width);
+  height: var(--rc-height);
+  max-width: 100%;
+  perspective: 900px;
+  color: var(--rc-ink);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reflective-card__body {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--rc-radius);
+  background: var(--rc-base);
+  box-shadow: var(--rc-shadow);
+  transform: translate3d(0, var(--rc-lift, 0px), 0) rotateX(var(--rc-rotate-x, 0deg))
+    rotateY(var(--rc-rotate-y, 0deg));
+  opacity: var(--rc-presence, 1);
+  isolation: isolate;
+  will-change: transform;
+}
+
+.reflective-card__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.reflective-card__content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 0;
+}
+
+.reflective-card__rim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--rc-rim),
+    inset 0 1px 0 var(--rc-rim-highlight);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * LogoLoop. React Bits tool rails; theme colors come from the page.  *
+ * ------------------------------------------------------------------ */
+.logoloop {
+  --logoloop-gap: 32px;
+  --logoloop-logoHeight: 28px;
+  --logoloop-pad: 0px;
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  padding-top: var(--logoloop-pad);
+  padding-bottom: var(--logoloop-pad);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.logoloop--vertical {
+  display: inline-block;
+  height: 100%;
+  padding: 0 var(--logoloop-pad);
+}
+
+.logoloop[data-draggable] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.logoloop--vertical[data-draggable] {
+  touch-action: pan-x pinch-zoom;
+}
+
+.logoloop[data-dragging],
+.logoloop[data-dragging] * {
+  cursor: grabbing;
+}
+
+.logoloop__track {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.logoloop--vertical .logoloop__track {
+  flex-direction: column;
+  width: 100%;
+  height: max-content;
+}
+
+.logoloop__list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logoloop--vertical .logoloop__list {
+  flex-direction: column;
+}
+
+.logoloop__item {
+  position: relative;
+  flex: 0 0 auto;
+  margin-right: var(--logoloop-gap);
+  font-size: var(--logoloop-logoHeight);
+  line-height: 1;
+}
+
+.logoloop--vertical .logoloop__item {
+  margin-right: 0;
+  margin-bottom: var(--logoloop-gap);
+}
+
+.logoloop[data-intro] .logoloop__item {
+  opacity: 0;
+}
+
+.logoloop__content {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--logoloop-logoHeight) * 0.3);
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    opacity 0.35s ease,
+    filter 0.35s ease,
+    color 0.35s ease;
+}
+
+.logoloop[data-labels='below'] .logoloop__content {
+  flex-direction: column;
+  gap: calc(var(--logoloop-logoHeight) * 0.22);
+}
+
+.logoloop__content:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.logoloop__node {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logoloop__item img {
+  display: block;
+  width: auto;
+  height: var(--logoloop-logoHeight);
+  object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.logoloop__node,
+.logoloop__item img {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logoloop--scale-hover .logoloop__item:hover img,
+.logoloop--scale-hover .logoloop__item:hover .logoloop__node {
+  transform: scale(1.2);
+}
+
+.logoloop__label {
+  font-size: max(12px, calc(var(--logoloop-logoHeight) * 0.5));
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.logoloop[data-labels='below'] .logoloop__label {
+  font-size: max(11px, calc(var(--logoloop-logoHeight) * 0.26));
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.72;
+}
+
+.logoloop__tip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-top: calc(var(--logoloop-logoHeight) * 0.2);
+  font-size: max(11px, calc(var(--logoloop-logoHeight) * 0.26));
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 4px;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    translate 0.25s ease;
+}
+
+.logoloop--vertical .logoloop__tip {
+  top: 50%;
+  left: 100%;
+  margin-top: 0;
+  margin-left: calc(var(--logoloop-logoHeight) * 0.25);
+  translate: 4px -50%;
+}
+
+.logoloop__item:hover .logoloop__tip,
+.logoloop__item:focus-within .logoloop__tip,
+.logoloop__item[data-active] .logoloop__tip {
+  opacity: 0.8;
+  translate: -50% 0;
+}
+
+.logoloop--vertical .logoloop__item:hover .logoloop__tip,
+.logoloop--vertical .logoloop__item:focus-within .logoloop__tip,
+.logoloop--vertical .logoloop__item[data-active] .logoloop__tip {
+  translate: 0 -50%;
+}
+
+.logoloop[data-muted] .logoloop__content {
+  filter: grayscale(var(--logoloop-gray, 1));
+  opacity: var(--logoloop-dim, 0.5);
+}
+
+.logoloop[data-muted] .logoloop__item:hover .logoloop__content,
+.logoloop[data-muted] .logoloop__item:focus-within .logoloop__content,
+.logoloop[data-muted] .logoloop__item[data-active] .logoloop__content {
+  filter: none;
+  opacity: 1;
+}
+
+.logoloop__item[data-color]:hover .logoloop__content,
+.logoloop__item[data-color]:focus-within .logoloop__content,
+.logoloop__item[data-color][data-active] .logoloop__content {
+  color: var(--logoloop-item-color);
+}
+
+.logoloop:not([data-muted]) .logoloop__item:not([data-color]) a.logoloop__content:hover {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoloop__content,
+  .logoloop__node,
+  .logoloop__item img,
+  .logoloop__tip {
+    transition: none;
+  }
+}
+
+.electric-logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 .sling-control button:focus-visible {
@@ -959,35 +1214,120 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
   mix-blend-mode: screen;
 }
 
-/* ------------------------------------------------------------------ *
- * Tape ribbon. A full-bleed band of the three claims, drifting.       *
- * ------------------------------------------------------------------ */
-.tape-band {
-  overflow: hidden;
-}
-
-.tape-track {
-  display: flex;
-  width: max-content;
-  animation: tape-scroll 30s linear infinite;
-}
-
-.tape-band:hover .tape-track {
-  animation-play-state: paused;
-}
-
-.tape-half {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-  padding-right: 1.75rem;
-  white-space: nowrap;
-}
-
-@keyframes tape-scroll {
-  to {
-    transform: translate3d(-50%, 0, 0);
+@media print {
+  /* Only the site chrome. The CV's own <header> carries the name and contact
+     details and has to stay on the printed page, which is why this targets the
+     fixed nav bar rather than every header on the document. */
+  header.fixed,
+  footer,
+  nav.fixed,
+  .no-print {
+    display: none !important;
   }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Printing from the dark theme would carry cream ink onto white paper, so
+     the token palette is nailed to black on white for the print pipeline. */
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --paper: #ffffff;
+    --paper-raised: #ffffff;
+    --paper-sunken: #f2f1ec;
+    --ink: #000000;
+    --ink-muted: #333333;
+    --line: #bbbbbb;
+    --signal: #000000;
+    --on-signal: #ffffff;
+    --shadow-color: #000000;
+    --hard-shadow: none;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  /* Scroll-driven reveals must not print as blank space. A section the reader
+     never scrolled to can still be at opacity 0 when the print pipeline lays the
+     page out, and the CV is the one page that is routinely printed to PDF. */
+  .reveal,
+  .reveal-fade {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .galaxy-frame {
+    display: none !important;
+  }
+
+  /* Keep an entry from being split across two pages. */
+  li,
+  article,
+  section {
+    break-inside: avoid;
+  }
+
+  .print-cv {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Page texture. Grain and two signal glows under the content.         *
+ * ------------------------------------------------------------------ */
+.page-texture {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-glow {
+  position: absolute;
+  display: block;
+  width: 72vmax;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.16;
+  background: radial-gradient(circle, var(--signal), transparent 62%);
+}
+
+.page-glow-a {
+  top: -30vmax;
+  right: -24vmax;
+}
+
+.page-glow-b {
+  bottom: -34vmax;
+  left: -28vmax;
+  opacity: 0.1;
+}
+
+.page-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .page-grain {
+  opacity: 0.1;
+  mix-blend-mode: screen;
 }
 
 /* ------------------------------------------------------------------ *
@@ -1056,92 +1396,10 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
 }
 
 /* ------------------------------------------------------------------ *
- * Brand stage. The outline mark, a turning seal, and the charge.      *
+ * Motion. Spec 2.8. CSS first; Motion only where CSS cannot.          *
  * ------------------------------------------------------------------ */
-.brand-stage {
-  background:
-    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--signal) 13%, transparent), transparent 62%),
-    var(--paper-raised);
-}
-
-.brand-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 34px 34px;
-  opacity: 0.32;
-  pointer-events: none;
-}
-
-.seal-spin {
-  animation: seal-spin 36s linear infinite;
-  transform-origin: 50% 50%;
-}
-
-@keyframes seal-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.brand-glow {
-  opacity: 0;
-  pointer-events: none;
-  filter:
-    drop-shadow(0 0 6px var(--signal))
-    drop-shadow(0 0 20px var(--signal));
-  transition: opacity 250ms var(--ease-out-zine);
-}
-
-.brand-stage:hover .brand-glow,
-.brand-stage:focus-within .brand-glow {
-  opacity: 0.85;
-  animation: brand-flicker 1.8s steps(3, end) infinite;
-}
-
-@keyframes brand-flicker {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  42% {
-    opacity: 0.45;
-  }
-  58% {
-    opacity: 0.95;
-  }
-  74% {
-    opacity: 0.6;
-  }
-}
-
-/* The outline traces itself as it arrives, where scroll timelines exist. */
-@supports (animation-timeline: view()) {
-  .brand-mark-draw path {
-    stroke-dasharray: 420;
-    animation: brand-draw linear both;
-    animation-timeline: view();
-    animation-range: entry 12% cover 38%;
-  }
-}
-
-@keyframes brand-draw {
-  from {
-    stroke-dashoffset: 420;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .logo-track,
-  .tape-track,
-  .seal-spin,
-  .brand-glow {
+  .logo-track {
     animation: none !important;
     transform: none !important;
   }
@@ -1162,22 +1420,7 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
 }
 
 @media print {
-  .page-texture,
-  .tape-band {
+  .page-texture {
     display: none !important;
-  }
-}
-
-/* The CV name: the given names in solid ink, the family names in outline,
-   so the long block reads as one mark rather than two headings. */
-.cv-name-outline {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
-}
-
-@media print {
-  .cv-name-outline {
-    color: var(--ink);
-    -webkit-text-stroke: 0;
   }
 }
