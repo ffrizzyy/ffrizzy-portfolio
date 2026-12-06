@@ -6,47 +6,57 @@ import { SectionHeading } from "@/components/shared/decor";
 import { TrackedLink } from "@/components/shared/TrackedLink";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { LAYOUT, SITE } from "@/lib/constants";
-import { featuredProjects, projectList } from "@/lib/content";
+import { projectList } from "@/lib/content";
 import { summarizeRepos } from "@/lib/github.server";
 import { getRepoCards } from "@/lib/work.server";
 import { formatMonthYear } from "@/lib/utils";
-import type { ProjectType } from "@/content/schema";
 
 /**
- * Selected work, as a bento and a card wall.
+ * Selected work, as six shipped repositories.
  *
- * The five featured case studies lead as a bento: the newest takes a wide
- * cell, the other four share the rest, and every card carries its cover, its
- * number, its type, and the outcome. Beneath them the public repositories sit
- * in a three-column card wall with the language, the fork count, and the last
- * push date, each card linking to the repository and to its case study where
- * one exists. The one duplicate the split would create is removed, so a
- * featured project does not appear again below.
- *
- * Four curated case studies have no public repository, so a single "more case
- * studies" line closes the section and keeps every project reachable from Home.
+ * The six are chosen for one of two reasons: they have a live deployment a
+ * reader can open, or they make the AI engineering claim concrete (an agent,
+ * a RAG system with citations, a local model pipeline). Every card links to its
+ * case study and, where one exists, to the deployment. The full public list
+ * stays below in Open source, minus the six already shown.
  */
-const TYPE_LABEL: Record<ProjectType, string> = {
-  build: "Build",
-  data: "Data",
-  research: "Research",
-  design: "Design",
-  content: "Content",
-};
+const SELECTED: { name: string; title: string; kicker: string }[] = [
+  { name: "djournl", title: "Djournl", kicker: "AI journaling app" },
+  { name: "prepo", title: "Prepo", kicker: "AI meeting agent" },
+  { name: "aim-with-purpose", title: "Aim with Purpose", kicker: "Local media downloader" },
+  { name: "khaleev", title: "Khaleev", kicker: "RAG with citations" },
+  { name: "pantrified", title: "Pantrified", kicker: "AI meal planner" },
+  { name: "ayo-sudoku", title: "Ayo Sudoku", kicker: "Offline game PWA" },
+];
+
+const initialsOf = (title: string) =>
+  title
+    .split(/\s+/)
+    .map((word) => word.charAt(0))
+    .join("")
+    .slice(0, 3)
+    .toUpperCase();
 
 export async function WorkSection() {
   const allRepos = await getRepoCards();
   const stats = summarizeRepos(allRepos);
-  const featuredSlugs = new Set(featuredProjects.map((project) => project.slug));
-  const repos = allRepos.filter(
-    (repo) => !repo.projectSlug || !featuredSlugs.has(repo.projectSlug),
-  );
+  const byName = new Map(allRepos.map((repo) => [repo.name, repo]));
+  const selected = SELECTED.flatMap((item) => {
+    const repo = byName.get(item.name);
+    return repo ? [{ ...item, repo }] : [];
+  });
+  const selectedNames = new Set(selected.map((item) => item.repo.name));
+  const repos = allRepos.filter((repo) => !selectedNames.has(repo.name));
   const repoSources = new Set(
     allRepos.map((repo) => repo.projectSlug).filter((slug): slug is string => Boolean(slug)),
   );
   const moreCaseStudies = projectList.filter(
-    (project) => !featuredSlugs.has(project.slug) && !repoSources.has(project.slug),
+    (project) =>
+      !repoSources.has(project.slug) &&
+      !selected.some((item) => item.repo.projectSlug === project.slug),
   );
+  const coverFor = (slug: string | undefined) =>
+    slug ? projectList.find((project) => project.slug === slug)?.cover : undefined;
 
   return (
     <section id="work" className={`${LAYOUT.section} border-t border-line`}>
@@ -54,80 +64,111 @@ export async function WorkSection() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading>Selected work.</SectionHeading>
           <p className="num text-xs uppercase tracking-[0.16em] text-ink-muted">
-            {featuredProjects.length} featured / {allRepos.length} open source
+            {selected.length} selected / {allRepos.length} open source
           </p>
         </div>
 
-        <ul className="mt-10 grid gap-4 md:grid-cols-2">
-          {featuredProjects.map((project, index) => {
-            const lead = index === 0;
+        <p className="mt-4 max-w-[62ch] text-sm text-ink-muted">
+          Deployed apps and the AI systems behind them. Every card opens the case study;
+          the live ones open the product.
+        </p>
+
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {selected.map(({ name, title, kicker, repo }, index) => {
+            const cover = coverFor(repo.projectSlug);
+            const caseHref = repo.projectSlug ? `/work/${repo.projectSlug}` : undefined;
 
             return (
-              <li key={project.slug} className={lead ? "md:col-span-2" : undefined}>
-                <Link
-                  href={`/work/${project.slug}`}
-                  className={`group flex h-full flex-col overflow-hidden border border-line bg-paper-raised transition-[transform,box-shadow,border-color] duration-200 ease-zine hover:-translate-y-1 hover:border-ink hover:shadow-hard ${
-                    lead ? "md:grid md:grid-cols-[1.15fr_1fr]" : ""
-                  }`}
-                >
-                  <div
-                    className={`relative overflow-hidden bg-paper-sunken ${
-                      lead
-                        ? "aspect-[16/9] border-b border-line md:aspect-auto md:h-full md:border-b-0 md:border-r"
-                        : "aspect-[4/3] border-b border-line"
-                    }`}
+              <li
+                key={name}
+                className="group flex h-full flex-col overflow-hidden border border-line bg-paper-raised transition-[transform,box-shadow,border-color] duration-200 ease-zine hover:-translate-y-1 hover:border-ink hover:shadow-hard"
+              >
+                {caseHref ? (
+                  <Link
+                    href={caseHref}
+                    aria-label={`${title} case study`}
+                    className="relative block aspect-[16/10] overflow-hidden border-b border-line bg-paper-sunken"
                   >
-                    {project.cover ? (
+                    {cover ? (
                       <CoverImage
-                        src={project.cover}
-                        alt={`${project.title} case study cover`}
-                        sizes={
-                          lead
-                            ? "(min-width: 768px) 55vw, 100vw"
-                            : "(min-width: 768px) 50vw, 100vw"
-                        }
+                        src={cover}
+                        alt={`${title} case study cover`}
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                         className="transition-transform duration-300 ease-zine group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <span className="grid h-full place-items-center text-ink-muted">
-                        <Icon name="Stack" size={28} />
+                      <span className="flex h-full flex-col justify-between p-4">
+                        <span className="num text-[0.6rem] uppercase tracking-[0.16em] text-ink-muted">
+                          {String(index + 1).padStart(2, "0")} / Selected
+                        </span>
+                        <span
+                          aria-hidden
+                          className="font-display text-[4.5rem] font-extrabold uppercase leading-none tracking-[-0.05em] text-ink/10"
+                        >
+                          {initialsOf(title)}
+                        </span>
+                        <span className="num truncate text-[0.6rem] uppercase tracking-[0.14em] text-ink-muted">
+                          {repo.topics.slice(0, 3).join(" / ") || repo.language}
+                        </span>
                       </span>
                     )}
 
-                    <span className="num absolute left-3 top-3 grid size-8 place-items-center border border-ink bg-paper text-[0.65rem] font-medium text-ink">
-                      {String(index + 1).padStart(2, "0")}
+                    <span className="absolute left-3 top-3 border border-ink bg-signal px-2 py-1 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-on-signal">
+                      {kicker}
                     </span>
-                    <span className="absolute right-3 top-3 border border-ink bg-signal px-2 py-1 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-on-signal">
-                      {TYPE_LABEL[project.type]}
+                  </Link>
+                ) : null}
+
+                <div className="flex flex-1 flex-col gap-2 p-4 md:p-5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h3 className="font-display text-xl font-extrabold tracking-tight text-ink">
+                      {title}
+                    </h3>
+                    <span className="num shrink-0 text-[0.6rem] uppercase tracking-[0.14em] text-ink-muted">
+                      {repo.language ?? "Code"}
                     </span>
                   </div>
 
-                  <div
-                    className={`flex flex-1 flex-col gap-2 p-4 md:p-5 ${
-                      lead ? "md:justify-center md:p-8" : ""
-                    }`}
-                  >
-                    <p className="num text-[0.62rem] uppercase tracking-[0.16em] text-ink-muted">
-                      {project.period}
-                    </p>
-                    <h3
-                      className={`font-display font-extrabold tracking-tight text-ink decoration-signal decoration-2 underline-offset-4 group-hover:underline ${
-                        lead ? "text-2xl md:text-4xl" : "text-xl"
-                      }`}
-                    >
-                      {project.title}
-                    </h3>
-                    <p className="line-clamp-3 text-sm text-ink-muted">{project.outcome}</p>
-                    <span
-                      className={`inline-flex items-center gap-1.5 pt-2 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-ink ${
-                        lead ? "" : "mt-auto"
-                      }`}
-                    >
-                      Read case study
-                      <Icon name="ArrowUpRight" size={14} className="nudge" />
-                    </span>
+                  <p className="line-clamp-3 text-sm text-ink-muted">{repo.description}</p>
+
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3">
+                    {repo.homepage ? (
+                      <TrackedLink
+                        href={repo.homepage}
+                        event={ANALYTICS_EVENTS.projectOutbound}
+                        eventProps={{ target: "selected-repo-live" }}
+                        external
+                        ariaLabel={`${title} live site`}
+                        className="inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-ink transition-colors hover:text-signal"
+                      >
+                        <Icon name="Globe" size={14} />
+                        Live
+                        <Icon name="ArrowUpRight" size={12} className="nudge" />
+                      </TrackedLink>
+                    ) : (
+                      <TrackedLink
+                        href={repo.url}
+                        event={ANALYTICS_EVENTS.projectOutbound}
+                        eventProps={{ target: "selected-repo-github" }}
+                        external
+                        ariaLabel={`${title} on GitHub`}
+                        className="inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-ink-muted transition-colors hover:text-ink"
+                      >
+                        <Icon name="GithubLogo" size={14} />
+                        GitHub
+                      </TrackedLink>
+                    )}
+
+                    {caseHref ? (
+                      <Link
+                        href={caseHref}
+                        className="whitespace-nowrap text-[0.7rem] font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
+                      >
+                        Case study
+                      </Link>
+                    ) : null}
                   </div>
-                </Link>
+                </div>
               </li>
             );
           })}
@@ -142,8 +183,8 @@ export async function WorkSection() {
         </div>
 
         <p className="mt-3 max-w-[65ch] text-sm text-ink-muted">
-          Public repositories from GitHub, newest push first. Each links to its case study
-          where one exists.
+          The rest of the public repositories, newest push first. Each links to its case
+          study where one exists.
         </p>
 
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

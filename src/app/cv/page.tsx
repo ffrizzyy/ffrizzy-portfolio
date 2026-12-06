@@ -378,13 +378,13 @@ export default async function CvPage() {
   };
 
   return (
-    <div className={`${LAYOUT.section} pb-24`}>
-      <div className="print-cv mx-auto w-full max-w-5xl px-4 md:px-8">
+    <div className="pb-24 pt-6 md:pt-12">
+      <div className={`print-cv ${LAYOUT.container}`}>
         {/* Back control. The nav's About entry lands here from Home, so there
             has to be a way back that does not depend on the browser's back
             button, which is not there at all when this page was opened in a new
             tab or reached from a search result. Hidden in print. */}
-        <div className="no-print mb-8">
+        <div className="no-print mb-6 md:mb-8">
           <Link
             href="/"
             className="group inline-flex min-h-11 items-center gap-2 rounded-pill border-2 border-ink bg-paper px-4 py-2 text-sm font-medium text-ink transition-[background-color,transform,box-shadow] duration-200 ease-zine hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-paper-raised hover:shadow-hard active:translate-x-0 active:translate-y-0 active:shadow-none"
@@ -414,7 +414,7 @@ export default async function CvPage() {
                   className="font-display text-[clamp(2.1rem,5.2vw,4.4rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.04em]"
                 >
                   <span className="block text-ink">Muhammad Farrel</span>
-                  <span className="cv-name-outline block">Al-Wafi Frizzy</span>
+                  <span className="block text-signal">Al-Wafi Frizzy</span>
                 </h1>
                 <div className="mt-3 flex items-center gap-3">
                   <span aria-hidden className="block h-1.5 w-24 bg-signal" />

@@ -2,25 +2,23 @@ import {
   siClaude,
   siDeepseek,
   siDocker,
-  siFigma,
   siGit,
   siGithub,
-  siGo,
-  siGoogleanalytics,
-  siGooglecolab,
   siGooglegemini,
+  siGooglecolab,
   siGooglesheets,
   siHuggingface,
-  siJira,
   siJupyter,
+  siLangchain,
   siMysql,
   siNextdotjs,
   siNodedotjs,
-  siNotion,
   siNumpy,
+  siOllama,
   siPandas,
-  siPostman,
+  siPlotly,
   siPostgresql,
+  siPostman,
   siPython,
   siR,
   siReact,
@@ -28,33 +26,82 @@ import {
   siSqlite,
   siStreamlit,
   siTailwindcss,
-  siTrello,
   siTypescript,
   siVercel,
-  siVite,
   type SimpleIcon,
 } from "simple-icons";
-import type { CSSProperties } from "react";
 
+import LogoLoop, { type LogoItem } from "@/components/reactbits/LogoLoop";
 import { SectionHeading } from "@/components/shared/decor";
 import { LAYOUT } from "@/lib/constants";
 
 /**
- * The toolkit, as three rails of vendor marks.
- *
- * Logos are rendered from simple-icons path data on the server, so the page
- * ships no icon font and no extra JavaScript. Every pill keeps its wordmark:
- * the logo is recognition, the text is the accessible name. The duplicate half
- * of each rail is the marquee's seam and stays out of the accessibility tree.
+ * Skills as three areas, not a wall of vendor marks. Each area states the
+ * work in plain language, lists the skills behind it, and ends with a loop of
+ * the tools used to do it. The icons are drawn from simple-icons path data, so
+ * no icon font ships; the loop pauses on hover and the whole strip stops under
+ * reduced motion.
  */
-type Skill = { label: string; icon: SimpleIcon };
+type Tool = { label: string; icon: SimpleIcon };
 
-const RAILS: { id: string; label: string; speed: string; items: Skill[] }[] = [
+type Area = {
+  id: string;
+  label: string;
+  description: string;
+  skills: string[];
+  tools: Tool[];
+  speed: number;
+};
+
+const AREAS: Area[] = [
+  {
+    id: "ai",
+    label: "AI engineering",
+    description:
+      "LLM apps, agents, and local models: an image enhancer wired to several providers, a speaker-aware transcriber, and a Telegram agent that sorts citizen reports.",
+    skills: ["LLM apps", "AI agents", "RAG", "Prompt design", "Local models", "Evaluation"],
+    speed: 34,
+    tools: [
+      { label: "Claude", icon: siClaude },
+      { label: "Gemini", icon: siGooglegemini },
+      { label: "DeepSeek", icon: siDeepseek },
+      { label: "Hugging Face", icon: siHuggingface },
+      { label: "Ollama", icon: siOllama },
+      { label: "LangChain", icon: siLangchain },
+      { label: "Python", icon: siPython },
+      { label: "Jupyter", icon: siJupyter },
+    ],
+  },
+  {
+    id: "data",
+    label: "Data and analysis",
+    description:
+      "SQL, dashboards, and machine learning. I clean the data, choose the chart, and write the readout that makes it usable by someone who will not open the notebook.",
+    skills: ["SQL", "Python", "Machine learning", "Data visualization", "Experiment design", "Analytics"],
+    speed: 40,
+    tools: [
+      { label: "Python", icon: siPython },
+      { label: "MySQL", icon: siMysql },
+      { label: "PostgreSQL", icon: siPostgresql },
+      { label: "SQLite", icon: siSqlite },
+      { label: "Pandas", icon: siPandas },
+      { label: "NumPy", icon: siNumpy },
+      { label: "scikit-learn", icon: siScikitlearn },
+      { label: "Plotly", icon: siPlotly },
+      { label: "Streamlit", icon: siStreamlit },
+      { label: "R", icon: siR },
+      { label: "Colab", icon: siGooglecolab },
+      { label: "Google Sheets", icon: siGooglesheets },
+    ],
+  },
   {
     id: "build",
-    label: "Build",
-    speed: "46s",
-    items: [
+    label: "Build and ship",
+    description:
+      "The product around the model: typed interfaces, server-rendered pages, and a deploy that stays up. Every case study on this site shipped through this stack.",
+    skills: ["TypeScript", "Next.js", "React", "Node.js", "APIs", "Docker", "CI"],
+    speed: 44,
+    tools: [
       { label: "Next.js", icon: siNextdotjs },
       { label: "TypeScript", icon: siTypescript },
       { label: "React", icon: siReact },
@@ -63,103 +110,71 @@ const RAILS: { id: string; label: string; speed: string; items: Skill[] }[] = [
       { label: "Docker", icon: siDocker },
       { label: "Git", icon: siGit },
       { label: "GitHub", icon: siGithub },
-      { label: "Vite", icon: siVite },
       { label: "Vercel", icon: siVercel },
-    ],
-  },
-  {
-    id: "data",
-    label: "Data",
-    speed: "54s",
-    items: [
-      { label: "Python", icon: siPython },
-      { label: "Go", icon: siGo },
-      { label: "MySQL", icon: siMysql },
-      { label: "PostgreSQL", icon: siPostgresql },
-      { label: "SQLite", icon: siSqlite },
-      { label: "Pandas", icon: siPandas },
-      { label: "NumPy", icon: siNumpy },
-      { label: "scikit-learn", icon: siScikitlearn },
-      { label: "Streamlit", icon: siStreamlit },
-      { label: "R", icon: siR },
-      { label: "Jupyter", icon: siJupyter },
-      { label: "Colab", icon: siGooglecolab },
-      { label: "Hugging Face", icon: siHuggingface },
-    ],
-  },
-  {
-    id: "toolkit",
-    label: "Toolkit",
-    speed: "50s",
-    items: [
-      { label: "Figma", icon: siFigma },
-      { label: "Notion", icon: siNotion },
-      { label: "Trello", icon: siTrello },
-      { label: "Jira", icon: siJira },
-      { label: "Google Sheets", icon: siGooglesheets },
-      { label: "Analytics", icon: siGoogleanalytics },
       { label: "Postman", icon: siPostman },
-      { label: "Claude", icon: siClaude },
-      { label: "Gemini", icon: siGooglegemini },
-      { label: "DeepSeek", icon: siDeepseek },
     ],
   },
 ];
 
-function SkillPill({ skill }: { skill: Skill }) {
-  return (
-    <span className="logo-pill">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d={skill.icon.path} />
-      </svg>
-      {skill.label}
-    </span>
-  );
-}
+const toolLogo = (tool: Tool): LogoItem => ({
+  node: (
+    <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden="true">
+      <path d={tool.icon.path} />
+    </svg>
+  ),
+  title: tool.label,
+});
 
 export function SkillsSection() {
   return (
     <section id="skills" className={`${LAYOUT.section} border-t border-line`}>
       <div className={LAYOUT.container}>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="The toolkit">Tools I reach for.</SectionHeading>
+          <SectionHeading eyebrow="Skills">The three areas I work in.</SectionHeading>
           <p className="max-w-[38ch] text-sm text-ink-muted md:text-right">
-            Daily drivers and the ones I pick up for a specific job. Hover a rail to hold
-            it still.
+            Each area is what I do; the rail under it is what I reach for to do it.
           </p>
         </div>
 
-        <div className="mt-10 flex flex-col gap-5">
-          {RAILS.map((rail, index) => (
-            <div key={rail.id}>
-              <div className="num flex items-baseline justify-between gap-4 text-[0.65rem] uppercase tracking-[0.16em] text-ink-muted">
-                <span className="text-ink">
-                  {String(index + 1).padStart(2, "0")} / {rail.label}
-                </span>
-                <span>{rail.items.length} tools</span>
+        <div className="mt-10">
+          {AREAS.map((area, index) => (
+            <article
+              key={area.id}
+              className="grid gap-6 border-t border-line py-8 md:grid-cols-[minmax(0,23rem)_1fr] md:items-center md:gap-12 md:py-10"
+            >
+              <div>
+                <div className="flex items-baseline gap-3">
+                  <span className="num text-[0.65rem] uppercase tracking-[0.16em] text-ink-muted">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-2xl md:text-[1.7rem]">{area.label}</h3>
+                </div>
+                <p className="mt-3 max-w-[44ch] text-sm leading-6 text-ink-muted">{area.description}</p>
+                <ul className="mt-5 flex flex-wrap gap-1.5">
+                  {area.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="border border-line bg-paper-raised px-2.5 py-1 text-xs text-ink"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <div
-                className={`logo-rail mt-2 border-y border-line py-3 ${
-                  index % 2 === 1 ? "logo-rail--reverse" : ""
-                }`}
-                style={{ "--logo-speed": rail.speed } as CSSProperties}
-              >
-                <div className="logo-track">
-                  {[0, 1].map((copy) => (
-                    <div
-                      key={copy}
-                      className="flex shrink-0 items-center gap-2 pr-2"
-                      aria-hidden={copy === 1 ? true : undefined}
-                    >
-                      {rail.items.map((skill) => (
-                        <SkillPill key={`${copy}-${skill.label}`} skill={skill} />
-                      ))}
-                    </div>
-                  ))}
-                </div>
+              <div className="min-w-0">
+                <LogoLoop
+                  logos={area.tools.map(toolLogo)}
+                  ariaLabel={`${area.label} tools`}
+                  speed={area.speed}
+                  logoHeight={26}
+                  gap={38}
+                  labels="hover"
+                  scaleOnHover
+                  fadeOut
+                />
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
