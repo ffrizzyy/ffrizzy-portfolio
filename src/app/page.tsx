@@ -1,18 +1,22 @@
 import { ContactForm } from "@/components/home/ContactForm";
 import { Hero } from "@/components/home/Hero";
+import { LogoSection } from "@/components/home/LogoSection";
+import { SkillsSection } from "@/components/home/SkillsSection";
 import { StatsStrip } from "@/components/home/StatsStrip";
+import { TapeMarquee } from "@/components/home/TapeMarquee";
 import { WorkSection } from "@/components/home/WorkSection";
 import { WritingSection } from "@/components/home/WritingSection";
 import { reportMissingAssets } from "@/lib/assets.server";
 import { projectList, writingList } from "@/lib/content";
 
 /**
- * The tight five: hero, numbers, work, writing, contact.
+ * The reading path: who this is, the numbers, the work, the tools, the
+ * published work, the mark, and the way in.
  *
- * Skills moved to /cv, where the CV's own taxonomy already lives, and the
- * audience-growth section folded into the Social tab of Writing and content.
- * What remains is the path a reader takes: who this is, the proof in numbers,
- * the projects, the published work, and the way to get in touch.
+ * The tape band carries the claims the hero has no room for. Skills moved back
+ * onto Home as a logo rail once the CV kept only the taxonomy; the logo
+ * showcase gives the mark a room of its own after the writing, where a reader
+ * who has scrolled this far is deciding whether to trust the brand.
  */
 export default function Home() {
   if (process.env.NODE_ENV !== "production") {
@@ -32,8 +36,11 @@ export default function Home() {
     <>
       <Hero />
       <StatsStrip />
+      <TapeMarquee />
       <WorkSection />
+      <SkillsSection />
       <WritingSection />
+      <LogoSection />
       <ContactForm />
     </>
   );

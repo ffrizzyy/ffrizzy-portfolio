@@ -10,6 +10,7 @@ import { Nav } from "@/components/layout/Nav";
 import { BackToTop } from "@/components/shared/BackToTop";
 import { Galaxy } from "@/components/shared/Galaxy";
 import { IconProvider } from "@/components/shared/Icon";
+import { PageTexture } from "@/components/shared/PageTexture";
 import { LAYOUT, SITE } from "@/lib/constants";
 import "@/styles/globals.css";
 
@@ -212,6 +213,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 its own wrapper. Canvas painted once at rest under reduced
                 motion; see Galaxy. */}
             <Galaxy />
+
+            {/* Grain and the two signal glows sit above the sky and below the
+                content, so they light the paper without ever tinting text. */}
+            <PageTexture />
 
             <Nav />
 
