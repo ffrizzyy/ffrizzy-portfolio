@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { BrandLockup, BrandMark } from "@/components/shared/Brand";
 import { Icon } from "@/components/shared/Icon";
 import { SOCIAL_LINKS, SocialIconLink } from "@/components/shared/SocialLinks";
 import { ThemeSwitch } from "@/components/shared/ThemeSwitch";
@@ -111,14 +112,10 @@ export function Nav() {
           <Link
             href="/"
             aria-label={`${SITE.shortName}, home`}
-            className="group flex items-baseline gap-2 rounded-pill px-1 py-1"
+            className="group rounded-pill px-1 py-1 text-ink transition-colors duration-200 ease-zine hover:text-signal"
           >
-            <span className="font-display text-lg font-extrabold tracking-tight text-ink">
-              {SITE.wordmark}
-            </span>
-            {/* A live status dot. The only perpetual motion is the tools strip,
-                so this is a static mark rather than a pulse. */}
-            <span aria-hidden className="size-1.5 rounded-pill bg-signal" />
+            <BrandMark className="h-7 w-auto md:hidden" />
+            <BrandLockup className="hidden h-7 w-auto md:block" />
           </Link>
 
           <nav aria-label="Sections" className="hidden md:block">
@@ -209,9 +206,8 @@ export function Nav() {
                 <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-ink/45 backdrop-blur-sm" />
                 <Dialog.Content className="dialog-content glass fixed inset-3 z-50 flex flex-col rounded-[24px] p-6">
                   <div className="flex items-center justify-between">
-                    <Dialog.Title className="font-display text-lg font-extrabold">
-                      {SITE.wordmark}
-                    </Dialog.Title>
+                    <Dialog.Title className="sr-only">{SITE.shortName}</Dialog.Title>
+                    <BrandLockup className="h-7 w-auto text-ink" />
                     <Dialog.Close asChild>
                       <button
                         type="button"
