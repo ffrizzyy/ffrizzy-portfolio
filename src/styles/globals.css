@@ -953,3 +953,258 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
 @keyframes split-flap-reveal{0%{clip-path:inset(0 0 100% 0)}23.14%{clip-path:inset(0 0 99.21% 0)}29.67%{clip-path:inset(0 0 95.55% 0)}33.95%{clip-path:inset(0 0 89.09% 0)}37.41%{clip-path:inset(0 0 79.46% 0)}40.56%{clip-path:inset(0 0 66.05% 0)}43.73%{clip-path:inset(0 0 47.69% 0)}47.38%{clip-path:inset(0 0 21.22% 0)}50%,100%{clip-path:inset(0 0 0 0)}}
 @keyframes split-flap-cover{0%,50%{clip-path:inset(0 0 0 0)}54.42%{clip-path:inset(35.75% 0 0 0)}57.44%{clip-path:inset(55.86% 0 0 0)}60.39%{clip-path:inset(70.63% 0 0 0)}63.65%{clip-path:inset(81.86% 0 0 0)}67.65%{clip-path:inset(90.23% 0 0 0)}73.17%{clip-path:inset(96% 0 0 0)}82.62%{clip-path:inset(99.25% 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
 @media (prefers-reduced-motion: reduce){.split-flap-text__flap,.split-flap-text__flap::after,.split-flap-text__shade,.split-flap-text__half{animation:none !important}}
+
+/* ------------------------------------------------------------------ *
+ * Page texture. Grain and two signal glows under the content.         *
+ * ------------------------------------------------------------------ */
+.page-texture {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-glow {
+  position: absolute;
+  display: block;
+  width: 72vmax;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.16;
+  background: radial-gradient(circle, var(--signal), transparent 62%);
+}
+
+.page-glow-a {
+  top: -30vmax;
+  right: -24vmax;
+}
+
+.page-glow-b {
+  bottom: -34vmax;
+  left: -28vmax;
+  opacity: 0.1;
+}
+
+.page-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .page-grain {
+  opacity: 0.1;
+  mix-blend-mode: screen;
+}
+
+/* ------------------------------------------------------------------ *
+ * Tape ribbon. A full-bleed band of the three claims, drifting.       *
+ * ------------------------------------------------------------------ */
+.tape-band {
+  overflow: hidden;
+}
+
+.tape-track {
+  display: flex;
+  width: max-content;
+  animation: tape-scroll 30s linear infinite;
+}
+
+.tape-band:hover .tape-track {
+  animation-play-state: paused;
+}
+
+.tape-half {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding-right: 1.75rem;
+  white-space: nowrap;
+}
+
+@keyframes tape-scroll {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Logo rails. Two copies of each row, translated by half, so the seam *
+ * lands exactly where the row restarts.                               *
+ * ------------------------------------------------------------------ */
+.logo-rail {
+  --logo-speed: 44s;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: logo-scroll var(--logo-speed) linear infinite;
+}
+
+.logo-rail--reverse .logo-track {
+  animation-direction: reverse;
+}
+
+.logo-rail:hover .logo-track,
+.logo-rail:focus-within .logo-track {
+  animation-play-state: paused;
+}
+
+@keyframes logo-scroll {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1.5px solid var(--line);
+  border-radius: 9999px;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  background: color-mix(in srgb, var(--paper-raised) 72%, transparent);
+  transition:
+    color 200ms var(--ease-out-zine),
+    border-color 200ms var(--ease-out-zine),
+    transform 200ms var(--ease-out-zine);
+}
+
+.logo-pill svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.logo-pill:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------------------ *
+ * Brand stage. The outline mark, a turning seal, and the charge.      *
+ * ------------------------------------------------------------------ */
+.brand-stage {
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--signal) 13%, transparent), transparent 62%),
+    var(--paper-raised);
+}
+
+.brand-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 34px 34px;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.seal-spin {
+  animation: seal-spin 36s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.brand-glow {
+  opacity: 0;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 6px var(--signal))
+    drop-shadow(0 0 20px var(--signal));
+  transition: opacity 250ms var(--ease-out-zine);
+}
+
+.brand-stage:hover .brand-glow,
+.brand-stage:focus-within .brand-glow {
+  opacity: 0.85;
+  animation: brand-flicker 1.8s steps(3, end) infinite;
+}
+
+@keyframes brand-flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  42% {
+    opacity: 0.45;
+  }
+  58% {
+    opacity: 0.95;
+  }
+  74% {
+    opacity: 0.6;
+  }
+}
+
+/* The outline traces itself as it arrives, where scroll timelines exist. */
+@supports (animation-timeline: view()) {
+  .brand-mark-draw path {
+    stroke-dasharray: 420;
+    animation: brand-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 12% cover 38%;
+  }
+}
+
+@keyframes brand-draw {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-track,
+  .tape-track,
+  .seal-spin,
+  .brand-glow {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .logo-track {
+    width: auto;
+    flex-wrap: wrap;
+  }
+
+  .logo-rail {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .logo-rails {
+    gap: 0.5rem;
+  }
+}
+
+@media print {
+  .page-texture,
+  .tape-band {
+    display: none !important;
+  }
+}
