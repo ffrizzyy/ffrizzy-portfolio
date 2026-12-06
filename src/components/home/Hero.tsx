@@ -155,7 +155,8 @@ export function Hero() {
                   axis="y"
                   draggable={false}
                   tilt={false}
-                  glare={false}
+                  glare
+                  glareOpacity={0.16}
                   hoverScale={1}
                   background="transparent"
                   radius={0}
@@ -171,6 +172,20 @@ export function Hero() {
                         sizes="(min-width: 768px) 32vw, 80vw"
                         priority
                       />
+                      <span
+                        aria-hidden
+                        className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/60 to-transparent p-3 pt-10"
+                      >
+                        <span className="border border-white/60 bg-black/65 px-2 py-1 font-mono text-[0.58rem] uppercase leading-tight tracking-[0.14em] text-white backdrop-blur-sm">
+                          Farrel Frizzy
+                          <span className="block text-[0.52rem] text-white/70">
+                            Portraits / 2026
+                          </span>
+                        </span>
+                        <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/85">
+                          Palembang
+                        </span>
+                      </span>
                     </div>
                   }
                   back={
