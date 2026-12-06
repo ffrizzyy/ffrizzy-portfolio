@@ -28,7 +28,7 @@ const nextConfig: NextConfig = {
   /**
    * OWASP A05, applied to every response. This is the OWASP Secure Headers
    * baseline. The Content-Security-Policy is deliberately NOT here: it needs a
-   * per-request nonce, so it is set in src/middleware.ts. Two CSP headers would
+   * per-request nonce, so it is set in src/proxy.ts. Two CSP headers would
    * both be enforced and their intersection would break the site.
    */
   async headers() {

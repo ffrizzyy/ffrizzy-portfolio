@@ -18,10 +18,6 @@ import { LAYOUT, SITE } from "@/lib/constants";
  * Substack and Medium are text pills rather than icon buttons because neither
  * mark is in the installed icon sets, and a label is clearer than a borrowed
  * glyph.
- *
- * Two of the four Instagram posts still have no URL (spec 9.2 item 11). Those
- * slides render without a link rather than with a placeholder href, so no
- * visitor can land on a dead link.
  */
 export function WritingSection() {
   const article = getFeaturedWriting();

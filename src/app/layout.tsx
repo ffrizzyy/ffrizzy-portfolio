@@ -131,7 +131,7 @@ const themeInitScript = `
 `;
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  // The nonce issued by src/middleware.ts. Next stamps its own script tags from
+  // The nonce issued by src/proxy.ts. Next stamps its own script tags from
   // the request's CSP header, but a raw <script> written here has to be handed
   // the nonce explicitly.
   const nonce = (await headers()).get("x-nonce") ?? undefined;
@@ -161,7 +161,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         />
 
         {/* Cookieless analytics, loaded only when a domain is configured, so a
-            clone without secrets makes no third-party request at all. */}
+            clone without secrets loads no analytics. The one other third-party
+            request in the build is the OpenStreetMap tile layer on the KITO
+            case study, which the CSP allows explicitly. */}
         {plausibleDomain ? (
           <Script
             defer

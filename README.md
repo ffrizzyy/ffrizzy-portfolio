@@ -1,8 +1,8 @@
 # ffrizzy-portfolio
 
 The portfolio site described by `docs/BUILD-SPEC.md` (version 2). One long
-Home page with eleven sections, plus a case study route, system pages, and a
-contact form.
+Home page with eight sections, plus a case study route, the CV page, system
+pages, and a contact form.
 
 ## Requirements
 
@@ -56,7 +56,7 @@ there, not by importing the package directly into a component.
 
 **3. A Tailwind arbitrary value must be a literal string in the source.**
 
-The hero is `min-h-[calc(100dvh-68px)]` and that `68px` is `LAYOUT.navTotal`
+The hero is `min-h-[calc(100dvh-76px)]` and that `76px` is `LAYOUT.navTotal`
 written out by hand. Interpolating it, as in
 `` `min-h-[calc(100dvh-${LAYOUT.navTotal}px)]` ``, produces a class name Tailwind
 never sees while scanning, so no CSS is generated and the rule silently does
@@ -93,9 +93,8 @@ empty box.
 
 Experience, education, certifications, the professional summary, and the CV
 page's skill categories are transcribed from the owner's CV document (two
-education entries, including high school). The Home About rail is a curated
-subset of eight; the CV page carries the full list of thirteen roles in the CV's
-own two sections.
+education entries, including high school). The CV page carries the full list of
+thirteen roles in the CV's own two sections.
 
 **The phone number in the CV header is deliberately not published.** Spec 9.1
 says so and this repository is public, so it appears in no content module, no
@@ -152,7 +151,7 @@ spec document tracks the same list.
 | `content/projects/*.ts` | One `content/projects.ts` registry | With MDX gone, a single registry is the natural equivalent and avoids ten near-identical files |
 | Spec 4.7: 11 rows in `#all` | 18 rows: the 17 project files plus the content row | Every public repository now has a case study, so the three that previously lived only in Open source joined the index, and the three newest repositories joined with them. The stat, the "N projects / N types" line and the stacked bar are all computed from the same list, so they move with it |
 | Spec 5.4: GitHub metadata optional | Read at request time with a daily cache, merged over a committed snapshot | A build-time fetch would make the build depend on the network and would still need a redeploy when the account changes. The snapshot keeps a cold build deterministic, and curated copy in `content/repos.ts` survives every sync |
-| Analytics through a script tag | Conditionally loaded Plausible plus the `track()` wrapper | The script loads only when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set, so a clone with no secrets makes no third-party request at all |
+| Analytics through a script tag | Conditionally loaded Plausible plus the `track()` wrapper | The script loads only when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set, so a clone with no secrets loads no analytics. The KITO case study's OpenStreetMap tiles are the only other third-party request, and the CSP allows that host explicitly |
 | Spec 2.7 nav: 64px, not sticky | Fixed, rounded, translucent glass bar that compacts on scroll and marks the current section | Requested directly, and spec 5.3 had already listed a sticky header as a later addition. Both the compact state and the active section come from IntersectionObserver, so spec 2.8's ban on scroll listeners still holds and nothing runs per frame |
 | Spec 2.5: no blur | `backdrop-filter` on the floating nav and the mobile sheet only | The glass request. Blur is confined to those two surfaces and is never used as the blur glow that 2.5 bans |
 | Spec 3: `/cv` redirects to the PDF | `/cv` is a real page, with the PDF as a download | HTML is searchable and linkable where a PDF is not, and one source of truth cannot drift the way a second document does. The page exports itself through the browser print pipeline, and the English and Indonesian PDFs are linked as buttons when those files are present in `public/` |
@@ -335,7 +334,7 @@ prerendering, and unavoidably `script-src 'unsafe-inline'` with it.
 
 ## Verification status
 
-Verified on Node 24.21.0 with Next.js 16.4.0.
+Verified on Node 24 with Next.js 16.4.2.
 
 - `pnpm typecheck`: clean across the whole project.
 - `pnpm build`: succeeds. The Home page, `/cv`, and `/work/[slug]` are
@@ -388,7 +387,7 @@ Route (app)
   `font-display`, `rounded-pill`, `ease-zine`, and `shadow-hard` each compile to
   a real declaration. They do.
 - The computed stats check out in the output: projects renders `17`, repositories
-  `9`, events `2+`, followers `100K+`, views `1M+`, GPA `3.97 / 4.00`.
+  `9`, events `23+`, followers `100K+`, views `1M+`, GPA `3.97 / 4.00`.
 - The next-themes pre-paint script is inlined, and `data-theme` is correctly
   absent from the server markup. That combination is what prevents a theme
   flash on load.

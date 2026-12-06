@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { IconTile, SectionHeading } from "@/components/shared/decor";
@@ -91,6 +92,7 @@ export function WorkList({ rows: allRows }: { rows: WorkRow[] }) {
   const [expanded, setExpanded] = useState(false);
   const reduceMotion = useReducedMotion();
   const isCollapsedBreakpoint = useIsCollapsedBreakpoint();
+  const groupRef = useRef<HTMLDivElement>(null);
 
   // Read the deep link on mount so /?type=research works on first load.
   useEffect(() => {
@@ -121,6 +123,42 @@ export function WorkList({ rows: allRows }: { rows: WorkRow[] }) {
     window.history.replaceState(null, "", url);
   };
 
+  /**
+   * APG radio group semantics: only the checked radio is in the tab order, and
+   * the arrow keys move both focus and selection. Home and End jump to the ends.
+   */
+  const onRadioKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const current = WORK_FILTERS.indexOf(filter);
+    let next: number;
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown":
+        next = (current + 1) % WORK_FILTERS.length;
+        break;
+      case "ArrowLeft":
+      case "ArrowUp":
+        next = (current - 1 + WORK_FILTERS.length) % WORK_FILTERS.length;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = WORK_FILTERS.length - 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    const value = WORK_FILTERS[next];
+    if (!value) return;
+    select(value);
+    groupRef.current
+      ?.querySelectorAll<HTMLElement>('[role="radio"]')
+      .item(next)
+      ?.focus();
+  };
+
   const rows = useMemo(
     () => (filter === "all" ? allRows : allRows.filter((row) => row.type === filter)),
     [allRows, filter],
@@ -145,8 +183,10 @@ export function WorkList({ rows: allRows }: { rows: WorkRow[] }) {
         </div>
 
         <div
+          ref={groupRef}
           role="radiogroup"
           aria-label="Filter projects by type"
+          onKeyDown={onRadioKeyDown}
           className="mt-10 flex flex-wrap gap-2.5"
         >
           {WORK_FILTERS.map((value) => (
@@ -154,6 +194,7 @@ export function WorkList({ rows: allRows }: { rows: WorkRow[] }) {
               key={value}
               role="radio"
               selected={filter === value}
+              tabIndex={filter === value ? 0 : -1}
               aria-label={`${FILTER_LABELS[value]}, ${counts[value] ?? 0} projects`}
               onClick={() => select(value)}
             >
@@ -213,7 +254,7 @@ export function WorkList({ rows: allRows }: { rows: WorkRow[] }) {
                   hiddenUntilExpanded(index, disclosureRange(collapsed)),
                 )}
               >
-                <a
+                <Link
                   href={row.href}
                   className={cn(
                     "group grid items-center gap-x-4 gap-y-3 px-3 py-5 md:gap-x-6",
@@ -252,7 +293,7 @@ export function WorkList({ rows: allRows }: { rows: WorkRow[] }) {
                   >
                     <Icon name="CaretRight" size={18} />
                   </span>
-                </a>
+                </Link>
               </motion.li>
             ))}
           </AnimatePresence>

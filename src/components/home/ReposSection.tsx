@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { Icon } from "@/components/shared/Icon";
 import { SectionHeading } from "@/components/shared/decor";
 import { Spotlight } from "@/components/shared/Spotlight";
@@ -151,12 +153,12 @@ export async function ReposSection() {
                     ) : null}
 
                     {repo.projectSlug ? (
-                      <a
+                      <Link
                         href={`/work/${repo.projectSlug}`}
                         className="inline-flex items-center gap-1.5 font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
                       >
                         Case study
-                      </a>
+                      </Link>
                     ) : null}
                   </div>
                 </article>

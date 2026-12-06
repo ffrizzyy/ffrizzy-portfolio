@@ -1,6 +1,8 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 
+import Link from "next/link";
+
 import { Icon } from "@/components/shared/Icon";
 import { CoverImage } from "@/components/shared/CoverImage";
 import { Reveal } from "@/components/shared/Reveal";
@@ -184,13 +186,13 @@ export function CaseStudyLayout({ project, next }: { project: Project; next: Pro
         {/* 8. Next project */}
         <div className="mt-16 border-t-2 border-ink pt-8">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">Next project</p>
-          <a
+          <Link
             href={`/work/${next.slug}`}
             className="group mt-3 inline-flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4 md:text-3xl"
           >
             {next.title}
             <Icon name="ArrowUpRight" size={22} className="nudge" />
-          </a>
+          </Link>
         </div>
       </div>
     </article>

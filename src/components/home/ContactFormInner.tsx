@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Turnstile } from "@marsidev/react-turnstile";
+import { useTheme } from "next-themes";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
@@ -33,6 +34,9 @@ export function ContactFormInner() {
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | undefined>(undefined);
+  // The site switches themes by hand and never follows the OS, so Turnstile's
+  // "auto" mode would ignore the reader's choice. Resolve it here instead.
+  const { resolvedTheme } = useTheme();
 
   const {
     register,
@@ -173,7 +177,7 @@ export function ContactFormInner() {
             <Turnstile
               siteKey={turnstileSiteKey}
               onSuccess={setTurnstileToken}
-              options={{ theme: "auto" }}
+              options={{ theme: resolvedTheme === "dark" ? "dark" : "light" }}
             />
           ) : (
             <p className="font-mono text-xs text-ink-muted">

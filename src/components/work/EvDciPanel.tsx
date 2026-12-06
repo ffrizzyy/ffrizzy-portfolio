@@ -39,14 +39,14 @@ const RANK_TREND = [
 const PEERS = [
   { province: "Gorontalo", rank: 20, score2023: 35.1, score2024: 38.1, change: 10 },
   { province: "Southeast Sulawesi", rank: 21, score2023: 35.2, score2024: 37.8, change: 8 },
-  { province: "South Sumatera", rank: 22, score2023: 37.6, score2024: 36.4, change: -2 },
+  { province: "South Sumatra", rank: 22, score2023: 37.6, score2024: 36.4, change: -2 },
   { province: "Aceh", rank: 23, score2023: 37.4, score2024: 36.3, change: -1 },
   { province: "Maluku", rank: 24, score2023: 38.1, score2024: 36.1, change: -6 },
   { province: "West Nusa Tenggara", rank: 25, score2023: 37.1, score2024: 35.5, change: -1 },
   { province: "Central Kalimantan", rank: 26, score2023: 35.5, score2024: 35.5, change: 2 },
 ];
 
-const HIGHLIGHT = "South Sumatera";
+const HIGHLIGHT = "South Sumatra";
 
 const axisTick = {
   fill: "var(--ink-muted)",
@@ -176,11 +176,42 @@ export function EvDciPanel() {
           View the data
         </summary>
 
-        <div className="mt-4 overflow-x-auto">
+        <div className="mt-4 flex flex-col gap-6 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="sr-only">South Sumatra rank from 2021 to 2024</caption>
+            <thead>
+              <tr className="border-b-2 border-ink">
+                <th scope="col" className="py-2 pr-4 font-mono text-xs uppercase tracking-[0.14em]">
+                  Year
+                </th>
+                <th scope="col" className="py-2 pr-4 font-mono text-xs uppercase tracking-[0.14em]">
+                  Rank
+                </th>
+                <th scope="col" className="py-2 font-mono text-xs uppercase tracking-[0.14em]">
+                  Places moved
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {RANK_TREND.map((row, index) => {
+                const previous = RANK_TREND[index - 1];
+                const moved = previous ? previous.rank - row.rank : null;
+                return (
+                  <tr key={row.year} className="border-b border-line">
+                    <td className="py-2 pr-4 text-ink">{row.year}</td>
+                    <td className="py-2 pr-4 num">{row.rank}</td>
+                    <td className="py-2 num">
+                      {moved === null ? "-" : moved > 0 ? `+${moved}` : String(moved)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+
           <table className="w-full border-collapse text-left text-sm">
             <caption className="sr-only">
-              South Sumatra rank from 2021 to 2024, and 2023 against 2024 scores for neighbouring
-              provinces
+              2024 rank and 2023 against 2024 scores for neighbouring provinces
             </caption>
             <thead>
               <tr className="border-b-2 border-ink">
@@ -202,33 +233,9 @@ export function EvDciPanel() {
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-line">
-                <td className="py-2 pr-4 text-ink">South Sumatra, 2021</td>
-                <td className="py-2 pr-4 num">21</td>
-                <td className="py-2 pr-4 num">-</td>
-                <td className="py-2 pr-4 num">-</td>
-                <td className="py-2 num">-</td>
-              </tr>
-              <tr className="border-b border-line">
-                <td className="py-2 pr-4 text-ink">South Sumatra, 2022</td>
-                <td className="py-2 pr-4 num">23</td>
-                <td className="py-2 pr-4 num">-</td>
-                <td className="py-2 pr-4 num">-</td>
-                <td className="py-2 num">-</td>
-              </tr>
-              <tr className="border-b border-line">
-                <td className="py-2 pr-4 text-ink">South Sumatra, 2023</td>
-                <td className="py-2 pr-4 num">19</td>
-                <td className="py-2 pr-4 num">-</td>
-                <td className="py-2 pr-4 num">-</td>
-                <td className="py-2 num">-</td>
-              </tr>
               {PEERS.map((row) => (
                 <tr key={row.province} className="border-b border-line">
-                  <td className="py-2 pr-4 text-ink">
-                    {row.province}
-                    {row.province === HIGHLIGHT ? " (2024)" : ""}
-                  </td>
+                  <td className="py-2 pr-4 text-ink">{row.province}</td>
                   <td className="py-2 pr-4 num">{row.rank}</td>
                   <td className="py-2 pr-4 num">{row.score2023.toFixed(1)}</td>
                   <td className="py-2 pr-4 num">{row.score2024.toFixed(1)}</td>

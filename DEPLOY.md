@@ -1,7 +1,7 @@
 # Deploying
 
-The site is a Next.js 16 app with a middleware proxy that sets a nonce based
-Content Security Policy, and one API route. That combination needs a host that
+The site is a Next.js 16 app with a proxy (the file Next renamed middleware to)
+that sets a nonce based Content Security Policy, and one API route. That combination needs a host that
 runs Node, which means Vercel, Netlify, or a container. It cannot go on GitHub
 Pages as it stands, because Pages only serves static files.
 

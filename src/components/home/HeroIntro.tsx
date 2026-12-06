@@ -39,6 +39,11 @@ export function HeroIntro({ children, className }: { children: ReactNode; classN
     () => {
       gsap.registerPlugin(ScrollTrigger);
 
+      // Releases the CSS start state in globals.css. It is set here rather than
+      // on mount so a chunk that never executes leaves the fallback animation to
+      // reveal the hero.
+      if (scope.current) scope.current.dataset.heroLive = "true";
+
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -113,7 +118,7 @@ export function HeroIntro({ children, className }: { children: ReactNode; classN
   );
 
   return (
-    <div ref={scope} className={className}>
+    <div ref={scope} className={`hero-intro ${className ?? ""}`}>
       {children}
     </div>
   );

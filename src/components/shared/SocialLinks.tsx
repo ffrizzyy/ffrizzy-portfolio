@@ -8,8 +8,8 @@ import { SITE } from "@/lib/constants";
  * footer cannot drift apart. Each entry carries its own accessible name; the
  * marks are icon-only because a reader recognises them faster than the words.
  *
- * The navbar only shows the two work accounts. The hero and the footer show all
- * four, because that is where a visitor looks for a way to reach the owner.
+ * The navbar, the hero, and the footer all show the same four accounts, so the
+ * route to the owner is identical wherever a visitor looks.
  */
 export const SOCIAL_LINKS = [
   { key: "github", label: "GitHub", href: SITE.github, icon: "GithubLogo" },
@@ -33,7 +33,7 @@ export function SocialIconLink({
   return (
     <TrackedLink
       href={link.href}
-      event={ANALYTICS_EVENTS.projectOutbound}
+      event={ANALYTICS_EVENTS.socialOutbound}
       eventProps={{ target: link.key }}
       external
       ariaLabel={link.label}

@@ -24,12 +24,12 @@ export default function Loading() {
           <div className="aspect-[4/5] bg-paper-sunken md:col-span-5" />
         </div>
 
-        {/* Stat row shape */}
+        {/* Stat row shape: six tiles, two rows of three, matching StatGrid */}
         <div className="mt-24 grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-6">
-          {Array.from({ length: 5 }, (_, index) => (
+          {Array.from({ length: 6 }, (_, index) => (
             <div
               key={index}
-              className={`flex flex-col gap-4 border-t border-line pt-8 ${index >= 3 ? "sm:col-span-2 md:col-span-3" : "md:col-span-2"}`}
+              className="flex flex-col gap-4 border-t border-line pt-8 md:col-span-2"
             >
               <div className="size-10 bg-paper-sunken" />
               <div className="h-10 w-24 bg-paper-sunken" />

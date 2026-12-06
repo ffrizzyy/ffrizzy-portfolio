@@ -6,7 +6,7 @@ import SplitFlapText from "@/components/reactbits/SplitFlapText";
 import { CopyNameButton } from "@/components/shared/CopyNameButton";
 import { Icon, type IconName } from "@/components/shared/Icon";
 import { TrackedLink } from "@/components/shared/TrackedLink";
-import { ButtonLink } from "@/components/ui/Button";
+import { CvDownloadLink } from "@/components/shared/CvDownloadLink";
 import { TagChip } from "@/components/ui/Chip";
 import type { TimelineEntry } from "@/content/schema";
 import { ANALYTICS_EVENTS } from "@/lib/analytics";
@@ -162,9 +162,7 @@ export default async function CvPage() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-start gap-3">
-                <div
-                  role="heading"
-                  aria-level={1}
+                <h1
                   aria-label={SITE.name}
                   className="flex flex-col items-start gap-1"
                 >
@@ -186,7 +184,7 @@ export default async function CvPage() {
                       <span className="hidden text-3xl print:block md:text-4xl">{line}</span>
                     </div>
                   ))}
-                </div>
+                </h1>
                 {/* The name is long and hyphenated, so a form or an email wants
                     it copied verbatim rather than retyped. Hidden in print,
                     where there is nothing to click. */}
@@ -204,22 +202,12 @@ export default async function CvPage() {
             <div className="no-print flex flex-wrap items-center gap-3">
               {downloads.map((item) =>
                 item.ready ? (
-                  <ButtonLink
+                  <CvDownloadLink
                     key={item.badge}
                     href={item.href}
-                    variant="primary"
-                    size="md"
-                    /* Without this the accessible name runs the parts together as
-                       "Download CVEN", because the language badge is a separate
-                       span and text nodes concatenate with no space. */
-                    aria-label={item.label}
-                  >
-                    <Icon name="DownloadSimple" size={18} className="shrink-0" />
-                    Download CV
-                    <span aria-hidden className="num text-xs uppercase tracking-[0.12em] opacity-80">
-                      {item.badge}
-                    </span>
-                  </ButtonLink>
+                    label={item.label}
+                    badge={item.badge}
+                  />
                 ) : null,
               )}
             </div>
@@ -231,7 +219,7 @@ export default async function CvPage() {
                 {item.external ? (
                   <TrackedLink
                     href={item.href}
-                    event={ANALYTICS_EVENTS.projectOutbound}
+                    event={ANALYTICS_EVENTS.contactOutbound}
                     eventProps={{ target: "cv-contact" }}
                     external
                     className="touch-target inline-flex items-center gap-1.5 text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
@@ -308,13 +296,13 @@ export default async function CvPage() {
             {selectedProjects.map((project) => (
               <li key={project.slug} className="flex flex-col gap-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <a
+                  <Link
                     href={`/work/${project.slug}`}
                     className="touch-target group inline-flex items-center gap-1 text-base font-medium text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-signal"
                   >
                     {project.title}
                     <Icon name="ArrowUpRight" size={14} className="nudge shrink-0" />
-                  </a>
+                  </Link>
                   <span className="num text-xs text-ink-muted">{project.period}</span>
                 </div>
                 <p className="max-w-[68ch] text-sm text-ink-muted">{project.outcome}</p>
@@ -370,12 +358,12 @@ export default async function CvPage() {
                   <p className="max-w-[68ch] text-sm text-ink-muted">{repo.description}</p>
 
                   {repo.projectSlug ? (
-                    <a
+                    <Link
                       href={`/work/${repo.projectSlug}`}
                       className="touch-target w-fit text-sm font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
                     >
                       Case study
-                    </a>
+                    </Link>
                   ) : null}
                 </li>
               ))}
@@ -464,13 +452,13 @@ export default async function CvPage() {
         </CvSection>
 
         <div className="no-print mt-12 flex flex-wrap items-center gap-6 border-t border-line pt-6">
-          <a
+          <Link
             href="/"
             className="touch-target group inline-flex items-center gap-1.5 text-base font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
           >
             <Icon name="ArrowLeft" size={18} className="nudge-left" />
             Back to the portfolio
-          </a>
+          </Link>
         </div>
       </div>
     </div>

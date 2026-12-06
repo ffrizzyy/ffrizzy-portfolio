@@ -10,8 +10,7 @@ import {
   useReducedMotion,
   type AnimationPlaybackControls
 } from 'motion/react';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { ArrowUp02Icon } from '@hugeicons/core-free-icons';
+import { ArrowUp } from '@phosphor-icons/react';
 
 export type SlingAxis = 'any' | 'horizontal' | 'vertical';
 
@@ -462,7 +461,7 @@ const SlingButton: React.FC<SlingButtonProps> = ({
         >
           <span className="flex h-full w-full items-center justify-center rounded-full [background:var(--sl-pad)] [color:var(--sl-icon)] [transition:transform_160ms_cubic-bezier(0.23,1,0.32,1)] group-data-[held]/pad:scale-[0.97] group-data-[armed]/pad:scale-[1.04] [@media(hover:hover)_and_(pointer:fine)]:group-hover/pad:group-not-data-[held]/pad:group-not-aria-disabled/pad:scale-[1.02] motion-reduce:transition-none motion-reduce:transform-none!">
             <span ref={iconRef} className="inline-flex will-change-transform">
-              {children ?? <HugeiconsIcon icon={ArrowUp02Icon} size={Math.round(size * 0.4)} strokeWidth={2.2} />}
+              {children ?? <ArrowUp size={Math.round(size * 0.4)} weight="bold" />}
             </span>
           </span>
         </button>
