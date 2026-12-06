@@ -12,7 +12,9 @@ export function LogoSection() {
         <h2 id="logo-title" className="sr-only">
           The ffrizzy mark
         </h2>
-        <LogoStage />
+        <div className="py-4 md:py-8">
+          <LogoStage />
+        </div>
       </div>
     </section>
   );

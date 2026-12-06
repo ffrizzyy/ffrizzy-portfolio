@@ -20,13 +20,13 @@ export function LogoStage() {
   const dark = mounted && resolvedTheme === "dark";
 
   return (
-    <div className="mx-auto h-64 w-full max-w-3xl sm:h-80 md:h-[24rem]">
+    <div className="mx-auto h-80 w-full max-w-2xl sm:h-[22rem] md:h-[26rem]">
       <ElectricLogo
         src={dark ? "/brand/ffr-mark-white-outline.svg" : "/brand/ffr-mark-black-outline.svg"}
         theme={dark ? "dark" : "light"}
         color={dark ? "#e8ecff" : "#1d2eb8"}
         glowColor={dark ? "#7c8dff" : "#4a5cf0"}
-        scale={0.5}
+        scale={0.46}
         intensity={1}
         glow={1}
         thickness={1.5}

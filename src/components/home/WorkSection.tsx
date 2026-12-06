@@ -1,5 +1,7 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
+import { KhaleevWordmark } from "@/components/home/KhaleevWordmark";
 import { CoverImage } from "@/components/shared/CoverImage";
 import { Icon } from "@/components/shared/Icon";
 import { SectionHeading } from "@/components/shared/decor";
@@ -30,6 +32,7 @@ const SELECTED: {
   kicker: string;
   cover?: string;
   logo?: string;
+  logoNode?: ReactNode;
 }[] = [
   {
     name: "djournl",
@@ -48,7 +51,7 @@ const SELECTED: {
     name: "khaleev",
     title: "Khaleev",
     kicker: "RAG with citations",
-    logo: "/images/logos/khaleev-mark.png",
+    logoNode: <KhaleevWordmark className="h-10 w-auto text-ink sm:h-11" />,
   },
   { name: "kerinci-lang", title: "KerinciLang", kicker: "Programming language" },
   {
@@ -104,7 +107,7 @@ export async function WorkSection() {
         </p>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {selected.map(({ name, title, kicker, cover: itemCover, logo, repo }, index) => {
+          {selected.map(({ name, title, kicker, cover: itemCover, logo, logoNode, repo }, index) => {
             const cover = itemCover ?? coverFor(repo.projectSlug);
             const caseHref = repo.projectSlug ? `/work/${repo.projectSlug}` : undefined;
 
@@ -126,19 +129,22 @@ export async function WorkSection() {
                         sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                         className="transition-transform duration-300 ease-zine group-hover:scale-[1.03]"
                       />
-                    ) : logo ? (
+                    ) : logo || logoNode ? (
                       <span className="flex h-full flex-col justify-between p-4">
                         <span className="num self-end text-[0.6rem] uppercase tracking-[0.16em] text-ink-muted">
                           {String(index + 1).padStart(2, "0")} / Selected
                         </span>
                         <span className="flex flex-1 items-center justify-center">
                           {/* The tool's own mark, not a fabricated screenshot. */}
-                          <img
-                            src={logo}
-                            alt=""
-                            loading="lazy"
-                            className="max-h-24 w-auto max-w-[14rem] object-contain"
-                          />
+                          {logoNode ??
+                            (logo ? (
+                              <img
+                                src={logo}
+                                alt=""
+                                loading="lazy"
+                                className="max-h-24 w-auto max-w-[14rem] object-contain"
+                              />
+                            ) : null)}
                         </span>
                         <span className="num truncate text-[0.6rem] uppercase tracking-[0.14em] text-ink-muted">
                           {repo.topics.slice(0, 3).join(" / ") || repo.language}

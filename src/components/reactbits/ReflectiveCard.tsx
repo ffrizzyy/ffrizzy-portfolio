@@ -24,6 +24,7 @@ export interface ReflectiveCardProps {
   glare?: number;
   enableTilt?: boolean;
   tiltStrength?: number;
+  mirrorX?: boolean;
   intro?: boolean;
   width?: number | string;
   height?: number | string;
@@ -44,6 +45,7 @@ interface Settings {
   glare: number;
   enableTilt: boolean;
   tiltStrength: number;
+  mirrorX: boolean;
   radius: number;
   theme: number;
   intro: boolean;
@@ -423,6 +425,7 @@ const ReflectiveCard = ({
   glare = 0.5,
   enableTilt = true,
   tiltStrength = 12,
+  mirrorX = false,
   intro = true,
   width = 320,
   height = 500,
@@ -449,6 +452,7 @@ const ReflectiveCard = ({
     glare: clamp(glare, 0, 1),
     enableTilt,
     tiltStrength: clamp(tiltStrength, 0, 30),
+    mirrorX,
     radius: Math.max(0, radius),
     theme: palette === "light" ? 1 : 0,
     intro,
@@ -596,7 +600,8 @@ const ReflectiveCard = ({
     const aimAt = (event: PointerEvent) => {
       const rect = root.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const horizontal = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const nx = settingsRef.current.mirrorX ? -horizontal : horizontal;
       const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
       pointer.x = nx * size.width * 0.5;
       pointer.y = ny * size.height * 0.5;

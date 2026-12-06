@@ -109,7 +109,8 @@ export function HeroCard() {
               shine={0.9}
               glare={0.55}
               bevel={2}
-              enableTilt={false}
+              tiltStrength={7}
+              mirrorX
               intro={false}
               className="h-full w-full"
             >
@@ -131,16 +132,16 @@ export function HeroCard() {
                   }`}
                 >
                   <p className="font-display text-lg font-extrabold uppercase leading-[1.05] tracking-[-0.02em]">
-                    I build the whole thing: model, data, story.
+                    From notebook to product.
                   </p>
                   <p
                     className={`mt-3 text-[0.8rem] leading-5 ${
                       dark ? "text-white/70" : "text-black/65"
                     }`}
                   >
-                    Information Systems graduate in Jakarta, shipping AI web apps
-                    and the dashboards around them. Currently open to AI
-                    engineering roles.
+                    I build AI web apps end to end: the model, the dashboard
+                    around it, and the story that gets it adopted. Information
+                    Systems graduate in Jakarta, open to AI engineering roles.
                   </p>
                 </div>
 
