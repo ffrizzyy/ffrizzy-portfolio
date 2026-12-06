@@ -84,13 +84,13 @@ export function Nav() {
    * to become absolute links back to it.
    *
    * This was a real bug: on /cv and on a case study the links stayed as bare
-   * `#all` fragments, the browser could not scroll to an id that does not exist
-   * on that document, and nothing happened at all. The reader was stranded on
-   * the page they were already on.
+   * `#work` fragments, the browser could not scroll to an id that does not
+   * exist on that document, and nothing happened at all. The reader was
+   * stranded on the page they were already on.
    *
    * About is the one entry that is a route rather than an anchor, so it is
    * handed back untouched and rendered as a Next Link: it never becomes a
-   * `/#about` style fragment, because there is no such section any more.
+   * `/#about` style fragment, because there is no such section.
    */
   const onHome = pathname === "/";
   const hrefFor = (anchor: string) =>
@@ -140,13 +140,7 @@ export function Nav() {
                 );
 
                 return (
-                  <li
-                    key={link.href}
-                    // The route entry sits last and is set off by a hairline, so
-                    // it reads as a destination rather than as one more stop on
-                    // the scroll the other entries share.
-                    className={cn(route && "ml-1 border-l border-line pl-2")}
-                  >
+                  <li key={link.href}>
                     {route ? (
                       <Link
                         href={link.href}

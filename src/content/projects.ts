@@ -594,7 +594,7 @@ export const FEATURED_ORDER = [
 ] as const;
 
 /**
- * The filter vocabulary lives in src/lib/work-filters.ts. It moved out of this
- * file because a Client Component importing it from here pulled this whole
- * catalogue into the client bundle.
+ * The home page renders the five featured slugs above as case-study rows; the
+ * rest of the catalogue is reachable through the open-source table and the
+ * "more case studies" line in the work section.
  */

@@ -1,11 +1,7 @@
 import { cache } from "react";
 
 import type { Project, Repo } from "@/content/schema";
-import {
-  buildWorkRows,
-  projectList,
-  type WorkRow,
-} from "@/lib/content";
+import { projectList } from "@/lib/content";
 import { getRepos } from "@/lib/github.server";
 import { buildRepoProjects, isRepoEligible, repoProjectSlug } from "@/lib/repo-projects";
 
@@ -28,11 +24,6 @@ const curatedSlugs = projectList.map((project) => project.slug);
 export const getWorkProjects = cache(async (): Promise<Project[]> => {
   const repos = await getRepos();
   return [...projectList, ...buildRepoProjects(repos, curatedSlugs)];
-});
-
-/** The rows for the work index on the Home page. */
-export const getWorkRows = cache(async (): Promise<WorkRow[]> => {
-  return buildWorkRows(await getWorkProjects());
 });
 
 /**

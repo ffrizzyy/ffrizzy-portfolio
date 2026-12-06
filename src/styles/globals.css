@@ -673,78 +673,15 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
     margin-block: -0.25rem;
   }
 
-  /* Kept for the pill variant only. A progress dot is a button with a
-     fixed 6px height and border-box sizing, so padding cannot grow it;
-     this pseudo-element is what widens that one, and it works there
-     because the element is a button rather than an inline <a>. It paints
-     nothing, and `isolate` on the base rule gives the element its own
-     stacking context so a z-index below the label cannot escape behind
+  /* Extends the hit area of a small control without changing its paint.
+     It paints nothing, and `isolate` on the base rule gives the element its
+     own stacking context so a z-index below the label cannot escape behind
      an ancestor surface. */
   .touch-target::after {
     content: "";
     position: absolute;
     inset: -0.25rem 0;
     z-index: -1;
-  }
-
-  /* The carousel progress dots are 6px tall by design, so a vertical inset
-     alone cannot reach 24px. They already sit 8px apart, which is why the
-     enlargement is allowed to overlap into the gutter between two dots: a
-     tap that lands there belongs to one of the two, never to the slide
-     underneath. The visible dot is unchanged. */
-  .touch-target-pill::after {
-    inset: -0.5625rem 0;
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * Pointer spotlight on cards.                                         *
- *                                                                     *
- * React Bits' spotlight card, adapted to this surface. The wash is a  *
- * pseudo-element at z-index -1 inside an isolated stacking context,   *
- * so it paints over the card's own background and border and under    *
- * its text: nothing is ever laid on top of the copy. It is mixed at   *
- * 20% of one accent, which on paper reads as raking light rather than *
- * a second colour entering the palette.                               *
- *                                                                     *
- * The coordinates arrive as --spot-x / --spot-y, written to the host  *
- * by Spotlight.tsx. Nothing here animates except the wash's opacity.  *
- * ------------------------------------------------------------------ */
-.spotlight-host {
-  position: relative;
-}
-
-.spotlight-host .spot-card {
-  position: relative;
-  isolation: isolate;
-  --spot-tint: var(--signal);
-}
-
-/* The one signal-filled cell uses ink, because a signal wash on signal is
-   invisible. */
-.spotlight-host[data-spotlight="ink"] .spot-card {
-  --spot-tint: var(--on-signal);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight-host .spot-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(
-      240px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-      color-mix(in srgb, var(--spot-tint) 20%, transparent),
-      transparent 72%
-    );
-    transition: opacity 200ms var(--ease-out-zine);
-  }
-
-  .spotlight-host:hover .spot-card::before,
-  .spotlight-host:focus-within .spot-card::before {
-    opacity: 1;
   }
 }
 
@@ -815,36 +752,6 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
   outline: 3px solid var(--signal);
   outline-offset: 4px;
   border-radius: 9999px;
-}
-
-/* ------------------------------------------------------------------ *
- * Depth carousel. The slide arrives from behind the paper: the       *
- * plate sits under it, offset like the hard shadow, and the slide     *
- * travels in Z. The controls are untouched.                          *
- * ------------------------------------------------------------------ */
-.carousel-stage {
-  position: relative;
-  isolation: isolate;
-  perspective: 1200px;
-  perspective-origin: 50% 30%;
-  padding: 0 8px 8px 0;
-}
-
-.carousel-stage::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  right: 0;
-  bottom: 0;
-  left: 8px;
-  z-index: -1;
-  border: 1px solid var(--line);
-  background: var(--paper-sunken);
-}
-
-.carousel-slide {
-  border: 1px solid var(--line);
-  background: var(--paper-raised);
 }
 
 /* ------------------------------------------------------------------ *

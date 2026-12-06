@@ -19,10 +19,9 @@ import { isRouteHref, LAYOUT, NAV_LINKS } from "@/lib/constants";
  *
  * - It carries NAV_LINKS verbatim, so the entries read in the same order as the
  *   desktop bar and the menu sheet; see the note on MOBILE_ENTRIES below for why
- *   no entry is retargeted here. Seven single-word labels is the most the bar
- *   holds on a 360px phone, which is why the label size and tracking are a notch
- *   smaller than they were at six. The About entry is a route rather than an
- *   anchor, so below md it opens /cv rather than scrolling, and it carries no
+ *   no entry is retargeted here. Four labels leave room for a comfortable size
+ *   on a 360px phone. The About entry is a route rather than an anchor, so below
+ *   md it opens /cv rather than scrolling, and it carries no
  *   IntersectionObserver target.
  * - It reads no scroll position. The active entry comes from an
  *   IntersectionObserver over the same section ids the desktop nav watches, so
@@ -127,7 +126,7 @@ export function MobileNav() {
 
           const className = cn(
             "group relative flex min-h-[3.875rem] items-center justify-center px-0.5 text-center",
-            "whitespace-nowrap font-mono text-[0.62rem] uppercase tracking-[0.06em] transition-colors duration-200 ease-zine",
+            "whitespace-nowrap font-mono text-xs uppercase tracking-[0.08em] transition-colors duration-200 ease-zine",
             isActive ? "text-ink" : "text-ink-muted hover:text-ink",
           );
 

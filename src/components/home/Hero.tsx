@@ -105,7 +105,7 @@ export function Hero() {
           <div data-hero="cta" className="mt-10 flex flex-col items-start gap-5">
             <div className="flex flex-wrap items-center gap-4">
               <Magnetic>
-                <ButtonLink href="#all" variant="primary" size="md">
+                <ButtonLink href="#work" variant="primary" size="md">
                   View work
                 </ButtonLink>
               </Magnetic>
