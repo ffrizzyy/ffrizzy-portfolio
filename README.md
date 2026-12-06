@@ -374,7 +374,7 @@ Route (app)
   payload, which is not page copy.
 - Every motion in spec 2.8 was confirmed in the compiled CSS and client
   JavaScript: the scroll-driven reveals, the marker and sticker pop-ins, the
-  count-up, the flow connectors, the timeline rail, the split-flap name, and the
+  count-up, the flow connectors, the timeline rail, and the
   `@view-transition` rule with its reduced-motion override all reached the
   output.
 - The token layer was checked by reading the compiled CSS rather than the

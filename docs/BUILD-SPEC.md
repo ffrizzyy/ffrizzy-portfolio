@@ -1763,6 +1763,10 @@ sling, orbit, split-flap, and accordion-gallery rules in `globals.css`. The
 content carousel's `.carousel-stage` and `.carousel-slide` rules stay because
 that component stays.
 
+A later pass removed `reactbits/SplitFlapText.tsx` as well. The CV name is now a
+static two-line display lockup, with the surname set as an outlined stroke that
+prints solid, so no motion component is involved.
+
 ### 13.14 Round 12: the frame budget
 
 Round 11 shipped the registry components at their registry settings, and the

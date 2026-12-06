@@ -183,7 +183,7 @@ export function Hero() {
                           </span>
                         </span>
                         <span className="font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/85">
-                          Palembang
+                          Jakarta
                         </span>
                       </span>
                     </div>
