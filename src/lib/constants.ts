@@ -102,12 +102,16 @@ export const SITE = {
   instagram: "https://www.instagram.com/farrel_blablablabla/",
   medium: "https://ffrizzy.medium.com/",
   substack: "https://ffrizzy.substack.com/",
-  /** The deployed site, as the CV header lists it. */
-  website: "https://ffrizzy.vercel.app",
+  /**
+   * The deployed site, as the CV header lists it. Follows the configured
+   * production URL so a domain move does not leave the CV advertising the old
+   * one; the Vercel URL is only the fallback for a clone with no env.
+   */
+  website: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ffrizzy.vercel.app").replace(/\/+$/, ""),
   /** The English CV. Offered first, and the one the hero button leads to. */
   cvPath: "/Farrel-Frizzy-CV.pdf",
   /** The same CV in Bahasa Indonesia. */
   cvPathId: "/Farrel-Frizzy-CV-ID.pdf",
   cvRoute: "/cv",
-  copyright: "2026 Muhammad Farrel Al-Wafi Frizzy",
+  copyrightName: "Muhammad Farrel Al-Wafi Frizzy",
 } as const;

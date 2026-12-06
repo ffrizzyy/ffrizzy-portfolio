@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 import { useState } from "react";
 
 import { Icon } from "@/components/shared/Icon";
@@ -48,7 +48,17 @@ export function Carousel({
     setIndex(target);
   };
 
-  const onKeyDown = (event: React.KeyboardEvent) => {
+  /**
+   * Only the carousel's own controls opt into arrow-key paging. Without this
+   * guard a focused link inside a slide would have ArrowLeft/ArrowRight
+   * swallowed, so the reader could not move the caret or scroll the slide.
+   */
+  const onKeyDown = (event: KeyboardEvent) => {
+    const target = event.target as HTMLElement;
+    const fromControl =
+      target === event.currentTarget || target.closest("[data-carousel-control]");
+    if (!fromControl) return;
+
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       go(index - 1);
@@ -72,11 +82,12 @@ export function Carousel({
           the incoming slide travels forward out of the page rather than sliding
           flat across it. Every control below is unchanged. */}
       <div className="carousel-stage">
-        {/* Keyed on index so the slide-in animation replays on every change, and
-            carries aria-live so the new slide is announced. */}
+        {/* Keyed on index so the slide-in animation replays on every change.
+            The live region lives outside it: a region that is rebuilt with the
+            slide is a new node to assistive technology, and a new node does not
+            announce. */}
         <motion.div
           key={index}
-          aria-live="polite"
           className={cn(
             "slide-panel carousel-slide",
             direction < 0 && "slide-panel-back",
@@ -99,6 +110,9 @@ export function Carousel({
             {slides[index]}
           </div>
         </motion.div>
+        <p aria-live="polite" className="sr-only">
+          Slide {index + 1} of {count}: {labels[index] ?? ""}
+        </p>
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-4 border border-line bg-paper-raised p-4">
@@ -112,6 +126,7 @@ export function Carousel({
               <button
                 key={dotIndex}
                 type="button"
+                data-carousel-control
                 aria-label={`Go to slide ${dotIndex + 1}: ${labels[dotIndex] ?? ""}`}
                 aria-current={dotIndex === index}
                 onClick={() => go(dotIndex)}
@@ -129,6 +144,7 @@ export function Carousel({
           <div className="flex items-center gap-2">
             <button
               type="button"
+              data-carousel-control
               onClick={() => go(index - 1)}
               aria-label="Previous slide"
               className="grid size-11 place-items-center border-2 border-ink text-ink transition-colors hover:bg-signal hover:text-on-signal active:scale-[0.94]"
@@ -137,6 +153,7 @@ export function Carousel({
             </button>
             <button
               type="button"
+              data-carousel-control
               onClick={() => go(index + 1)}
               aria-label="Next slide"
               className="grid size-11 place-items-center border-2 border-ink text-ink transition-colors hover:bg-signal hover:text-on-signal active:scale-[0.94]"

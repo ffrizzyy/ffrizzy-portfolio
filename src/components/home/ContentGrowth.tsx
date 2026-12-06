@@ -99,7 +99,7 @@ export function ContentGrowth() {
               <li key={account.id}>
                 <TrackedLink
                   href={account.url}
-                  event={ANALYTICS_EVENTS.projectOutbound}
+                  event={ANALYTICS_EVENTS.socialOutbound}
                   eventProps={{ target: account.id }}
                   external
                   className="group inline-flex h-10 items-center gap-2 rounded-pill border-2 border-ink px-4 text-sm text-ink transition-colors duration-200 ease-zine hover:bg-signal hover:text-on-signal"

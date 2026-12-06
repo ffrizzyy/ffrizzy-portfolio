@@ -37,7 +37,6 @@ export const projectSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
   type: projectTypeSchema,
-  featured: z.boolean(),
   role: z.string().min(1),
   period: z.string().min(1),
   /** One line, real numbers only, 25 words or fewer. Spec 10.2. */

@@ -2,6 +2,8 @@
 
 import * as Popover from "@radix-ui/react-popover";
 
+import { Z } from "@/lib/constants";
+
 /**
  * Spec 4.2: every stat carries a method and an asOf date, and the reader can
  * open "How is this counted?" to see both.
@@ -16,17 +18,28 @@ import * as Popover from "@radix-ui/react-popover";
  * interactive control out of the server-rendered HTML. The 32 KB it costs is
  * accepted rather than moved around.
  */
-export function CountedPopover({ method, asOf }: { method: string; asOf: string }) {
+export function CountedPopover({
+  method,
+  asOf,
+  label,
+}: {
+  method: string;
+  asOf: string;
+  /** Names the stat, so six triggers on one page do not share one accessible name. */
+  label: string;
+}) {
   return (
     <Popover.Root>
       <Popover.Trigger className="touch-target w-fit text-sm text-ink-muted underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-ink hover:decoration-signal">
         How is this counted?
+        <span className="sr-only"> {label}</span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
           sideOffset={8}
           collisionPadding={16}
-          className="reveal-fade z-[60] max-w-xs border-2 border-ink bg-paper-raised p-4 shadow-hard"
+          style={{ zIndex: Z.dialog }}
+          className="reveal-fade max-w-xs border-2 border-ink bg-paper-raised p-4 shadow-hard"
         >
           <p className="text-sm text-ink">{method}</p>
           <p className="num mt-3 text-xs uppercase tracking-[0.14em] text-ink-muted">

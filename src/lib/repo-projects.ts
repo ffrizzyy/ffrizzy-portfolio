@@ -93,7 +93,6 @@ export function repoToProject(repo: Repo): Project {
     slug: repoProjectSlug(repo.name),
     title: titleFromRepoName(repo.name),
     type: "build",
-    featured: false,
     generated: true,
     role: "Public repository on GitHub",
     period: created || pushed || "Public on GitHub",

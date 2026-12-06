@@ -20,13 +20,15 @@ export function Footer() {
   return (
     <footer className="border-t border-line">
       <div className={`${LAYOUT.container} flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between`}>
-        <p className="text-sm text-ink-muted">{SITE.copyright}</p>
+        <p className="text-sm text-ink-muted">
+          {`© ${new Date().getFullYear()} ${SITE.copyrightName}`}
+        </p>
 
         <ul className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
           <li>
             <TrackedLink
               href={`mailto:${SITE.email}`}
-              event={ANALYTICS_EVENTS.projectOutbound}
+              event={ANALYTICS_EVENTS.contactOutbound}
               eventProps={{ target: "email" }}
               ariaLabel={`Email ${SITE.email}`}
               className="touch-target group inline-flex items-center gap-2 text-ink transition-colors duration-200 ease-zine hover:text-signal"
@@ -47,12 +49,12 @@ export function Footer() {
           ))}
           <li>
             <CvLink
-              ariaLabel="Download CV"
+              ariaLabel="View CV"
               className="touch-target group inline-flex items-center gap-2 text-ink transition-colors duration-200 ease-zine hover:text-signal"
             >
-              <Icon name="DownloadSimple" size={18} />
+              <Icon name="Eye" size={18} />
               <span className="underline decoration-signal decoration-2 underline-offset-4 group-hover:decoration-4">
-                Download CV
+                View CV
               </span>
             </CvLink>
           </li>

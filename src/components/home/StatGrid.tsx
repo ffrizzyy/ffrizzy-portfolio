@@ -111,7 +111,7 @@ export async function StatGrid() {
                   <p className="text-sm text-ink-muted">{stat.detail}</p>
 
                   <div className="mt-1">
-                    <CountedPopover method={stat.method} asOf={stat.asOf} />
+                    <CountedPopover method={stat.method} asOf={stat.asOf} label={stat.label} />
                   </div>
                 </div>
               </Reveal>

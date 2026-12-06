@@ -16,7 +16,6 @@ export const projects: Project[] = [
     slug: "prepo",
     title: "Prepo",
     type: "build",
-    featured: false,
     role: "Solo build: product, data model, app, extraction, follow-ups, and desktop shell",
     period: "Oct 2026",
     outcome:
@@ -60,7 +59,6 @@ export const projects: Project[] = [
     slug: "joevix",
     title: "Joevix",
     type: "build",
-    featured: false,
     role: "Solo build: extension, theming engine, layout editor, and release",
     period: "Oct 2026",
     outcome:
@@ -107,7 +105,6 @@ export const projects: Project[] = [
     slug: "kerinci-lang",
     title: "KerinciLang",
     type: "build",
-    featured: false,
     role: "Solo build: language design, interpreter, tests, and tutorial",
     period: "Oct 2026",
     outcome:
@@ -151,7 +148,6 @@ export const projects: Project[] = [
     slug: "djournl",
     title: "Djournl",
     type: "build",
-    featured: true,
     role: "Solo build: product, frontend, API, deployment",
     period: "Sep 2026",
     outcome:
@@ -194,7 +190,6 @@ export const projects: Project[] = [
     slug: "portal-publik",
     title: "KITO Portal Publik",
     type: "build",
-    featured: true,
     role: "Public portal. The Telegram bot, AI agent, officer dashboard, and database are team work.",
     period: "Sep 2026",
     outcome:
@@ -246,7 +241,6 @@ export const projects: Project[] = [
     slug: "aid-dashboard",
     title: "Aid Distribution Dashboard",
     type: "data",
-    featured: true,
     role: "Data preparation and dashboard build",
     period: "2024",
     outcome:
@@ -272,7 +266,6 @@ export const projects: Project[] = [
     slug: "watsonx-genai-app",
     title: "watsonx.ai Generative AI App",
     type: "build",
-    featured: false,
     role: "Solo build during the program",
     period: "Sep 2024 to Dec 2024",
     outcome:
@@ -294,7 +287,6 @@ export const projects: Project[] = [
     slug: "imdb-sentiment-bilstm",
     title: "IMDB Sentiment Capstone",
     type: "research",
-    featured: false,
     role: "Team of five. My part: data cleaning and feature engineering, plus contributions across the project.",
     period: "2024",
     outcome:
@@ -322,7 +314,6 @@ export const projects: Project[] = [
     slug: "rice-clustering",
     title: "Rice Production Clustering",
     type: "research",
-    featured: true,
     role: "Research and analysis",
     period: "2024",
     outcome:
@@ -344,7 +335,6 @@ export const projects: Project[] = [
     slug: "topsis-smart",
     title: "TOPSIS vs SMART",
     type: "research",
-    featured: false,
     role: "Research and analysis",
     period: "2024",
     outcome:
@@ -367,7 +357,6 @@ export const projects: Project[] = [
     slug: "cobit-audit",
     title: "COBIT 2019 Hospital Audit",
     type: "research",
-    featured: false,
     role: "Audit and analysis",
     period: "2024",
     outcome:
@@ -390,7 +379,6 @@ export const projects: Project[] = [
     slug: "sat-set",
     title: "SAT SET",
     type: "design",
-    featured: true,
     role: "UI and UX design",
     period: "2024",
     outcome:
@@ -412,7 +400,6 @@ export const projects: Project[] = [
     slug: "redesign-challenge",
     title: "Redesign Challenge Backend",
     type: "build",
-    featured: false,
     role: "Backend. 2nd place, GDSC Redesign Challenge 2024.",
     period: "2024",
     outcome:
@@ -434,7 +421,6 @@ export const projects: Project[] = [
     slug: "sdc-2024",
     title: "Sriwijaya Digital Conference 2024",
     type: "design",
-    featured: false,
     role: "Event concept and session author",
     period: "Oct 2024",
     outcome:
@@ -483,7 +469,6 @@ export const projects: Project[] = [
     slug: "frizzy-store-system",
     title: "Frizzy Store System",
     type: "build",
-    featured: false,
     role: "Solo build: data model, point of sale, cash engine, and interface",
     period: "Oct 2026",
     outcome:
@@ -523,7 +508,6 @@ export const projects: Project[] = [
     slug: "she-aint-allat",
     title: "she aint allat",
     type: "build",
-    featured: false,
     role: "Solo build: matcher, interruption levels, and interface",
     period: "Oct 2026",
     outcome:
@@ -563,7 +547,6 @@ export const projects: Project[] = [
     slug: "loopnote",
     title: "Loopnote",
     type: "build",
-    featured: false,
     role: "Solo build: API, client, and study scheduling",
     period: "Sep 2026",
     outcome:

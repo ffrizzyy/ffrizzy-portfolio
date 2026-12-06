@@ -6,8 +6,10 @@
 export const ANALYTICS_EVENTS = {
   cvDownload: "cv_download",
   contactSubmit: "contact_submit",
+  contactOutbound: "contact_outbound",
   projectOutbound: "project_outbound",
   articleOutbound: "article_outbound",
+  socialOutbound: "social_outbound",
 } as const;
 
 export type AnalyticsEvent =
