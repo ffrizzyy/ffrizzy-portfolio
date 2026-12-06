@@ -1,18 +1,23 @@
 import {
+  siBuffer,
   siClaude,
+  siDavinciresolve,
   siDeepseek,
   siDocker,
   siGit,
   siGithub,
+  siGoogleanalytics,
   siGooglegemini,
   siGooglecolab,
   siGooglesheets,
   siHuggingface,
+  siInstagram,
   siJupyter,
   siLangchain,
   siMysql,
   siNextdotjs,
   siNodedotjs,
+  siNotion,
   siNumpy,
   siOllama,
   siPandas,
@@ -26,23 +31,28 @@ import {
   siSqlite,
   siStreamlit,
   siTailwindcss,
+  siTiktok,
   siTypescript,
   siVercel,
+  siYoutube,
   type SimpleIcon,
 } from "simple-icons";
+import type { ReactNode } from "react";
 
 import LogoLoop, { type LogoItem } from "@/components/reactbits/LogoLoop";
+import { Icon } from "@/components/shared/Icon";
 import { SectionHeading } from "@/components/shared/decor";
 import { LAYOUT } from "@/lib/constants";
 
 /**
- * Skills as three areas, not a wall of vendor marks. Each area states the
+ * Skills as four areas, not a wall of vendor marks. Each area states the
  * work in plain language, lists the skills behind it, and ends with a loop of
  * the tools used to do it. The icons are drawn from simple-icons path data, so
  * no icon font ships; the loop pauses on hover and the whole strip stops under
- * reduced motion.
+ * reduced motion. LinkedIn has no simple-icons entry, so it uses the Phosphor
+ * mark the rest of the site already ships.
  */
-type Tool = { label: string; icon: SimpleIcon };
+type Tool = { label: string; icon?: SimpleIcon; node?: ReactNode };
 
 type Area = {
   id: string;
@@ -114,13 +124,40 @@ const AREAS: Area[] = [
       { label: "Postman", icon: siPostman },
     ],
   },
+  {
+    id: "content",
+    label: "Content and social media",
+    description:
+      "The calendar, the copy, and the edit, then the numbers that say whether it worked. I ran Instagram and TikTok for campus events, with engagement up 20% across the run.",
+    skills: [
+      "Copywriting",
+      "Social strategy",
+      "SEO",
+      "Video editing",
+      "Analytics",
+      "Community",
+    ],
+    speed: 38,
+    tools: [
+      { label: "Instagram", icon: siInstagram },
+      { label: "TikTok", icon: siTiktok },
+      { label: "YouTube", icon: siYoutube },
+      { label: "LinkedIn", node: <Icon name="LinkedinLogo" size={24} /> },
+      { label: "Buffer", icon: siBuffer },
+      { label: "Notion", icon: siNotion },
+      { label: "DaVinci Resolve", icon: siDavinciresolve },
+      { label: "Google Analytics", icon: siGoogleanalytics },
+    ],
+  },
 ];
 
 const toolLogo = (tool: Tool): LogoItem => ({
-  node: (
+  node: tool.icon ? (
     <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden="true">
       <path d={tool.icon.path} />
     </svg>
+  ) : (
+    tool.node
   ),
   title: tool.label,
 });
@@ -130,7 +167,7 @@ export function SkillsSection() {
     <section id="skills" className={`${LAYOUT.section} border-t border-line`}>
       <div className={LAYOUT.container}>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="Skills">The three areas I work in.</SectionHeading>
+          <SectionHeading eyebrow="Skills">The four areas I work in.</SectionHeading>
           <p className="max-w-[38ch] text-sm text-ink-muted md:text-right">
             Each area is what I do; the rail under it is what I reach for to do it.
           </p>
