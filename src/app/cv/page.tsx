@@ -44,28 +44,60 @@ export const metadata: Metadata = {
  * published, and this repository is public, so email, LinkedIn, GitHub, and the
  * deployed site are the contact routes.
  *
- * Spec 3 originally made /cv a redirect to a PDF. It is a page instead: HTML is
- * searchable and linkable where a PDF is not, and one source of truth cannot
- * drift the way a second document does. The English and Indonesian PDFs sit in
- * public/ and are offered as downloads above; the page also exports itself
- * through the browser print pipeline.
+ * The page is long, so it carries its own section index: a sticky rail on
+ * desktop and a scrollable pill row on a phone. One list drives the index and
+ * the sections, so an anchor cannot point at a section that moved.
+ *
+ * The English and Indonesian PDFs sit in public/ and are offered as downloads
+ * above; the page also exports itself through the browser print pipeline.
  */
+const CV_SECTIONS = [
+  { id: "summary", label: "Professional summary", icon: "PenNib" },
+  { id: "experience", label: "Professional experience", icon: "Briefcase" },
+  { id: "leadership", label: "Leadership and organizational experience", icon: "UsersThree" },
+  { id: "education", label: "Education", icon: "GraduationCap" },
+  { id: "projects", label: "Selected projects", icon: "Code" },
+  { id: "open-source", label: "Open source", icon: "GithubLogo" },
+  { id: "certifications", label: "Certifications", icon: "Certificate" },
+  { id: "skills", label: "Skills", icon: "Wrench" },
+  { id: "awards", label: "Awards", icon: "Trophy" },
+  { id: "languages", label: "Languages", icon: "Globe" },
+] as const satisfies ReadonlyArray<{ id: string; label: string; icon: IconName }>;
+
+type CvSectionMeta = (typeof CV_SECTIONS)[number];
+type CvSectionId = CvSectionMeta["id"];
+
+function sectionNumber(index: number): string {
+  return String(index + 1).padStart(2, "0");
+}
+
+/** One indexed section: a number and display heading above the content. */
 function CvSection({
-  title,
-  icon,
+  section,
+  index,
   children,
 }: {
-  title: string;
-  icon: IconName;
+  section: CvSectionMeta;
+  index: number;
   children: ReactNode;
 }) {
   return (
-    <section className="reveal mt-10 border-t-2 border-ink pt-5">
-      <h2 className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
-        <Icon name={icon} size={16} className="shrink-0" />
-        {title}
-      </h2>
-      <div className="mt-4">{children}</div>
+    <section id={section.id} className="reveal">
+      <div
+        className={
+          index === 0
+            ? "flex items-baseline gap-4"
+            : "flex items-baseline gap-4 border-t-2 border-ink pt-7"
+        }
+      >
+        <span className="num text-xs tracking-[0.16em] text-ink-muted">
+          {sectionNumber(index)}
+        </span>
+        <h2 className="font-display text-2xl font-extrabold tracking-tight md:text-3xl">
+          {section.label}
+        </h2>
+      </div>
+      <div className="mt-5">{children}</div>
     </section>
   );
 }
@@ -139,9 +171,216 @@ export default async function CvPage() {
     },
   ];
 
+  // Keyed by section id so the index and the rendered sections cannot drift.
+  // The Record type makes a section without content a compile error.
+  const sectionContent: Record<CvSectionId, ReactNode> = {
+    summary: <p className="max-w-[68ch] text-base text-ink-muted">{summary}</p>,
+
+    experience: (
+      <ol className="flex flex-col gap-6">
+        {experienceList.map((entry) => (
+          <RoleEntry key={entry.id} entry={entry} />
+        ))}
+      </ol>
+    ),
+
+    leadership: (
+      <ol className="flex flex-col gap-6">
+        {leadershipList.map((entry) => (
+          <RoleEntry key={entry.id} entry={entry} />
+        ))}
+      </ol>
+    ),
+
+    education: (
+      <ol className="flex flex-col gap-6">
+        {educationList.map((entry) => (
+          <li key={entry.id} className="flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <span className="text-base font-medium text-ink">{entry.institution}</span>
+              <span className="num text-xs text-ink-muted">{entry.display}</span>
+            </div>
+            <span className="text-sm text-ink-muted">
+              {entry.degree}
+              {entry.location ? `, ${entry.location}` : ""}
+            </span>
+            {entry.detail ? <span className="num text-sm text-ink-muted">{entry.detail}</span> : null}
+            {entry.bullets.length > 0 ? (
+              <ul className="mt-1 flex flex-col gap-1">
+                {entry.bullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-2.5 text-sm text-ink-muted">
+                    <span aria-hidden className="mt-2 size-1 shrink-0 bg-signal" />
+                    <span className="max-w-[68ch]">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+    ),
+
+    projects: (
+      <ol className="flex flex-col gap-5">
+        {selectedProjects.map((project) => (
+          <li key={project.slug} className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <Link
+                href={`/work/${project.slug}`}
+                className="touch-target group inline-flex items-center gap-1 text-base font-medium text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-signal"
+              >
+                {project.title}
+                <Icon name="ArrowUpRight" size={14} className="nudge shrink-0" />
+              </Link>
+              <span className="num text-xs text-ink-muted">{project.period}</span>
+            </div>
+            <p className="max-w-[68ch] text-sm text-ink-muted">{project.outcome}</p>
+            <ul className="flex flex-wrap gap-2">
+              {project.stack.slice(0, 4).map((item) => (
+                <li key={item}>
+                  <TagChip>{item}</TagChip>
+                </li>
+              ))}
+            </ul>
+            {project.generated ? (
+              <p className="num text-xs uppercase tracking-[0.14em] text-ink-muted">
+                Auto-generated from GitHub
+              </p>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+    ),
+
+    "open-source": (
+      <div className="flex flex-col gap-4">
+        <p className="num text-xs uppercase tracking-[0.14em] text-ink-muted">
+          {repoStats.total} public repositories on GitHub
+        </p>
+
+        <ol className="flex flex-col gap-4">
+          {repos.map((repo) => (
+            <li
+              key={repo.name}
+              className="flex flex-col gap-1.5 border-t border-line pt-4 first:border-t-0 first:pt-0"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <a
+                  href={repo.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="touch-target group inline-flex items-center gap-1 text-base font-medium text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-signal"
+                >
+                  {repo.name}
+                  <Icon name="ArrowUpRight" size={14} className="nudge shrink-0" />
+                </a>
+                <span className="num text-xs text-ink-muted">
+                  {[
+                    repo.language,
+                    repo.pushedAt ? `updated ${formatMonthYear(repo.pushedAt)}` : undefined,
+                  ]
+                    .filter(Boolean)
+                    .join(" / ")}
+                </span>
+              </div>
+
+              <p className="max-w-[68ch] text-sm text-ink-muted">{repo.description}</p>
+
+              {repo.projectSlug ? (
+                <Link
+                  href={`/work/${repo.projectSlug}`}
+                  className="touch-target w-fit text-sm font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
+                >
+                  Case study
+                </Link>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      </div>
+    ),
+
+    certifications: (
+      <div className="flex flex-col gap-4">
+        {certList.map((group) => (
+          <div key={group.issuer} className="flex flex-col gap-1.5">
+            <p className="text-sm font-medium text-ink">{group.issuer}</p>
+            <ul className="flex flex-col gap-1">
+              {group.items.map((item) => (
+                <li key={item.id} className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  {/* A certificate with a public verification page links to it,
+                      so the claim can be checked rather than trusted. */}
+                  {item.credentialUrl ? (
+                    <a
+                      href={item.credentialUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="touch-target group inline-flex items-center gap-1 text-sm text-ink-muted underline decoration-signal decoration-2 underline-offset-4 hover:text-ink hover:decoration-4"
+                    >
+                      {item.name}
+                      <Icon name="ArrowUpRight" size={12} className="nudge shrink-0" />
+                    </a>
+                  ) : (
+                    <span className="text-sm text-ink-muted">{item.name}</span>
+                  )}
+                  <span className="num text-xs text-ink-muted">{item.date ?? item.year}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    ),
+
+    skills: (
+      <div className="flex flex-col gap-5">
+        {skillCategoryList.map((category) => (
+          <div key={category.id} className="flex flex-col gap-2">
+            <p className="num text-xs uppercase tracking-[0.14em] text-ink-muted">
+              {category.label}
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {category.items.map((item) => (
+                <li key={item}>
+                  <TagChip>{item}</TagChip>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    ),
+
+    awards: (
+      <ol className="flex flex-col">
+        {awardList.map((award) => (
+          <li
+            key={award.id}
+            className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-line py-3 first:border-t-0"
+          >
+            <span className="text-base text-ink">{award.title}</span>
+            <span className="num text-xs text-ink-muted">
+              {award.org} {award.year}
+            </span>
+          </li>
+        ))}
+      </ol>
+    ),
+
+    languages: (
+      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
+        {languages.map((language) => (
+          <li key={language.name}>
+            <span className="text-ink">{language.name}</span> ({language.level})
+          </li>
+        ))}
+      </ul>
+    ),
+  };
+
   return (
     <div className={`${LAYOUT.section} pb-24`}>
-      <div className={`${LAYOUT.container} print-cv max-w-4xl`}>
+      <div className="print-cv mx-auto w-full max-w-5xl px-4 md:px-8">
         {/* Back control. The nav's About entry lands here from Home, so there
             has to be a way back that does not depend on the browser's back
             button, which is not there at all when this page was opened in a new
@@ -161,11 +400,11 @@ export default async function CvPage() {
         <header className="reveal flex flex-col gap-4 border-b-2 border-ink pb-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <div className="flex flex-wrap items-start gap-3">
-                <h1
-                  aria-label={SITE.name}
-                  className="flex flex-col items-start gap-1"
-                >
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+                Curriculum vitae
+              </p>
+              <div className="mt-2 flex flex-wrap items-start gap-3">
+                <h1 aria-label={SITE.name} className="flex flex-col items-start gap-1">
                   {["Muhammad Farrel", "Al-Wafi Frizzy"].map((line) => (
                     <div key={line}>
                       <SplitFlapText
@@ -241,215 +480,65 @@ export default async function CvPage() {
           </ul>
         </header>
 
-        <CvSection title="Professional summary" icon="PenNib">
-          <p className="max-w-[68ch] text-base text-ink-muted">{summary}</p>
-        </CvSection>
-
-        <CvSection title="Professional experience" icon="Briefcase">
-          <ol className="flex flex-col gap-6">
-            {experienceList.map((entry) => (
-              <RoleEntry key={entry.id} entry={entry} />
-            ))}
-          </ol>
-        </CvSection>
-
-        <CvSection title="Leadership and organizational experience" icon="UsersThree">
-          <ol className="flex flex-col gap-6">
-            {leadershipList.map((entry) => (
-              <RoleEntry key={entry.id} entry={entry} />
-            ))}
-          </ol>
-        </CvSection>
-
-        <CvSection title="Education" icon="GraduationCap">
-          <ol className="flex flex-col gap-6">
-            {educationList.map((entry) => (
-              <li key={entry.id} className="flex flex-col gap-1.5">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <span className="text-base font-medium text-ink">{entry.institution}</span>
-                  <span className="num text-xs text-ink-muted">{entry.display}</span>
-                </div>
-                <span className="text-sm text-ink-muted">
-                  {entry.degree}
-                  {entry.location ? `, ${entry.location}` : ""}
-                </span>
-                {entry.detail ? (
-                  <span className="num text-sm text-ink-muted">{entry.detail}</span>
-                ) : null}
-                {entry.bullets.length > 0 ? (
-                  <ul className="mt-1 flex flex-col gap-1">
-                    {entry.bullets.map((bullet) => (
-                      <li key={bullet} className="flex gap-2.5 text-sm text-ink-muted">
-                        <span aria-hidden className="mt-2 size-1 shrink-0 bg-signal" />
-                        <span className="max-w-[68ch]">{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        </CvSection>
-
-        <CvSection title="Selected projects" icon="Code">
-          <ol className="flex flex-col gap-5">
-            {selectedProjects.map((project) => (
-              <li key={project.slug} className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    className="touch-target group inline-flex items-center gap-1 text-base font-medium text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-signal"
-                  >
-                    {project.title}
-                    <Icon name="ArrowUpRight" size={14} className="nudge shrink-0" />
-                  </Link>
-                  <span className="num text-xs text-ink-muted">{project.period}</span>
-                </div>
-                <p className="max-w-[68ch] text-sm text-ink-muted">{project.outcome}</p>
-                <ul className="flex flex-wrap gap-2">
-                  {project.stack.slice(0, 4).map((item) => (
-                    <li key={item}>
-                      <TagChip>{item}</TagChip>
-                    </li>
-                  ))}
-                </ul>
-                {project.generated ? (
-                  <p className="num text-xs uppercase tracking-[0.14em] text-ink-muted">
-                    Auto-generated from GitHub
-                  </p>
-                ) : null}
-              </li>
-            ))}
-          </ol>
-        </CvSection>
-
-        <CvSection title="Open source" icon="GithubLogo">
-          <div className="flex flex-col gap-4">
-            <p className="num text-xs uppercase tracking-[0.14em] text-ink-muted">
-              {repoStats.total} public repositories on GitHub
-            </p>
-
-            <ol className="flex flex-col gap-4">
-              {repos.map((repo) => (
-                <li
-                  key={repo.name}
-                  className="flex flex-col gap-1.5 border-t border-line pt-4 first:border-t-0 first:pt-0"
+        {/* Phone index: a scrollable pill row under the header. The desktop
+            rail takes over at lg, so only one of the two is ever exposed. */}
+        <nav aria-label="CV sections" className="no-print mt-8 lg:hidden">
+          <ol className="flex gap-2 overflow-x-auto pb-2">
+            {CV_SECTIONS.map((section, index) => (
+              <li key={section.id} className="shrink-0">
+                <a
+                  href={`#${section.id}`}
+                  className="inline-flex items-baseline gap-2 rounded-pill border border-line px-3 py-1.5 text-xs text-ink-muted transition-colors duration-200 ease-zine hover:border-ink hover:text-ink"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <a
-                      href={repo.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="touch-target group inline-flex items-center gap-1 text-base font-medium text-ink underline decoration-line decoration-2 underline-offset-4 hover:decoration-signal"
-                    >
-                      {repo.name}
-                      <Icon name="ArrowUpRight" size={14} className="nudge shrink-0" />
-                    </a>
-                    <span className="num text-xs text-ink-muted">
-                      {[
-                        repo.language,
-                        repo.pushedAt ? `updated ${formatMonthYear(repo.pushedAt)}` : undefined,
-                      ]
-                        .filter(Boolean)
-                        .join(" / ")}
-                    </span>
-                  </div>
-
-                  <p className="max-w-[68ch] text-sm text-ink-muted">{repo.description}</p>
-
-                  {repo.projectSlug ? (
-                    <Link
-                      href={`/work/${repo.projectSlug}`}
-                      className="touch-target w-fit text-sm font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
-                    >
-                      Case study
-                    </Link>
-                  ) : null}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </CvSection>
-
-        <CvSection title="Certifications" icon="Certificate">
-          <div className="flex flex-col gap-4">
-            {certList.map((group) => (
-              <div key={group.issuer} className="flex flex-col gap-1.5">
-                <p className="text-sm font-medium text-ink">{group.issuer}</p>
-                <ul className="flex flex-col gap-1">
-                  {group.items.map((item) => (
-                    <li
-                      key={item.id}
-                      className="flex flex-wrap items-baseline justify-between gap-x-4"
-                    >
-                      {/* A certificate with a public verification page links to
-                          it, so the claim can be checked rather than trusted. */}
-                      {item.credentialUrl ? (
-                        <a
-                          href={item.credentialUrl}
-                          target="_blank"
-                          rel="noreferrer noopener"
-                          className="touch-target group inline-flex items-center gap-1 text-sm text-ink-muted underline decoration-signal decoration-2 underline-offset-4 hover:text-ink hover:decoration-4"
-                        >
-                          {item.name}
-                          <Icon name="ArrowUpRight" size={12} className="nudge shrink-0" />
-                        </a>
-                      ) : (
-                        <span className="text-sm text-ink-muted">{item.name}</span>
-                      )}
-                      <span className="num text-xs text-ink-muted">{item.date ?? item.year}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </CvSection>
-
-        <CvSection title="Skills" icon="Wrench">
-          <div className="flex flex-col gap-5">
-            {skillCategoryList.map((category) => (
-              <div key={category.id} className="flex flex-col gap-2">
-                <p className="num text-xs uppercase tracking-[0.14em] text-ink-muted">
-                  {category.label}
-                </p>
-                <ul className="flex flex-wrap gap-2">
-                  {category.items.map((item) => (
-                    <li key={item}>
-                      <TagChip>{item}</TagChip>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </CvSection>
-
-        <CvSection title="Awards" icon="Trophy">
-          <ol className="flex flex-col">
-            {awardList.map((award) => (
-              <li
-                key={award.id}
-                className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-line py-3 first:border-t-0"
-              >
-                <span className="text-base text-ink">{award.title}</span>
-                <span className="num text-xs text-ink-muted">
-                  {award.org} {award.year}
-                </span>
+                  <span className="num text-[0.6rem] tracking-[0.14em]">
+                    {sectionNumber(index)}
+                  </span>
+                  {section.label}
+                </a>
               </li>
             ))}
           </ol>
-        </CvSection>
+        </nav>
 
-        <CvSection title="Languages" icon="Globe">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
-            {languages.map((language) => (
-              <li key={language.name}>
-                <span className="text-ink">{language.name}</span> ({language.level})
-              </li>
+        <div className="mt-12 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16">
+          <aside className="no-print hidden lg:block">
+            <nav aria-label="CV sections" className="sticky top-28">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+                On this page
+              </p>
+              <ol className="mt-4 flex flex-col border-b border-line">
+                {CV_SECTIONS.map((section, index) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      className="group flex items-start gap-3 border-t border-line py-2.5 text-sm leading-snug text-ink-muted transition-colors duration-200 ease-zine hover:text-ink"
+                    >
+                      <Icon
+                        name={section.icon}
+                        size={15}
+                        className="mt-0.5 shrink-0 text-ink-muted transition-colors group-hover:text-signal"
+                      />
+                      <span className="flex min-w-0 items-baseline gap-2">
+                        <span className="num text-[0.6rem] tracking-[0.14em]">
+                          {sectionNumber(index)}
+                        </span>
+                        <span>{section.label}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
+
+          <div className="flex flex-col gap-12">
+            {CV_SECTIONS.map((section, index) => (
+              <CvSection key={section.id} section={section} index={index}>
+                {sectionContent[section.id]}
+              </CvSection>
             ))}
-          </ul>
-        </CvSection>
+          </div>
+        </div>
 
         <div className="no-print mt-12 flex flex-wrap items-center gap-6 border-t border-line pt-6">
           <Link

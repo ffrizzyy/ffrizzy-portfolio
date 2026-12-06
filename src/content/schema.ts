@@ -253,28 +253,13 @@ export const repoSchema = z.object({
   license: z.string().optional(),
 });
 
-export const skillSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  /** Rendered inside the Deep accordion. */
-  blurb: z.string(),
-});
-
-export const toolSchema = z.object({
-  /** Slug in simple-icons. A slug missing from the set is dropped. Spec 1.1. */
-  slug: z.string(),
-  name: z.string(),
-});
-
 /* Inferred types for every schema above. */
 export type Award = z.infer<typeof awardSchema>;
 export type Education = z.infer<typeof educationSchema>;
 export type CertIssuer = z.infer<typeof certIssuerSchema>;
 export type CertItem = z.infer<typeof certIssuerSchema>["items"][number];
 export type Repo = z.infer<typeof repoSchema>;
-export type Skill = z.infer<typeof skillSchema>;
 export type SkillCategory = z.infer<typeof skillCategorySchema>;
-export type Tool = z.infer<typeof toolSchema>;
 export type WritingItem = z.infer<typeof writingItemSchema>;
 export type MediumArticle = z.infer<typeof mediumArticleSchema>;
 export type GrowthAccount = z.infer<typeof growthAccountSchema>;

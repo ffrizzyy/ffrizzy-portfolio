@@ -13,7 +13,6 @@ import {
   skillCategorySchema,
   statSchema,
   timelineEntrySchema,
-  toolSchema,
   writingItemSchema,
   type Award,
   type CertIssuer,
@@ -26,7 +25,6 @@ import {
   type SkillCategory,
   type Stat,
   type TimelineEntry,
-  type Tool,
   type WritingItem,
 } from "@/content/schema";
 import { FEATURED_ORDER, projects } from "@/content/projects";
@@ -46,7 +44,6 @@ import {
   skillCategories as rawSkillCategories,
   stats as rawStats,
   summary as rawSummary,
-  tools as rawTools,
   writing as rawWriting,
 } from "@/content/site";
 
@@ -75,7 +72,6 @@ export const writingList: WritingItem[] = z.array(writingItemSchema).parse(rawWr
 export const mediumArticleList: MediumArticle[] = z
   .array(mediumArticleSchema)
   .parse(rawMedium);
-export const toolList: Tool[] = z.array(toolSchema).parse(rawTools);
 export const repoList: Repo[] = z.array(repoSchema).parse(repoFallback);
 
 /** Slug uniqueness, so two records cannot quietly shadow each other. */
