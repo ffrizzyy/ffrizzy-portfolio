@@ -88,8 +88,8 @@ export function Galaxy() {
       <GalaxyField
         lightMode={light}
         transparent
-        starColors={light ? ["#b3b8bf"] : ["#e9eaea"]}
-        backgroundColor={light ? "#eceded" : "#0f1012"}
+        starColors={light ? ["#8a8578"] : ["#f4f2ec"]}
+        backgroundColor={light ? "#f4f2ec" : "#0e0f1a"}
         clickWarp={false}
         mouseInteraction
         mouseRepulsion

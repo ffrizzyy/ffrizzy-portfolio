@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import Script from "next/script";
@@ -64,6 +64,15 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// The browser paints the bar above the page, so it follows the same pair the
+// surfaces use. Kept in viewport, where Next 16 expects themeColor to live.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f2ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0f1a" },
+  ],
+};
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -72,6 +81,7 @@ const personJsonLd = {
   jobTitle: SITE.role,
   email: `mailto:${SITE.email}`,
   url: siteUrl,
+  image: new URL("/brand/icon-512.png", siteUrl).toString(),
   sameAs: [SITE.linkedin, SITE.github, SITE.instagram, SITE.medium, SITE.substack],
 };
 

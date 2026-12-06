@@ -10,19 +10,21 @@
  * Raw tokens. Spec section 2.2.                                       *
  * ------------------------------------------------------------------ */
 :root {
-  /* surfaces */
-  --paper: #eceded;
-  --paper-raised: #f5f6f6;
-  --paper-sunken: #dfe0e1;
+  /* surfaces. The brand pack's cream is the page; raised sits one step
+     lighter and sunken one step darker so borders and cards stay subtle. */
+  --paper: #f4f2ec;
+  --paper-raised: #faf8f3;
+  --paper-sunken: #e9e5da;
   /* ink */
-  --ink: #111214;
-  --ink-muted: #4a4d52;
-  --line: #c4c7ca;
-  /* accent (locked, used identically on every page) */
-  --signal: #e2683a;
-  --on-signal: #111214;
+  --ink: #0e0f1a;
+  --ink-muted: #5a584f;
+  --line: #d6d0c3;
+  /* accent (locked, used identically on every page). The pack's deep blue is
+     the fill in light mode; white keeps 9:1 contrast on it. */
+  --signal: #2236b0;
+  --on-signal: #ffffff;
   /* feedback */
-  --danger: #b3261e;
+  --danger: #a3231b;
   /* shape. --shadow-color is separate so the hard shadow can switch from ink
      to signal in dark mode without restating the whole shadow. */
   --shadow-color: var(--ink);
@@ -31,14 +33,16 @@
 }
 
 [data-theme="dark"] {
-  --paper: #0f1012;
-  --paper-raised: #17181b;
-  --paper-sunken: #0b0c0d;
-  --ink: #e9eaea;
-  --ink-muted: #a3a6ab;
-  --line: #2a2c30;
-  --signal: #e2683a;
-  --on-signal: #111214;
+  --paper: #0e0f1a;
+  --paper-raised: #171927;
+  --paper-sunken: #08090f;
+  --ink: #f4f2ec;
+  --ink-muted: #a7a5b0;
+  --line: #2b2d3c;
+  /* The deep blue fails contrast on near-black, so dark mode lifts the accent
+     until it reads as text and focus, and flips the fill text back to ink. */
+  --signal: #8fa0ff;
+  --on-signal: #0e0f1a;
   --danger: #f2b8b5;
   --hard-shadow: 4px 4px 0 0 var(--signal);
 }

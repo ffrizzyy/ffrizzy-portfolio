@@ -27,18 +27,18 @@ type Palette = {
  */
 const PALETTE: Record<"light" | "dark", Palette> = {
   light: {
-    paper: "#f5f6f6",
-    ink: "#111214",
-    muted: "#4a4d52",
-    line: "#c4c7ca",
-    signal: "#e2683a",
+    paper: "#faf8f3",
+    ink: "#0e0f1a",
+    muted: "#5a584f",
+    line: "#d6d0c3",
+    signal: "#2236b0",
   },
   dark: {
-    paper: "#17181b",
-    ink: "#e9eaea",
-    muted: "#a3a6ab",
-    line: "#2a2c30",
-    signal: "#e2683a",
+    paper: "#171927",
+    ink: "#f4f2ec",
+    muted: "#a7a5b0",
+    line: "#2b2d3c",
+    signal: "#8fa0ff",
   },
 };
 
