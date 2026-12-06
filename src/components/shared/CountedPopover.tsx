@@ -22,18 +22,30 @@ export function CountedPopover({
   method,
   asOf,
   label,
+  compact = false,
 }: {
   method: string;
   asOf: string;
   /** Names the stat, so six triggers on one page do not share one accessible name. */
   label: string;
+  /** A small "?" trigger for the compact stat strip. */
+  compact?: boolean;
 }) {
   return (
     <Popover.Root>
-      <Popover.Trigger className="touch-target w-fit text-sm text-ink-muted underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-ink hover:decoration-signal">
-        How is this counted?
-        <span className="sr-only"> {label}</span>
-      </Popover.Trigger>
+      {compact ? (
+        <Popover.Trigger
+          aria-label={`How ${label} is counted`}
+          className="grid size-5 shrink-0 place-items-center rounded-pill border border-line font-mono text-[0.65rem] leading-none text-ink-muted transition-colors hover:border-ink hover:text-ink"
+        >
+          ?
+        </Popover.Trigger>
+      ) : (
+        <Popover.Trigger className="touch-target w-fit text-sm text-ink-muted underline decoration-line decoration-1 underline-offset-4 transition-colors hover:text-ink hover:decoration-signal">
+          How is this counted?
+          <span className="sr-only"> {label}</span>
+        </Popover.Trigger>
+      )}
       <Popover.Portal>
         <Popover.Content
           sideOffset={8}

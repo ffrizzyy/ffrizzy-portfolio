@@ -29,7 +29,7 @@ export default function NotFound() {
             Back home
           </Link>
           <Link
-            href="/#all"
+            href="/#work"
             className="text-base font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
           >
             See all work

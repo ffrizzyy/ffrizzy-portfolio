@@ -3,9 +3,12 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
+import { Icon, type IconName } from "@/components/shared/Icon";
 import { SectionHeading } from "@/components/shared/decor";
 import { Reveal } from "@/components/shared/Reveal";
-import { LAYOUT } from "@/lib/constants";
+import { CvLink, TrackedLink } from "@/components/shared/TrackedLink";
+import { ANALYTICS_EVENTS } from "@/lib/analytics";
+import { LAYOUT, SITE } from "@/lib/constants";
 
 /**
  * Defers the contact form the way ReportMap defers Leaflet and
@@ -22,15 +25,11 @@ import { LAYOUT } from "@/lib/constants";
  * this far. With the split, the four move to a chunk that is fetched only after
  * the shell has painted.
  *
- * One caution for whoever measures this. In the previous build these four
- * libraries did not have a chunk of their own: they shared one with the whole
- * of Motion, because Carousel's drag and WorkList's `layout` use Motion and
- * both of those are still eager. That mixed chunk was one of the files the Home
- * route loaded eagerly, so removing the form can only take the form's own share
- * of it, and the size of that share cannot be read off statically. The split
- * definitely removes the form's four libraries from the first load; it may not
- * remove the whole file. Motion is dealt with in the report, not here, because
- * taking it out means changing how Carousel and WorkList animate.
+ * One caution for whoever measures this. These four libraries share a chunk
+ * with Motion, which the hero's FlipCard still loads on the first paint, so the
+ * split removes the form's own share rather than a whole file. The size of that
+ * share cannot be read off statically; the split still keeps Turnstile and the
+ * form stack off the first load, which is the point.
  *
  * The heading, the intro sentence, and the mailto link stay in this shell on
  * purpose. They are CSS-only, they cost nothing, and keeping them here means
@@ -50,6 +49,56 @@ import { LAYOUT } from "@/lib/constants";
  */
 const LABELS = ["Name", "Email", "Topic", "Message"];
 const CONTROL_HEIGHTS = ["h-[42px]", "h-[42px]", "h-[42px]", "h-[156px]"];
+
+/**
+ * The direct routes beside the form. The footer repeats them as a directory,
+ * which is deliberate: the contact section is where a reader decides how to
+ * reach out, so the choices belong next to the form rather than a screen below.
+ */
+const DIRECT_ROUTES = [
+  {
+    key: "email",
+    label: "Email",
+    detail: SITE.email,
+    href: `mailto:${SITE.email}`,
+    icon: "EnvelopeSimple",
+    external: false,
+  },
+  {
+    key: "whatsapp",
+    label: "WhatsApp",
+    detail: "Message me directly",
+    href: SITE.whatsapp,
+    icon: "WhatsappLogo",
+    external: true,
+  },
+  {
+    key: "linkedin",
+    label: "LinkedIn",
+    detail: "linkedin.com/in/ffrizzy",
+    href: SITE.linkedin,
+    icon: "LinkedinLogo",
+    external: true,
+  },
+  {
+    key: "github",
+    label: "GitHub",
+    detail: "github.com/ffrizzyy",
+    href: SITE.github,
+    icon: "GithubLogo",
+    external: true,
+  },
+] as const satisfies ReadonlyArray<{
+  key: string;
+  label: string;
+  detail: string;
+  href: string;
+  icon: IconName;
+  external: boolean;
+}>;
+
+const ROUTE_ROW =
+  "group flex items-center justify-between gap-4 py-3.5 text-ink transition-colors duration-200 ease-zine hover:text-signal";
 
 function ContactFormFallback() {
   return (
@@ -118,20 +167,71 @@ export function ContactForm() {
   return (
     <section id="contact" className={`${LAYOUT.section} border-t-2 border-ink`}>
       <div className={LAYOUT.container}>
-        <Reveal>
-          <SectionHeading className="max-w-[16ch]">Have a project or a role in mind?</SectionHeading>
-          <p className="mt-4 max-w-[65ch] text-base text-ink-muted">
-            Send a short note about what you need. The form works, and the footer carries the
-            email and the social links.
-          </p>
-        </Reveal>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div>
+            <Reveal>
+              <SectionHeading className="[&>h2]:max-w-[14ch]">
+                Have a project or a role in mind?
+              </SectionHeading>
+              <p className="mt-4 max-w-[42ch] text-base text-ink-muted">
+                Send a short note about what you need, or take one of the direct routes.
+              </p>
+            </Reveal>
 
-        <div ref={shell} className="mt-12 max-w-[640px]">
-          {/* LinkedIn, GitHub, the email address, and the CV all sit in the
-              footer a few lines below, so listing them here printed the same
-              links twice on one screen. The section is the form now, and the
-              footer is the directory. */}
-          {armed ? <ContactFormInner /> : <ContactFormFallback />}
+            <Reveal delay={0.06} className="mt-8 border-t border-line">
+              <ul className="flex flex-col">
+                {DIRECT_ROUTES.map((route) => (
+                  <li key={route.key} className="border-b border-line">
+                    <TrackedLink
+                      href={route.href}
+                      event={ANALYTICS_EVENTS.contactOutbound}
+                      eventProps={{ target: route.key }}
+                      external={route.external}
+                      className={ROUTE_ROW}
+                    >
+                      <span className="flex min-w-0 items-center gap-3">
+                        <Icon name={route.icon} size={18} className="shrink-0" />
+                        <span className="flex min-w-0 flex-col">
+                          <span className="text-sm font-medium">{route.label}</span>
+                          <span className="truncate text-xs text-ink-muted">{route.detail}</span>
+                        </span>
+                      </span>
+                      <Icon
+                        name="ArrowUpRight"
+                        size={16}
+                        className="shrink-0 text-ink-muted transition-transform duration-200 ease-zine group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal"
+                      />
+                    </TrackedLink>
+                  </li>
+                ))}
+
+                <li className="border-b border-line">
+                  <CvLink ariaLabel="Open the CV page" className={ROUTE_ROW}>
+                    <span className="flex min-w-0 items-center gap-3">
+                      <Icon name="ArrowRight" size={18} className="shrink-0" />
+                      <span className="flex min-w-0 flex-col">
+                        <span className="text-sm font-medium">CV</span>
+                        <span className="truncate text-xs text-ink-muted">
+                          Experience, education, and skills
+                        </span>
+                      </span>
+                    </span>
+                    <Icon
+                      name="ArrowUpRight"
+                      size={16}
+                      className="shrink-0 text-ink-muted transition-transform duration-200 ease-zine group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal"
+                    />
+                  </CvLink>
+                </li>
+              </ul>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.1}>
+            <div ref={shell}>
+              {armed ? <ContactFormInner /> : <ContactFormFallback />}
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

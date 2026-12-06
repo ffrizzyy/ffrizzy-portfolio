@@ -50,7 +50,7 @@ export const stats: Stat[] = [
     asOf: "2026",
     icon: "CalendarCheck",
     viz: "ticks",
-    href: "#content",
+    href: "#writing",
   },
   {
     id: "projects",
@@ -64,7 +64,7 @@ export const stats: Stat[] = [
     asOf: "2026",
     icon: "Stack",
     viz: "stack",
-    href: "#all",
+    href: "#work",
   },
   {
     id: "repos",
@@ -78,7 +78,7 @@ export const stats: Stat[] = [
     asOf: "2026",
     icon: "GithubLogo",
     viz: "repos",
-    href: "#repos",
+    href: "#work",
   },
   {
     id: "followers",
@@ -93,7 +93,7 @@ export const stats: Stat[] = [
     asOf: "2026",
     icon: "UserPlus",
     viz: "platforms",
-    href: "#content",
+    href: "#writing",
   },
   {
     id: "views",
@@ -108,7 +108,7 @@ export const stats: Stat[] = [
     asOf: "2026",
     icon: "Eye",
     viz: "phone",
-    href: "#content",
+    href: "#writing",
   },
 ];
 
