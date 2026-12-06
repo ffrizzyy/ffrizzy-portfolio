@@ -6,7 +6,6 @@ import FlipCard from "@/components/reactbits/FlipCard";
 import { CoverImage } from "@/components/shared/CoverImage";
 import { Icon } from "@/components/shared/Icon";
 import { Magnetic } from "@/components/shared/Magnetic";
-import { SOCIAL_LINKS, SocialIconLink } from "@/components/shared/SocialLinks";
 import { Sticker, TapedPhoto } from "@/components/shared/decor";
 import { CvLink } from "@/components/shared/TrackedLink";
 import { ButtonLink } from "@/components/ui/Button";
@@ -102,8 +101,7 @@ export function Hero() {
 
           {/* A 5px magnetic pull on each control. Small enough that the target
               stays where the eye expects it; see Magnetic for the gating. */}
-          <div data-hero="cta" className="mt-10 flex flex-col items-start gap-5">
-            <div className="flex flex-wrap items-center gap-4">
+          <div data-hero="cta" className="mt-10 flex flex-wrap items-center gap-4">
               <Magnetic>
                 <ButtonLink href="#work" variant="primary" size="md">
                   View work
@@ -130,21 +128,6 @@ export function Hero() {
                   </span>
                 </CvLink>
               </Magnetic>
-            </div>
-
-            {/* The four public accounts sit under the two controls, so every
-                route to the owner is reachable before the first scroll without
-                widening the CTA row. Icon-only, matching the footer. */}
-            <ul className="flex items-center gap-2">
-              {SOCIAL_LINKS.map((link) => (
-                <li key={link.key}>
-                  <SocialIconLink
-                    link={link}
-                    className="grid size-11 place-items-center rounded-pill border-2 border-ink text-ink transition-[background-color,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal active:translate-y-px active:scale-[0.98]"
-                  />
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 

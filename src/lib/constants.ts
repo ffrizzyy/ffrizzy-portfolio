@@ -36,12 +36,6 @@ export const LAYOUT = {
   navOffset: 20,
   /** Total vertical space the fixed nav claims, used to pad page content. */
   navTotal: 76,
-  /**
-   * The mobile section bar: a fixed bar pinned to the bottom edge below md.
-   * Only the bar itself. The iPhone home-indicator inset is added on top of
-   * this at the point of use, because env() is a CSS value.
-   */
-  mobileNavHeight: 64,
   anchorOffset: 104,
   /** Spec 2.3: 65ch measure for body copy. */
   measure: "max-w-[65ch]",
@@ -51,18 +45,18 @@ export const LAYOUT = {
  * Spec 3: one line of anchors, then the theme switch. The redesign cut the bar
  * to the four places a reader actually goes: Work and Writing scroll the Home
  * page, About opens /cv (experience, education, skills), and Contact closes the
- * page. The same list feeds the desktop bar, the mobile section bar, and the
- * phone menu sheet, so an entry that moves moves everywhere.
+ * page. The same list feeds the desktop bar and the phone menu sheet, so an
+ * entry that moves moves everywhere. Each entry carries its menu icon.
  *
  * The order is the order the sections appear down the page: Work, then Writing,
  * then About as a route, then Contact. About is the one route rather than an
  * anchor, and the bars branch on `isRouteHref` instead of guessing.
  */
 export const NAV_LINKS = [
-  { label: "Work", href: "#work" },
-  { label: "Writing", href: "#writing" },
-  { label: "About", href: "/cv" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "#work", icon: "Briefcase" },
+  { label: "Writing", href: "#writing", icon: "PenNib" },
+  { label: "About", href: "/cv", icon: "UserCircle" },
+  { label: "Contact", href: "#contact", icon: "EnvelopeSimple" },
 ] as const;
 
 /** True when a nav entry points at a route rather than a `#section` anchor. */

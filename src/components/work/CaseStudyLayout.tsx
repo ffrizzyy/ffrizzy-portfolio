@@ -258,25 +258,16 @@ export function CaseStudyLayout({ project, next }: { project: Project; next: Pro
           ))}
         </ol>
 
-        <div className="mt-16 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-              Next project
-            </p>
-            <Link
-              href={`/work/${next.slug}`}
-              className="group mt-3 inline-flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4 md:text-3xl"
-            >
-              {next.title}
-              <Icon name="ArrowUpRight" size={22} className="nudge" />
-            </Link>
-          </div>
-
+        <div className="mt-16">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
+            Next project
+          </p>
           <Link
-            href="/#work"
-            className="touch-target text-sm font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
+            href={`/work/${next.slug}`}
+            className="group mt-3 inline-flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4 md:text-3xl"
           >
-            All work
+            {next.title}
+            <Icon name="ArrowUpRight" size={22} className="nudge" />
           </Link>
         </div>
       </div>

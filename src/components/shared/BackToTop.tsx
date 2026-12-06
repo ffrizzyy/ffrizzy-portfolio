@@ -47,8 +47,8 @@ export function BackToTop() {
       aria-hidden={!shown}
       inert={!shown}
       className={cn(
-        // Clears the fixed mobile bar; from md up there is no bar under it.
-        "fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(var(--mobile-nav-h,64px)_+_0.75rem)] z-40",
+        // Clear of the thumb zone and the safe-area inset on a phone.
+        "fixed right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40",
         "md:right-8 md:bottom-8",
         "print:hidden leading-none",
         "transition-[opacity,transform] duration-200 ease-zine",

@@ -580,6 +580,40 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
   animation: sheet-rise 360ms var(--ease-out-zine) both;
 }
 
+/* The burger sheet's links arrive as loose tickets: each one tilted a degree
+   or two, popped in one after another, then straightened under the pointer.
+   CSS only, so nothing waits on a JS chunk to become visible. */
+.menu-bubble {
+  animation: menu-bubble-in 520ms var(--ease-out-zine) both;
+  animation-delay: var(--bubble-delay, 0ms);
+}
+
+.menu-bubble-link {
+  transform: rotate(var(--bubble-tilt, 0deg));
+}
+
+.menu-bubble-link:hover,
+.menu-bubble-link:focus-visible {
+  transform: rotate(0deg) translateX(2px);
+}
+
+@keyframes menu-bubble-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-bubble {
+    animation: none;
+  }
+}
+
 /* Glass surface. color-mix is what lets a single declaration serve both
    themes; the plain rule before the @supports block keeps an older browser on
    a solid surface rather than a transparent one. */
@@ -633,22 +667,11 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
 }
 
 /* ------------------------------------------------------------------ *
- * Mobile only: the fixed section bar's page padding, and the tap      *
- * targets WCAG 2.2 SC 2.5.8 asks for at 24x24 CSS pixels.             *
- * 767.98px is the breakpoint Tailwind's md: prefix compiles to.       *
+ * Mobile only: the tap targets WCAG 2.2 SC 2.5.8 asks for at 24x24    *
+ * CSS pixels. 767.98px is the breakpoint Tailwind's md: prefix        *
+ * compiles to.                                                        *
  * ------------------------------------------------------------------ */
 @media (max-width: 767.98px) {
-  /* The mobile section bar is fixed to the bottom edge, so the footer reserves
-     its height here. It is the last element on the page, which is what the bar
-     actually overlaps: padding <main> instead left the footer underneath the
-     bar. --mobile-nav-h is set on <body> from LAYOUT.mobileNavHeight, and the
-     safe-area inset matches the one the bar itself carries, so the reserved
-     space and the bar cannot drift apart. Above md nothing is fixed to the
-     bottom, so no padding is applied. */
-  footer {
-    padding-bottom: calc(var(--mobile-nav-h, 64px) + env(safe-area-inset-bottom));
-  }
-
   /* A text link as authored is one line box tall: 26.4px at the base
      size, but only 21px at text-sm (16px * 1.65 / 20px * 1.05), which is
      under the 24x24 SC 2.5.8 asks for. An absolutely positioned
