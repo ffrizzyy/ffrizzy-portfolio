@@ -4,12 +4,9 @@ import { ANALYTICS_EVENTS } from "@/lib/analytics";
 import { SITE } from "@/lib/constants";
 
 /**
- * The owner's public accounts, in one place so the navbar, the hero, and the
- * footer cannot drift apart. Each entry carries its own accessible name; the
- * marks are icon-only because a reader recognises them faster than the words.
- *
- * The navbar, the hero, and the footer all show the same four accounts, so the
- * route to the owner is identical wherever a visitor looks.
+ * The owner's public accounts, in one place so the phone menu and the footer
+ * cannot drift apart. Each entry carries its own accessible name; the marks
+ * are icon-only because a reader recognises them faster than the words.
  */
 export const SOCIAL_LINKS = [
   { key: "github", label: "GitHub", href: SITE.github, icon: "GithubLogo" },

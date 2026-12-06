@@ -3,10 +3,9 @@ import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { Footer } from "@/components/layout/Footer";
-import { MobileNav } from "@/components/layout/MobileNav";
 import { Nav } from "@/components/layout/Nav";
 import { BackToTop } from "@/components/shared/BackToTop";
 import { Galaxy } from "@/components/shared/Galaxy";
@@ -158,12 +157,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <head>
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      {/* --mobile-nav-h is published on <body>, not on <main>, because the
-          reserved space belongs to the footer: the mobile section bar is fixed
-          to the bottom edge and the footer is the last element on the page, so
-          the padding that keeps it clear of the bar has to be reachable from
-          the footer. The stylesheet applies it in the mobile block. */}
-      <body style={{ "--mobile-nav-h": `${LAYOUT.mobileNavHeight}px` } as CSSProperties}>
+      <body>
         <script
           type="application/ld+json"
           nonce={nonce}
@@ -229,17 +223,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
             <Footer />
 
-            {/* The mobile section bar is fixed to the bottom edge, so below md
-                the footer has to reserve its height or its last line sits
-                underneath the bar. The padding that does it lives in the mobile
-                block of globals.css and keys off the custom property set on
-                <body> above; from md up the bar is hidden and that padding does
-                not apply, which is what keeps the desktop render exactly what it
-                was. */}
-            <MobileNav />
-
-            {/* Last in the tree so it paints above the page, and after the
-                mobile bar so its own offset clears it. */}
+            {/* Last in the tree so it paints above the page. */}
             <BackToTop />
           </IconProvider>
         </ThemeProvider>

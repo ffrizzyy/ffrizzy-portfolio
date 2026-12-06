@@ -3,7 +3,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 import { BrandLockup, BrandMark } from "@/components/shared/Brand";
 import { Icon } from "@/components/shared/Icon";
@@ -167,20 +167,6 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {/* Every public account, in one segmented pill that matches the
-                theme switch beside it. From xl up there is room for all four;
-                below that the hero and the footer carry them so the section
-                links keep their width. */}
-            <div className="hidden items-center gap-0.5 rounded-pill border-2 border-ink p-0.5 xl:flex">
-              {SOCIAL_LINKS.map((link) => (
-                <SocialIconLink
-                  key={link.key}
-                  link={link}
-                  className="grid size-[34px] place-items-center rounded-pill text-ink-muted transition-[background-color,color,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal active:scale-90"
-                />
-              ))}
-            </div>
-
             <div className="hidden md:block">
               <ThemeSwitch />
             </div>
@@ -190,15 +176,15 @@ export function Nav() {
                 <button
                   type="button"
                   aria-label="Open menu"
-                  className="grid size-9 place-items-center rounded-pill border-2 border-ink text-ink transition-colors hover:bg-signal hover:text-on-signal md:hidden"
+                  className="group grid size-10 place-items-center rounded-pill border-2 border-ink bg-paper-raised text-ink shadow-hard transition-[background-color,color,box-shadow,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal active:translate-y-px active:shadow-none md:hidden"
                 >
-                  <Icon name="List" size={18} />
+                  <Icon name="List" size={20} />
                 </button>
               </Dialog.Trigger>
 
               <Dialog.Portal>
-                <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-ink/45 backdrop-blur-sm" />
-                <Dialog.Content className="dialog-content glass fixed inset-3 z-50 flex flex-col rounded-[24px] p-6">
+                <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm" />
+                <Dialog.Content className="dialog-content fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-5">
                   <div className="flex items-center justify-between">
                     <Dialog.Title className="sr-only">{SITE.shortName}</Dialog.Title>
                     <BrandLockup className="h-7 w-auto text-ink" />
@@ -206,37 +192,51 @@ export function Nav() {
                       <button
                         type="button"
                         aria-label="Close menu"
-                        className="grid size-9 place-items-center rounded-pill border-2 border-ink text-ink"
+                        className="grid size-11 place-items-center rounded-pill border-2 border-ink bg-paper-raised text-ink shadow-hard transition-[background-color,color,box-shadow,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal active:translate-y-px active:shadow-none"
                       >
-                        <Icon name="X" size={18} />
+                        <Icon name="X" size={20} />
                       </button>
                     </Dialog.Close>
                   </div>
 
-                  <Dialog.Description className="sr-only">
-                    Jump to a section of the portfolio.
+                  <Dialog.Description className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+                    Pick a place
                   </Dialog.Description>
 
-                  <nav aria-label="Sections" className="mt-10 flex-1">
-                    <ul className="flex flex-col gap-1">
+                  <nav aria-label="Sections" className="mt-3">
+                    <ul className="flex flex-col gap-3">
                       {NAV_LINKS.map((link, index) => {
                         const route = isRouteHref(link.href);
                         const className =
-                          "flex items-baseline gap-3 rounded-[14px] px-3 py-2.5 transition-colors hover:bg-paper-sunken";
+                          "menu-bubble-link group flex min-h-[4.5rem] items-center justify-between gap-4 rounded-pill border-2 border-ink bg-paper-raised px-5 py-3 shadow-hard transition-[background-color,color,box-shadow,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal hover:shadow-none active:translate-y-px";
 
                         const content = (
                           <>
-                            <span className="num text-xs text-ink-muted">
-                              {String(index + 1).padStart(2, "0")}
+                            <span className="flex items-baseline gap-3">
+                              <span className="num text-[0.65rem] tracking-[0.16em] opacity-60">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                              <span className="font-display text-3xl font-extrabold tracking-tight">
+                                {link.label}
+                              </span>
                             </span>
-                            <span className="font-display text-3xl font-extrabold tracking-tight text-ink">
-                              {link.label}
+                            <span className="grid size-10 shrink-0 place-items-center rounded-pill border-2 border-current opacity-70 transition-transform duration-200 ease-zine group-hover:rotate-12 group-hover:opacity-100">
+                              <Icon name={link.icon} size={20} />
                             </span>
                           </>
                         );
 
                         return (
-                          <li key={link.href}>
+                          <li
+                            key={link.href}
+                            className="menu-bubble"
+                            style={
+                              {
+                                "--bubble-delay": `${90 + index * 70}ms`,
+                                "--bubble-tilt": index % 2 === 0 ? "-1.4deg" : "1.4deg",
+                              } as CSSProperties
+                            }
+                          >
                             {route ? (
                               <Link
                                 href={link.href}
@@ -261,11 +261,33 @@ export function Nav() {
                     </ul>
                   </nav>
 
-                  <div className="flex items-center justify-between border-t border-line pt-6">
-                    <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
-                      Theme
-                    </span>
-                    <ThemeSwitch />
+                  <div className="mt-auto flex flex-col gap-4 pt-10">
+                    <div className="flex items-center justify-between rounded-pill border-2 border-ink px-4 py-2">
+                      <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+                        Theme
+                      </span>
+                      <ThemeSwitch />
+                    </div>
+
+                    <ul className="flex items-center justify-between gap-2">
+                      {SOCIAL_LINKS.map((link) => (
+                        <li key={link.key}>
+                          <SocialIconLink
+                            link={link}
+                            className="grid size-12 place-items-center rounded-pill border-2 border-ink bg-paper-raised text-ink shadow-hard transition-[background-color,color,box-shadow,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal active:translate-y-px active:shadow-none"
+                          />
+                        </li>
+                      ))}
+                    </ul>
+
+                    <a
+                      href={`mailto:${SITE.email}`}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-[3rem] items-center justify-center gap-2 rounded-pill border-2 border-ink bg-signal px-5 text-[0.95rem] font-medium text-on-signal shadow-hard transition-[box-shadow,transform] duration-200 ease-zine hover:shadow-[6px_6px_0_0_var(--shadow-color)] active:translate-y-px active:shadow-none"
+                    >
+                      <Icon name="EnvelopeSimple" size={18} />
+                      Email me
+                    </a>
                   </div>
                 </Dialog.Content>
               </Dialog.Portal>
