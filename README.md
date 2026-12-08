@@ -1,5 +1,16 @@
 # ffrizzy-portfolio
 
+[![Live](https://img.shields.io/badge/live-ffrizzy.vercel.app-0A84FF)](https://ffrizzy.vercel.app/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19.3-087ea4?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+
+My personal portfolio, live at **<https://ffrizzy.vercel.app/>**: AI web apps,
+data dashboards, and writing that grows audiences.
+
+![Portfolio home page with the hero headline and portrait card](docs/screenshots/home.jpg)
+
 The portfolio site described by `docs/BUILD-SPEC.md` (version 2). A Home page
 in five sections (hero, stats, selected work, writing, contact), plus a case
 study route, the CV page, system pages, and a contact form.
