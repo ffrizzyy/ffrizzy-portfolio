@@ -691,14 +691,52 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
   }
 }
 
-/* The CV section pills scroll horizontally on a phone. The native bar is a
-   chunky OS slab, so it becomes a slim signal-blue pill riding a line track:
-   the fade mask handles "more to the right", the bar shows how much is left.
-   Chromium and Safari take the pseudo-element path, which is the only one
-   that yields the exact 6px bar. Setting scrollbar-width or -color in
-   Chromium makes it discard these pseudo-elements, so the standard
-   properties are scoped to engines without them (Firefox), which then gets
-   its own thin bar in the same theme tokens. */
+/* ------------------------------------------------------------------ *
+ * Scrollbars. Every bar on the site gets one treatment: a signal-blue *
+ * pill floating in a line-coloured track. That covers the page        *
+ * scroll, the phone menu, the horizontal case-study rails and data    *
+ * tables, and the CV index, so no OS slab breaks the zine surface.    *
+ *                                                                     *
+ * Chromium and Safari take the pseudo-element path: specifying        *
+ * scrollbar-width or -color in Chromium discards it, so the standard  *
+ * properties are scoped to engines without the pseudo-elements        *
+ * (Firefox), which gets a thin bar in the same theme tokens.          *
+ * ------------------------------------------------------------------ */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: var(--line);
+}
+
+/* The track shows through the 2px border as a ring, so the thumb floats
+   inside the gutter instead of filling it edge to edge. */
+*::-webkit-scrollbar-thumb {
+  background-color: var(--signal);
+  border: 2px solid var(--line);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--ink);
+}
+
+*::-webkit-scrollbar-corner {
+  background-color: var(--paper);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--signal) var(--line);
+  }
+}
+
+/* The CV index keeps the same language at 6px, lighter than the pills it
+   labels, and fills its short track edge to edge. */
 .toc-scroll::-webkit-scrollbar {
   height: 6px;
 }
@@ -710,18 +748,13 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
 
 .toc-scroll::-webkit-scrollbar-thumb {
   background-color: var(--signal);
+  /* The global inset ring would leave a 2px core in this thin bar. */
+  border: 0;
   border-radius: 9999px;
 }
 
 .toc-scroll::-webkit-scrollbar-thumb:hover {
   background-color: var(--ink);
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  .toc-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: var(--signal) var(--line);
-  }
 }
 
 /* Fading the right edge is the affordance that more pills continue beyond
