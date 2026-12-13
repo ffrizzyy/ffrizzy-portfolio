@@ -131,7 +131,7 @@ export async function WorkSection() {
                       />
                     ) : logo || logoNode ? (
                       <span className="flex h-full flex-col justify-between p-4">
-                        <span className="num self-end text-[0.6rem] uppercase tracking-[0.16em] text-ink-muted">
+                        <span className="num self-end text-[0.65rem] uppercase tracking-[0.16em] text-ink-muted">
                           {String(index + 1).padStart(2, "0")} / Selected
                         </span>
                         <span className="flex flex-1 items-center justify-center">
@@ -146,13 +146,13 @@ export async function WorkSection() {
                               />
                             ) : null)}
                         </span>
-                        <span className="num truncate text-[0.6rem] uppercase tracking-[0.14em] text-ink-muted">
+                        <span className="num truncate text-[0.65rem] uppercase tracking-[0.14em] text-ink-muted">
                           {repo.topics.slice(0, 3).join(" / ") || repo.language}
                         </span>
                       </span>
                     ) : (
                       <span className="flex h-full flex-col justify-between p-4">
-                        <span className="num self-end text-[0.6rem] uppercase tracking-[0.16em] text-ink-muted">
+                        <span className="num self-end text-[0.65rem] uppercase tracking-[0.16em] text-ink-muted">
                           {String(index + 1).padStart(2, "0")} / Selected
                         </span>
                         <span
@@ -161,13 +161,13 @@ export async function WorkSection() {
                         >
                           {initialsOf(title)}
                         </span>
-                        <span className="num truncate text-[0.6rem] uppercase tracking-[0.14em] text-ink-muted">
+                        <span className="num truncate text-[0.65rem] uppercase tracking-[0.14em] text-ink-muted">
                           {repo.topics.slice(0, 3).join(" / ") || repo.language}
                         </span>
                       </span>
                     )}
 
-                    <span className="absolute left-3 top-3 border border-ink bg-signal px-2 py-1 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-on-signal">
+                    <span className="absolute left-3 top-3 border border-ink bg-signal px-2 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-on-signal">
                       {kicker}
                     </span>
                   </Link>
@@ -178,7 +178,7 @@ export async function WorkSection() {
                     <h3 className="font-display text-xl font-extrabold tracking-tight text-ink">
                       {title}
                     </h3>
-                    <span className="num shrink-0 text-[0.6rem] uppercase tracking-[0.14em] text-ink-muted">
+                    <span className="num shrink-0 text-[0.65rem] uppercase tracking-[0.14em] text-ink-muted">
                       {repo.language ?? "Code"}
                     </span>
                   </div>
@@ -193,7 +193,7 @@ export async function WorkSection() {
                         eventProps={{ target: "selected-repo-live" }}
                         external
                         ariaLabel={`${title} live site`}
-                        className="inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-ink transition-colors hover:text-signal"
+                        className="touch-target inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-ink transition-colors hover:text-signal"
                       >
                         <Icon name="Globe" size={14} />
                         Live
@@ -206,7 +206,7 @@ export async function WorkSection() {
                         eventProps={{ target: "selected-repo-github" }}
                         external
                         ariaLabel={`${title} on GitHub`}
-                        className="inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-ink-muted transition-colors hover:text-ink"
+                        className="touch-target inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-ink-muted transition-colors hover:text-ink"
                       >
                         <Icon name="GithubLogo" size={14} />
                         GitHub
@@ -216,7 +216,7 @@ export async function WorkSection() {
                     {caseHref ? (
                       <Link
                         href={caseHref}
-                        className="whitespace-nowrap text-[0.7rem] font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
+                        className="touch-target whitespace-nowrap text-[0.7rem] font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
                       >
                         Case study
                       </Link>
@@ -248,7 +248,7 @@ export async function WorkSection() {
             return (
               <li
                 key={repo.name}
-                className="group flex h-full flex-col gap-3 border border-line bg-paper-raised p-4 transition-[transform,box-shadow,border-color] duration-200 ease-zine hover:-translate-y-0.5 hover:border-ink hover:shadow-hard"
+                className="group flex h-full flex-col gap-2 border border-line bg-paper-raised p-3 transition-[transform,box-shadow,border-color] duration-200 ease-zine hover:-translate-y-0.5 hover:border-ink hover:shadow-hard sm:gap-3 sm:p-4"
               >
                 <div className="flex items-start justify-between gap-3">
                   <TrackedLink
@@ -257,7 +257,7 @@ export async function WorkSection() {
                     eventProps={{ target: "github-repo" }}
                     external
                     ariaLabel={`${repo.name} on GitHub`}
-                    className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-ink"
+                    className="touch-target inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-ink"
                   >
                     <Icon name="GithubLogo" size={15} className="shrink-0" />
                     <span className="truncate underline decoration-transparent decoration-2 underline-offset-4 group-hover:decoration-signal">
@@ -271,18 +271,20 @@ export async function WorkSection() {
                   </TrackedLink>
 
                   {repo.stars > 0 ? (
-                    <span className="num inline-flex shrink-0 items-center gap-1 text-[0.62rem] text-ink-muted">
+                    <span className="num inline-flex shrink-0 items-center gap-1 text-[0.65rem] text-ink-muted">
                       <Icon name="Star" size={12} />
                       {repo.stars}
                     </span>
                   ) : null}
                 </div>
 
-                <p className="line-clamp-2 text-xs leading-5 text-ink-muted">
+                {/* The phone keeps a compact row: name, metadata, actions.
+                    The description returns at sm where the cards sit two up. */}
+                <p className="line-clamp-2 max-sm:hidden text-xs leading-5 text-ink-muted">
                   {repo.description}
                 </p>
 
-                <div className="num mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.62rem] uppercase tracking-[0.12em] text-ink-muted">
+                <div className="num mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.65rem] uppercase tracking-[0.12em] text-ink-muted">
                   {repo.language ? (
                     <span className="inline-flex items-center gap-1.5">
                       <span aria-hidden className="size-1.5 rounded-full bg-signal" />
@@ -309,7 +311,7 @@ export async function WorkSection() {
                       eventProps={{ target: "github-repo-live" }}
                       external
                       ariaLabel={`${repo.name} live site`}
-                      className="inline-flex items-center gap-1.5 text-[0.68rem] font-medium text-ink-muted transition-colors hover:text-signal"
+                      className="touch-target inline-flex items-center gap-1.5 text-[0.7rem] font-medium text-ink-muted transition-colors hover:text-signal"
                     >
                       <Icon name="Globe" size={14} />
                       Live
@@ -321,7 +323,7 @@ export async function WorkSection() {
                   {repo.projectSlug ? (
                     <Link
                       href={`/work/${repo.projectSlug}`}
-                      className="whitespace-nowrap text-[0.68rem] font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
+                      className="touch-target whitespace-nowrap text-[0.7rem] font-medium text-ink underline decoration-signal decoration-2 underline-offset-4 hover:decoration-4"
                     >
                       Case study
                     </Link>
@@ -342,7 +344,7 @@ export async function WorkSection() {
                 <li key={project.slug}>
                   <Link
                     href={`/work/${project.slug}`}
-                    className="text-sm text-ink underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-signal"
+                    className="touch-target text-sm text-ink underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-signal"
                   >
                     {project.title}
                   </Link>

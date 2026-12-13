@@ -36,7 +36,7 @@ export function CountedPopover({
       {compact ? (
         <Popover.Trigger
           aria-label={`How ${label} is counted`}
-          className="grid size-5 shrink-0 place-items-center rounded-pill border border-line font-mono text-[0.65rem] leading-none text-ink-muted transition-colors hover:border-ink hover:text-ink"
+          className="relative grid size-6 shrink-0 place-items-center rounded-pill border border-line font-mono text-[0.65rem] leading-none text-ink-muted transition-colors after:absolute after:-inset-2 after:content-[''] hover:border-ink hover:text-ink"
         >
           ?
         </Popover.Trigger>

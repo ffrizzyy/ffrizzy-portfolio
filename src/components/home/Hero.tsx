@@ -53,7 +53,7 @@ export function Hero() {
             />
             <p
               data-hero="eyebrow"
-              className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted"
+              className="whitespace-nowrap font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink-muted sm:text-xs sm:tracking-[0.2em]"
             >
               information systems / ai / data
             </p>
@@ -97,10 +97,11 @@ export function Hero() {
               <Magnetic>
                 <CvLink
                   ariaLabel={`Open the CV page, ${SITE.name}`}
-                  className="group inline-flex h-11 select-none items-center justify-center gap-2 rounded-pill border-2 border-ink bg-transparent px-5 text-[0.95rem] font-medium tracking-tight text-ink transition-[background-color,transform] duration-200 ease-zine hover:bg-paper-sunken active:translate-y-px active:scale-[0.98]"
+                  className="group inline-flex min-h-11 select-none items-center justify-center gap-2 whitespace-nowrap rounded-pill border-2 border-ink bg-transparent px-5 text-[0.95rem] font-medium tracking-tight text-ink transition-[background-color,transform] duration-200 ease-zine hover:bg-paper-sunken active:translate-y-px active:scale-[0.98]"
                 >
                   <Icon name="ArrowRight" size={18} className="nudge-right" />
-                  <span>{SITE.name}</span>
+                  <span className="sm:hidden">Farrel Frizzy</span>
+                  <span className="hidden sm:inline">{SITE.name}</span>
                   <span
                     aria-hidden
                     className="num rounded-pill bg-paper-sunken px-2 py-0.5 text-[0.65rem] uppercase tracking-[0.14em] text-ink-muted"

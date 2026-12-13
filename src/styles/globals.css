@@ -691,6 +691,23 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
   }
 }
 
+/* The CV section pills scroll horizontally on a phone. Fading the right edge
+   is the affordance that more pills continue beyond the viewport. */
+.toc-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - 2.5rem),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(100% - 2.5rem),
+    transparent 100%
+  );
+}
+
 /* Micro-interaction: an arrow that steps forward when its row is hovered. */
 .nudge {
   transition: transform 220ms var(--ease-out-zine);

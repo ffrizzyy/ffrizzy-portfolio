@@ -69,7 +69,7 @@ export function HeroCard() {
                     sizes="(min-width: 768px) 32vw, 80vw"
                     priority
                   />
-                  <span className="absolute left-2 top-2 border border-white/60 bg-black/65 px-2 py-1 font-mono text-[0.55rem] uppercase leading-none tracking-[0.14em] text-white backdrop-blur-sm">
+                  <span className="absolute left-2 top-2 border border-white/60 bg-black/65 px-2 py-1 font-mono text-[0.625rem] uppercase leading-none tracking-[0.14em] text-white backdrop-blur-sm">
                     Portraits / 2026
                   </span>
                 </div>
@@ -79,11 +79,11 @@ export function HeroCard() {
                     <p className="truncate font-display text-[0.95rem] font-extrabold uppercase leading-none tracking-[-0.02em]">
                       Farrel Frizzy
                     </p>
-                    <p className="mt-1.5 font-mono text-[0.55rem] uppercase leading-none tracking-[0.16em] text-[var(--rc-muted)]">
+                    <p className="mt-1.5 font-mono text-[0.625rem] uppercase leading-none tracking-[0.16em] text-[var(--rc-muted)]">
                       AI engineer / Jakarta
                     </p>
                   </div>
-                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-[var(--rc-muted)]">
+                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-[var(--rc-muted)]">
                     <span aria-hidden className="size-1.5 rounded-full bg-signal" />
                     Open
                   </span>
@@ -116,10 +116,10 @@ export function HeroCard() {
             >
               <div className="flex h-full w-full flex-col justify-between gap-4 p-3">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="border border-current/30 px-2 py-1 font-mono text-[0.55rem] uppercase leading-none tracking-[0.14em] text-[var(--rc-muted)]">
+                  <span className="border border-current/30 px-2 py-1 font-mono text-[0.625rem] uppercase leading-none tracking-[0.14em] text-[var(--rc-muted)]">
                     About
                   </span>
-                  <span className="border border-current/30 px-2 py-1 font-mono text-[0.55rem] uppercase leading-none tracking-[0.14em] text-[var(--rc-muted)]">
+                  <span className="border border-current/30 px-2 py-1 font-mono text-[0.625rem] uppercase leading-none tracking-[0.14em] text-[var(--rc-muted)]">
                     FFR / 2026
                   </span>
                 </div>
@@ -150,11 +150,11 @@ export function HeroCard() {
                     <p className="truncate font-display text-[0.95rem] font-extrabold uppercase leading-none tracking-[-0.02em]">
                       Farrel Frizzy
                     </p>
-                    <p className="mt-1.5 font-mono text-[0.55rem] uppercase leading-none tracking-[0.16em] text-[var(--rc-muted)]">
+                    <p className="mt-1.5 truncate font-mono text-[0.625rem] uppercase leading-none tracking-[0.16em] text-[var(--rc-muted)]">
                       Information systems / AI / data
                     </p>
                   </div>
-                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-[var(--rc-muted)]">
+                  <span className="flex shrink-0 items-center gap-1.5 font-mono text-[0.625rem] uppercase tracking-[0.16em] text-[var(--rc-muted)]">
                     <span aria-hidden className="size-1.5 rounded-full bg-signal" />
                     Open
                   </span>

@@ -151,16 +151,16 @@ const AREAS: Area[] = [
   },
 ];
 
-const toolLogo = (tool: Tool): LogoItem => ({
-  node: tool.icon ? (
+const toolGlyph = (tool: Tool) =>
+  tool.icon ? (
     <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden="true">
       <path d={tool.icon.path} />
     </svg>
   ) : (
     tool.node
-  ),
-  title: tool.label,
-});
+  );
+
+const toolLogo = (tool: Tool): LogoItem => ({ node: toolGlyph(tool), title: tool.label });
 
 export function SkillsSection() {
   return (
@@ -200,16 +200,31 @@ export function SkillsSection() {
               </div>
 
               <div className="min-w-0">
-                <LogoLoop
-                  logos={area.tools.map(toolLogo)}
-                  ariaLabel={`${area.label} tools`}
-                  speed={area.speed}
-                  logoHeight={26}
-                  gap={38}
-                  labels="hover"
-                  scaleOnHover
-                  fadeOut
-                />
+                {/* A phone gets every tool at once, bright and legible, rather
+                    than the marquee's fade leaving one faint mark in a tall
+                    empty strip. The loop returns from md, where it has room. */}
+                <ul
+                  aria-hidden
+                  className="flex flex-wrap items-center gap-x-4 gap-y-3 text-ink md:hidden"
+                >
+                  {area.tools.map((tool) => (
+                    <li key={tool.label} className="grid size-6 place-items-center">
+                      {toolGlyph(tool)}
+                    </li>
+                  ))}
+                </ul>
+                <div className="hidden md:block">
+                  <LogoLoop
+                    logos={area.tools.map(toolLogo)}
+                    ariaLabel={`${area.label} tools`}
+                    speed={area.speed}
+                    logoHeight={26}
+                    gap={38}
+                    labels="hover"
+                    scaleOnHover
+                    fadeOut
+                  />
+                </div>
               </div>
             </article>
           ))}

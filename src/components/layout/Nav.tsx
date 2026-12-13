@@ -184,7 +184,7 @@ export function Nav() {
 
               <Dialog.Portal>
                 <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm" />
-                <Dialog.Content className="dialog-content fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-5">
+                <Dialog.Content className="dialog-content fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper px-5 pb-[calc(1.75rem+env(safe-area-inset-bottom))] pt-5 [@media(max-height:700px)]:pt-4">
                   <div className="flex items-center justify-between">
                     <Dialog.Title className="sr-only">{SITE.shortName}</Dialog.Title>
                     <BrandLockup className="h-7 w-auto text-ink" />
@@ -199,16 +199,16 @@ export function Nav() {
                     </Dialog.Close>
                   </div>
 
-                  <Dialog.Description className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
+                  <Dialog.Description className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-ink-muted [@media(max-height:700px)]:mt-5">
                     Pick a place
                   </Dialog.Description>
 
                   <nav aria-label="Sections" className="mt-3">
-                    <ul className="flex flex-col gap-3">
+                    <ul className="flex flex-col gap-3 [@media(max-height:700px)]:gap-2">
                       {NAV_LINKS.map((link, index) => {
                         const route = isRouteHref(link.href);
                         const className =
-                          "menu-bubble-link group flex min-h-[4.5rem] items-center justify-between gap-4 rounded-pill border-2 border-ink bg-paper-raised px-5 py-3 shadow-hard transition-[background-color,color,box-shadow,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal hover:shadow-none active:translate-y-px";
+                          "menu-bubble-link group flex min-h-[4.5rem] items-center justify-between gap-4 rounded-pill border-2 border-ink bg-paper-raised px-5 py-3 shadow-hard transition-[background-color,color,box-shadow,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal hover:shadow-none active:translate-y-px [@media(max-height:700px)]:min-h-14 [@media(max-height:700px)]:px-4 [@media(max-height:700px)]:py-2";
 
                         const content = (
                           <>
@@ -216,11 +216,11 @@ export function Nav() {
                               <span className="num text-[0.65rem] tracking-[0.16em] opacity-60">
                                 {String(index + 1).padStart(2, "0")}
                               </span>
-                              <span className="font-display text-3xl font-extrabold tracking-tight">
+                              <span className="font-display text-3xl font-extrabold tracking-tight [@media(max-height:700px)]:text-2xl">
                                 {link.label}
                               </span>
                             </span>
-                            <span className="grid size-10 shrink-0 place-items-center rounded-pill border-2 border-current opacity-70 transition-transform duration-200 ease-zine group-hover:rotate-12 group-hover:opacity-100">
+                            <span className="grid size-10 shrink-0 place-items-center rounded-pill border-2 border-current opacity-70 transition-transform duration-200 ease-zine group-hover:rotate-12 group-hover:opacity-100 [@media(max-height:700px)]:size-9">
                               <Icon name={link.icon} size={20} />
                             </span>
                           </>
@@ -261,7 +261,7 @@ export function Nav() {
                     </ul>
                   </nav>
 
-                  <div className="mt-auto flex flex-col gap-4 pt-10">
+                  <div className="mt-auto flex flex-col gap-4 pt-10 [@media(max-height:700px)]:gap-3 [@media(max-height:700px)]:pt-6">
                     <div className="flex items-center justify-between rounded-pill border-2 border-ink px-4 py-2">
                       <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
                         Theme
@@ -274,7 +274,7 @@ export function Nav() {
                         <li key={link.key}>
                           <SocialIconLink
                             link={link}
-                            className="grid size-12 place-items-center rounded-pill border-2 border-ink bg-paper-raised text-ink shadow-hard transition-[background-color,color,box-shadow,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal active:translate-y-px active:shadow-none"
+                            className="grid size-12 place-items-center rounded-pill border-2 border-ink bg-paper-raised text-ink shadow-hard transition-[background-color,color,box-shadow,transform] duration-200 ease-zine hover:bg-signal hover:text-on-signal active:translate-y-px active:shadow-none [@media(max-height:700px)]:size-11"
                           />
                         </li>
                       ))}
@@ -283,7 +283,7 @@ export function Nav() {
                     <a
                       href={`mailto:${SITE.email}`}
                       onClick={() => setOpen(false)}
-                      className="flex min-h-[3rem] items-center justify-center gap-2 rounded-pill border-2 border-ink bg-signal px-5 text-[0.95rem] font-medium text-on-signal shadow-hard transition-[box-shadow,transform] duration-200 ease-zine hover:shadow-[6px_6px_0_0_var(--shadow-color)] active:translate-y-px active:shadow-none"
+                      className="flex min-h-[3rem] items-center justify-center gap-2 rounded-pill border-2 border-ink bg-signal px-5 text-[0.95rem] font-medium text-on-signal shadow-hard transition-[box-shadow,transform] duration-200 ease-zine hover:shadow-[6px_6px_0_0_var(--shadow-color)] active:translate-y-px active:shadow-none [@media(max-height:700px)]:min-h-11"
                     >
                       <Icon name="EnvelopeSimple" size={18} />
                       Email me
