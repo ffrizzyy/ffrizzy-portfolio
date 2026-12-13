@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
  */
 export function BackToTop() {
   const [shown, setShown] = useState(false);
+  const [small, setSmall] = useState(false);
 
   useEffect(() => {
     const sentinel = document.getElementById("nav-sentinel");
@@ -35,6 +36,15 @@ export function BackToTop() {
     observer.observe(sentinel);
 
     return () => observer.disconnect();
+  }, []);
+
+  // A smaller disc on a phone covers less of the card action underneath.
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)");
+    const sync = () => setSmall(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
   }, []);
 
   const toTop = () => {
@@ -58,7 +68,7 @@ export function BackToTop() {
       <SlingButton
         onSend={toTop}
         axis="vertical"
-        size={52}
+        size={small ? 44 : 52}
         particles={9}
         padColor="var(--paper-raised)"
         iconColor="var(--ink)"

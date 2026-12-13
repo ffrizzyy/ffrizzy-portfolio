@@ -105,7 +105,9 @@ function CvSection({
 function RoleEntry({ entry }: { entry: TimelineEntry }) {
   return (
     <li className="flex flex-col gap-1.5">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+      {/* On a phone every date sits under its title, so a long role no longer
+          pushes its date to a different alignment than a short one. */}
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-4">
         <span className="text-base font-medium text-ink">{entry.title}</span>
         <span className="num text-xs text-ink-muted">{entry.display}</span>
       </div>
@@ -405,7 +407,7 @@ export default async function CvPage() {
               <div className="relative mt-2">
                 <span
                   aria-hidden
-                  className="absolute -right-2 -top-3 hidden rotate-3 border-2 border-ink bg-paper px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.18em] text-ink sm:block"
+                  className="absolute -right-2 -top-3 hidden rotate-3 border-2 border-ink bg-paper px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-ink sm:block"
                 >
                   CV / 2026
                 </span>
@@ -480,14 +482,14 @@ export default async function CvPage() {
         {/* Phone index: a scrollable pill row under the header. The desktop
             rail takes over at lg, so only one of the two is ever exposed. */}
         <nav aria-label="CV sections" className="no-print mt-8 lg:hidden">
-          <ol className="flex gap-2 overflow-x-auto pb-2">
+          <ol className="toc-fade flex gap-2 overflow-x-auto pb-2 pr-8">
             {CV_SECTIONS.map((section, index) => (
               <li key={section.id} className="shrink-0">
                 <a
                   href={`#${section.id}`}
                   className="inline-flex items-baseline gap-2 rounded-pill border border-line px-3 py-1.5 text-xs text-ink-muted transition-colors duration-200 ease-zine hover:border-ink hover:text-ink"
                 >
-                  <span className="num text-[0.6rem] tracking-[0.14em]">
+                  <span className="num text-[0.65rem] tracking-[0.14em]">
                     {sectionNumber(index)}
                   </span>
                   {section.label}
@@ -516,7 +518,7 @@ export default async function CvPage() {
                         className="mt-0.5 shrink-0 text-ink-muted transition-colors group-hover:text-signal"
                       />
                       <span className="flex min-w-0 items-baseline gap-2">
-                        <span className="num text-[0.6rem] tracking-[0.14em]">
+                        <span className="num text-[0.65rem] tracking-[0.14em]">
                           {sectionNumber(index)}
                         </span>
                         <span>{section.label}</span>
