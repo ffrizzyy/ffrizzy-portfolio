@@ -482,7 +482,7 @@ export default async function CvPage() {
         {/* Phone index: a scrollable pill row under the header. The desktop
             rail takes over at lg, so only one of the two is ever exposed. */}
         <nav aria-label="CV sections" className="no-print mt-8 lg:hidden">
-          <ol className="toc-fade flex gap-2 overflow-x-auto pb-2 pr-8">
+          <ol className="toc-scroll toc-fade flex gap-2 overflow-x-auto pb-2 pr-8">
             {CV_SECTIONS.map((section, index) => (
               <li key={section.id} className="shrink-0">
                 <a
