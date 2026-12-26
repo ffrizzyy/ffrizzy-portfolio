@@ -40,8 +40,9 @@ export const metadata: Metadata = {
  *
  * All of this content is transcribed from the CV. The one deliberate omission
  * is the phone number in the CV header: the spec (section 9.1) says it is not
- * published, and this repository is public, so email, LinkedIn, GitHub, and the
- * deployed site are the contact routes.
+ * published, this repository is public, and the downloadable PDFs carry the
+ * same omission, so email, LinkedIn, GitHub, and the deployed site are the
+ * contact routes.
  *
  * The page is long, so it carries its own section index: a sticky rail on
  * desktop and a scrollable pill row on a phone. One list drives the index and

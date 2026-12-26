@@ -65,14 +65,6 @@ const DIRECT_ROUTES = [
     external: false,
   },
   {
-    key: "whatsapp",
-    label: "WhatsApp",
-    detail: "Message me directly",
-    href: SITE.whatsapp,
-    icon: "WhatsappLogo",
-    external: true,
-  },
-  {
     key: "linkedin",
     label: "LinkedIn",
     detail: "linkedin.com/in/ffrizzy",

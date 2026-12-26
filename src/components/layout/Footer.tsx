@@ -15,7 +15,7 @@ import { LAYOUT, SITE } from "@/lib/constants";
  * The lockup above the hairline gives the wordmark a home outside the floating
  * nav. The email address lives here rather than in the contact section, so
  * every route to reach the owner sits in one place: a mail icon with the
- * address, then GitHub, LinkedIn, Instagram, and WhatsApp as icon-only links,
+ * address, then GitHub, LinkedIn, and Instagram as icon-only links,
  * then the CV. The social links are icon-only because a reader recognises the
  * marks faster than the words, and each carries an aria-label so the name is
  * still announced. The email and the CV keep their text: an address a reader
@@ -39,8 +39,8 @@ export function Footer() {
           </p>
 
           {/* Three deliberate rows on a phone (email, socials, CV) instead of a
-              wrap that orphaned WhatsApp next to View CV. From sm up the three
-              groups sit on one line again. */}
+              wrap that split the groups across rows. From sm up the three groups
+              sit on one line again. */}
           <div className="flex flex-col items-start gap-4 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
             <TrackedLink
               href={`mailto:${SITE.email}`}

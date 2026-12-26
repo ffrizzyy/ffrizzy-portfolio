@@ -70,9 +70,8 @@ export const SITE = {
   wordmark: "ffrizzy",
   role: "Information Systems graduate",
   /**
-   * From the CV header. The phone number is kept out of the markup on purpose,
-   * but note that publishing the CV PDF below does publish it, because the
-   * document itself carries it in its header.
+   * From the CV header. The phone number stays out of the site and the CV
+   * PDFs on purpose; spec section 9.1 says it is not published.
    */
   location: "Jakarta, Indonesia",
   email: "m.farrel2222@gmail.com",

@@ -12,7 +12,6 @@ export const SOCIAL_LINKS = [
   { key: "github", label: "GitHub", href: SITE.github, icon: "GithubLogo" },
   { key: "linkedin", label: "LinkedIn", href: SITE.linkedin, icon: "LinkedinLogo" },
   { key: "instagram", label: "Instagram", href: SITE.instagram, icon: "InstagramLogo" },
-  { key: "whatsapp", label: "WhatsApp", href: SITE.whatsapp, icon: "WhatsappLogo" },
 ] as const satisfies ReadonlyArray<{
   key: string;
   label: string;
