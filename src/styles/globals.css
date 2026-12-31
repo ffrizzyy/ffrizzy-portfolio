@@ -808,11 +808,11 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
 }
 
 /* ------------------------------------------------------------------ *
- * Character backdrop. A fixed ASCII murmuration behind the content;   *
- * see components/shared/AsciiFlock.tsx. It answers the pointer and    *
- * the theme, never takes a click, and paints one frame under reduced  *
- * motion. The opacity is written by the component so the home page    *
- * can start stronger over the hero and fade with scroll.              *
+ * Character backdrop. A fixed ASCII aquarium behind the content; see   *
+ * components/shared/AsciiTank.tsx. It answers the pointer and the      *
+ * theme, never takes a click, and paints one frame under reduced       *
+ * motion. The opacity is written by the component so the home page     *
+ * can start stronger over the hero and fade with scroll.               *
  * ------------------------------------------------------------------ */
 .ascii-backdrop {
   position: fixed;
