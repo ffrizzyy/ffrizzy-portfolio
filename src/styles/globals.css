@@ -93,9 +93,9 @@
     font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.65;
-    /* Makes <body> a stacking context so the negative-z galaxy inside it paints
-       above its own background instead of behind it. Without this the body's
-       opaque background covers the canvas. */
+    /* Makes <body> a stacking context so the negative-z backdrop inside it
+       paints above its own background instead of behind it. Without this the
+       body's opaque background covers the canvas. */
     isolation: isolate;
   }
 
@@ -808,23 +808,26 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
 }
 
 /* ------------------------------------------------------------------ *
- * Galaxy. The React Bits shader is the page's fixed decorative        *
- * backdrop. It answers the pointer and the theme, but never takes a   *
- * click; see components/shared/Galaxy.tsx for why the warp is off.    *
- * Under reduced motion the shader paints one frame.                   *
+ * Character backdrop. A fixed ASCII murmuration behind the content;   *
+ * see components/shared/AsciiFlock.tsx. It answers the pointer and    *
+ * the theme, never takes a click, and paints one frame under reduced  *
+ * motion. The opacity is written by the component so the home page    *
+ * can start stronger over the hero and fade with scroll.              *
  * ------------------------------------------------------------------ */
-.galaxy-frame {
+.ascii-backdrop {
   position: fixed;
   inset: 0;
   z-index: -11;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.22;
+  color: var(--ink);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-.galaxy-frame canvas {
+.ascii-backdrop canvas {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
+  width: 100%;
+  height: 100%;
 }
 
 /* ------------------------------------------------------------------ *
@@ -1322,7 +1325,7 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
     text-decoration: none !important;
   }
 
-  .galaxy-frame {
+  .ascii-backdrop {
     display: none !important;
   }
 
@@ -1438,7 +1441,7 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
     text-decoration: none !important;
   }
 
-  .galaxy-frame {
+  .ascii-backdrop {
     display: none !important;
   }
 

@@ -7,8 +7,8 @@ import type { ReactNode } from "react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
+import { AsciiFlock } from "@/components/shared/AsciiFlock";
 import { BackToTop } from "@/components/shared/BackToTop";
-import { Galaxy } from "@/components/shared/Galaxy";
 import { IconProvider } from "@/components/shared/Icon";
 import { PageTexture } from "@/components/shared/PageTexture";
 import { LAYOUT, SITE } from "@/lib/constants";
@@ -208,11 +208,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               Skip to content
             </a>
 
-            {/* The galaxy is the page background. It sits behind every section,
-                so nothing filters it, and it stays pointer-events-none through
-                its own wrapper. Canvas painted once at rest under reduced
-                motion; see Galaxy. */}
-            <Galaxy />
+            {/* The ASCII murmuration is the page background. It sits behind
+                every section, so nothing filters it, and it stays
+                pointer-events-none through its own wrapper. One static frame
+                under reduced motion; see AsciiFlock. */}
+            <AsciiFlock />
 
             {/* Grain and the two signal glows sit above the sky and below the
                 content, so they light the paper without ever tinting text. */}

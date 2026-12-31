@@ -1,5 +1,5 @@
 /**
- * The page surface, layered under the content and above the galaxy.
+ * The page surface, layered under the content and above the character backdrop.
  *
  * Two soft signal glows give the cream a light source, and one fixed grain
  * sheet keeps large flat areas from banding. Both are theme-aware through the
