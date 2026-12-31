@@ -358,27 +358,10 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
  * blank one.                                                          *
  *                                                                     *
  * The word is an inline-block so it can carry a transform at all:     *
- * transforms do not apply to non-replaced inline boxes. Its padding    *
- * gives the marker bar its full paint height and the matching negative *
- * margin takes that height back out of the line box, so the headline   *
- * keeps its 1.02 leading while the highlight is allowed to overhang    *
- * the text.                                                            *
+ * transforms do not apply to non-replaced inline boxes.               *
  * ------------------------------------------------------------------ */
 .hero-word {
   display: inline-block;
-  /* Paint room for the marker bar, taken straight back out of the layout by the
-     matching negative margin, so the word spacing and the 1.02 leading are
-     unchanged. The horizontal half of this is what lets two highlighted words
-     reach into the space between them and read as one continuous bar instead of
-     a stripe per word: the space sits outside the padded box, so padding alone
-     would never close the gap. */
-  padding: 0.13em 0.12em;
-  margin: -0.13em -0.12em;
-}
-
-.hero-word-marked {
-  background-color: var(--signal);
-  color: var(--on-signal);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -386,10 +369,9 @@ html[data-theme-choice="dark"] .theme-option-dark svg {
      If the GSAP chunk fails to load, the marker never appears, and the
      animation below brings the hero back after three seconds instead of leaving
      the first screen of the site blank. */
-  html[data-js="true"] .hero-intro:not([data-hero-live]) [data-hero="eyebrow"],
-  html[data-js="true"] .hero-intro:not([data-hero-live]) [data-hero="sub"],
-  html[data-js="true"] .hero-intro:not([data-hero-live]) [data-hero="photo"],
+  html[data-js="true"] .hero-intro:not([data-hero-live]) [data-hero="role"],
   html[data-js="true"] .hero-intro:not([data-hero-live]) [data-hero="rule"],
+  html[data-js="true"] .hero-intro:not([data-hero-live]) [data-hero="photo"],
   html[data-js="true"] .hero-intro:not([data-hero-live]) [data-hero="word"],
   html[data-js="true"] .hero-intro:not([data-hero-live]) [data-hero="cta"] > * {
     opacity: 0;

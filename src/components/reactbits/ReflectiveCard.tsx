@@ -90,6 +90,9 @@ const THEMES: Record<"dark" | "light", Record<string, string>> = {
 
 const VIEW_DISTANCE = 900;
 const INTRO_MS = 1400;
+// The plate never needs to be larger than the widest card at 2x DPR. Clamping
+// keeps a missing stylesheet from letting the canvas backing store run away.
+const MAX_CANVAS_EDGE = 1024;
 
 const VERTEX = `#version 300 es
 in vec2 aPosition;
@@ -508,8 +511,8 @@ const ReflectiveCard = ({
 
     let resizePending = false;
     const applyResize = () => {
-      size.width = body.offsetWidth;
-      size.height = body.offsetHeight;
+      size.width = Math.min(body.offsetWidth, MAX_CANVAS_EDGE);
+      size.height = Math.min(body.offsetHeight, MAX_CANVAS_EDGE);
       size.scale = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.max(1, Math.round(size.width * size.scale));
       const h = Math.max(1, Math.round(size.height * size.scale));
@@ -707,7 +710,12 @@ const ReflectiveCard = ({
   return (
     <div ref={rootRef} className={`reflective-card ${className}`.trim()} style={{ ...cardStyle, ...style }}>
       <div ref={bodyRef} className="reflective-card__body">
-        <canvas ref={canvasRef} className="reflective-card__canvas" aria-hidden="true" />
+        <canvas
+          ref={canvasRef}
+          className="reflective-card__canvas"
+          aria-hidden="true"
+          style={{ position: "absolute", inset: 0, display: "block", width: "100%", height: "100%" }}
+        />
         <div className="reflective-card__content">{children}</div>
         <span className="reflective-card__rim" />
       </div>

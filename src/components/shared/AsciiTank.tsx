@@ -435,8 +435,12 @@ export function AsciiTank() {
     };
 
     const resize = () => {
-      const nextWidth = Math.max(1, wrapper.clientWidth);
-      const nextHeight = Math.max(1, wrapper.clientHeight);
+      // Measure the viewport, never the wrapper: the canvas lives inside the
+      // wrapper, so sizing from wrapper.clientHeight creates a feedback loop
+      // that balloons the canvas if the fixed-position CSS fails to load.
+      const root = document.documentElement;
+      const nextWidth = Math.max(1, root.clientWidth || window.innerWidth || 1);
+      const nextHeight = Math.max(1, window.innerHeight || root.clientHeight || 1);
       if (nextWidth === width && nextHeight === height && tank.cols > 1) return;
       width = nextWidth;
       height = nextHeight;
@@ -531,8 +535,23 @@ export function AsciiTank() {
   }, []);
 
   return (
-    <div aria-hidden ref={wrapperRef} className="ascii-backdrop">
-      <canvas ref={canvasRef} />
+    <div
+      aria-hidden
+      ref={wrapperRef}
+      className="ascii-backdrop"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: -11,
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
+      }}
+    >
+      <canvas
+        ref={canvasRef}
+        style={{ display: "block", width: "100%", height: "100%" }}
+      />
     </div>
   );
 }

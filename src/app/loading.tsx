@@ -10,18 +10,20 @@ export default function Loading() {
       <div className={LAYOUT.container}>
         <span className="sr-only">Loading</span>
 
-        {/* Hero shape */}
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          <div className="flex flex-col gap-6 md:col-span-7">
-            <div className="h-12 w-4/5 bg-paper-sunken md:h-16" />
-            <div className="h-12 w-3/5 bg-paper-sunken md:h-16" />
-            <div className="h-5 w-2/3 bg-paper-sunken" />
-            <div className="flex gap-4">
+        {/* Hero shape: name line, rule + role row, controls, card */}
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8">
+          <div className="flex flex-col md:col-span-6">
+            <div className="h-9 w-64 bg-paper-sunken md:h-12 md:w-80" />
+            <div className="mt-6 flex items-center gap-4">
+              <div className="h-1.5 w-14 bg-paper-sunken md:w-16" />
+              <div className="h-3 w-56 bg-paper-sunken" />
+            </div>
+            <div className="mt-7 flex gap-3 md:gap-4">
               <div className="h-11 w-32 rounded-pill bg-paper-sunken" />
-              <div className="h-11 w-36 rounded-pill bg-paper-sunken" />
+              <div className="h-11 w-44 rounded-pill bg-paper-sunken" />
             </div>
           </div>
-          <div className="aspect-[4/5] bg-paper-sunken md:col-span-5" />
+          <div className="aspect-[4/5] bg-paper-sunken md:col-span-5 md:col-start-8" />
         </div>
 
         {/* Compact stat strip shape: six cells, matching StatsStrip */}

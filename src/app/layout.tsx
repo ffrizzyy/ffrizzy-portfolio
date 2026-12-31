@@ -12,7 +12,7 @@ import { BackToTop } from "@/components/shared/BackToTop";
 import { IconProvider } from "@/components/shared/Icon";
 import { PageTexture } from "@/components/shared/PageTexture";
 import { LAYOUT, SITE } from "@/lib/constants";
-import "@/styles/globals.css";
+import "@/styles/theme.css";
 
 /**
  * Spec 2.3 and 2.14: three fonts, self-hosted at build by next/font, each

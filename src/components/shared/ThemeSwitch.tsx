@@ -41,7 +41,7 @@ export function ThemeSwitch() {
   useEffect(() => setMounted(true), []);
 
   // The selected segment is painted from `data-theme-choice` (see
-  // globals.css), which the pre-paint script writes. This keeps that attribute
+  // theme.css), which the pre-paint script writes. This keeps that attribute
   // in step when next-themes changes the theme from somewhere else, such as a
   // storage event in another tab.
   useEffect(() => {
