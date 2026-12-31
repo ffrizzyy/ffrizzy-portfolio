@@ -16,9 +16,9 @@ gsap.registerPlugin(useGSAP);
  * kept in sync with each other by hand. A timeline states the overlaps once, in
  * one place.
  *
- * The name words, rule and role line are separate elements, so each one
- * arrives in sequence: the name rises, the rule draws out across, and the role
- * line settles beside it before the controls land.
+ * The name words are separate elements so they arrive in sequence: the name
+ * lines rise one after the other, the two cards land beneath them, and the
+ * controls follow.
  *
  * ScrollTrigger has exactly one job here: the portrait drifts up slightly faster
  * than the page as the hero leaves. The rest of the page's scroll motion stays on
@@ -65,17 +65,16 @@ export function HeroIntro({ children, className }: { children: ReactNode; classN
             0.24,
           )
           .fromTo(
-            "[data-hero='rule']",
-            { scaleX: 0, transformOrigin: "left center", autoAlpha: 0 },
-            { scaleX: 1, autoAlpha: 1, duration: 0.7 },
-            0.3,
+            "[data-hero='namecard']",
+            { y: 26, scale: 0.985, autoAlpha: 0 },
+            { y: 0, scale: 1, autoAlpha: 1, duration: 0.95 },
+            0.32,
           )
-          .fromTo("[data-hero='role']", { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6 }, 0.4)
           .fromTo(
             "[data-hero='cta'] > *",
             { y: 14, autoAlpha: 0 },
             { y: 0, autoAlpha: 1, duration: 0.65, stagger: 0.07 },
-            0.52,
+            0.46,
           );
       });
 

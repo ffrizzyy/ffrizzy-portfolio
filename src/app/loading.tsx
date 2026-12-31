@@ -10,20 +10,23 @@ export default function Loading() {
       <div className={LAYOUT.container}>
         <span className="sr-only">Loading</span>
 
-        {/* Hero shape: name line, rule + role row, controls, card */}
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-8">
-          <div className="flex flex-col md:col-span-6">
-            <div className="h-9 w-64 bg-paper-sunken md:h-12 md:w-80" />
-            <div className="mt-6 flex items-center gap-4">
-              <div className="h-1.5 w-14 bg-paper-sunken md:w-16" />
-              <div className="h-3 w-56 bg-paper-sunken" />
-            </div>
-            <div className="mt-7 flex gap-3 md:gap-4">
-              <div className="h-11 w-32 rounded-pill bg-paper-sunken" />
-              <div className="h-11 w-44 rounded-pill bg-paper-sunken" />
-            </div>
+        {/* Hero shape: overlapping collage — two name lines, the two cards, hint, controls */}
+        <div className="mx-auto flex min-h-[calc(100dvh-76px)] w-full max-w-[72rem] flex-col justify-center lg:grid lg:content-center">
+          <div className="flex flex-col lg:col-start-1 lg:row-start-1">
+            <div className="h-9 w-32 bg-paper-sunken md:h-14 md:w-60" />
+            <div className="mt-2 h-9 w-28 bg-paper-sunken md:h-14 md:w-52" />
           </div>
-          <div className="aspect-[4/5] bg-paper-sunken md:col-span-5 md:col-start-8" />
+          <div className="mt-6 lg:col-start-1 lg:row-start-1 lg:mt-[calc(0.48*clamp(2rem,6vw,5rem))] lg:ml-[max(calc(3.69*clamp(2rem,6vw,5rem)_+_16px),18.5rem)] lg:w-fit">
+            <div className="flex items-center justify-center gap-3 sm:gap-5 lg:justify-start">
+              <div className="aspect-[4/5] w-[38%] max-w-[21rem] -rotate-[3deg] bg-paper-sunken lg:w-[22.5rem] lg:max-w-[min(22.5rem,32vw)]" />
+              <div className="aspect-[90/55] w-[45%] max-w-[24rem] translate-y-4 rotate-[3deg] bg-paper-sunken lg:-ml-[5.6rem] lg:w-[26rem] lg:max-w-[min(26rem,38vw)] lg:translate-y-10" />
+            </div>
+            <div className="mx-auto mt-3 h-2.5 w-20 bg-paper-sunken lg:mt-4" />
+          </div>
+          <div className="mt-8 flex gap-3 md:mt-10 md:gap-4 lg:col-start-1 lg:row-start-1 lg:mt-[calc(1.72*clamp(2rem,6vw,5rem)_+_32px)] lg:self-start">
+            <div className="h-11 w-32 rounded-pill bg-paper-sunken" />
+            <div className="h-11 w-32 rounded-pill bg-paper-sunken" />
+          </div>
         </div>
 
         {/* Compact stat strip shape: six cells, matching StatsStrip */}
