@@ -16,8 +16,8 @@ import { LAYOUT, SITE } from "@/lib/constants";
  *   block height 1.72em);
  * - the cards row is pushed right past FARREL's end and down ~0.48em, so the
  *   portrait's top-left corner tucks just past the end of "FARREL" near its
- *   baseline, while "FRIZZY" sits beside the portrait's slanted left edge —
- *   the cards interlock with the name block instead of sitting in a separate
+ *   baseline, while "FRIZZY" sits beside the portrait's slanted left edge.
+ *   The cards interlock with the name block instead of sitting in a separate
  *   right column. The row is never started further left than 18.5rem, which
  *   keeps the CTAs clear of the portrait's slanted left edge at the narrowest
  *   lg width;

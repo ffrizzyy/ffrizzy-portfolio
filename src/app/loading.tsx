@@ -10,7 +10,7 @@ export default function Loading() {
       <div className={LAYOUT.container}>
         <span className="sr-only">Loading</span>
 
-        {/* Hero shape: overlapping collage — two name lines, the two cards, hint, controls */}
+        {/* Hero shape: overlapping collage of two name lines, the two cards, hint and controls */}
         <div className="mx-auto flex min-h-[calc(100dvh-76px)] w-full max-w-[72rem] flex-col justify-center lg:grid lg:content-center">
           <div className="flex flex-col lg:col-start-1 lg:row-start-1">
             <div className="h-9 w-32 bg-paper-sunken md:h-14 md:w-60" />
