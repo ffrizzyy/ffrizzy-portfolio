@@ -12,15 +12,19 @@ export const buttonVariants = cva(
     "inline-flex select-none items-center justify-center gap-2 rounded-pill border-2 border-ink",
     "font-medium tracking-tight whitespace-nowrap",
     "transition-[box-shadow,transform,background-color,color] duration-200 ease-zine",
+    "focus-visible:outline-signal",
     "disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none",
   ].join(" "),
   {
     variants: {
       variant: {
-        // Dark mode swaps the shadow to signal through --shadow-color.
+        // The hard shadow tracks --shadow-color (ink on paper) rather than
+        // --hard-shadow, which dark mode points at the signal. On the periwinkle
+        // primary fill a signal shadow disappears into the fill; ink reads as
+        // cream in dark mode and stays a crisp offset.
         primary: [
-          "bg-signal text-on-signal shadow-hard",
-          "hover:shadow-[6px_6px_0_0_var(--shadow-color)]",
+          "bg-signal text-on-signal shadow-[4px_4px_0_0_var(--shadow-color)]",
+          "hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--shadow-color)]",
           "active:translate-y-px active:scale-[0.98] active:shadow-none",
         ].join(" "),
         secondary: [
@@ -35,6 +39,9 @@ export const buttonVariants = cva(
         ].join(" "),
       },
       size: {
+        // hero is the one call to action that steps up at lg, where the CTA
+        // row sits under the card pair as the last row of the hero stack.
+        hero: "h-11 px-6 text-[0.95rem] lg:h-14 lg:px-8 lg:text-[1.0625rem] lg:font-semibold",
         md: "h-11 px-6 text-[0.95rem]",
         sm: "h-9 px-4 text-sm",
         none: "h-auto p-0",

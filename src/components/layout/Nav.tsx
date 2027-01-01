@@ -283,7 +283,7 @@ export function Nav() {
                     <a
                       href={`mailto:${SITE.email}`}
                       onClick={() => setOpen(false)}
-                      className="flex min-h-[3rem] items-center justify-center gap-2 rounded-pill border-2 border-ink bg-signal px-5 text-[0.95rem] font-medium text-on-signal shadow-hard transition-[box-shadow,transform] duration-200 ease-zine hover:shadow-[6px_6px_0_0_var(--shadow-color)] active:translate-y-px active:shadow-none [@media(max-height:700px)]:min-h-11"
+                      className="flex min-h-[3rem] items-center justify-center gap-2 rounded-pill border-2 border-ink bg-signal px-5 text-[0.95rem] font-medium text-on-signal shadow-[4px_4px_0_0_var(--shadow-color)] transition-[box-shadow,transform] duration-200 ease-zine hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_var(--shadow-color)] active:translate-y-px active:shadow-none [@media(max-height:700px)]:min-h-11"
                     >
                       <Icon name="EnvelopeSimple" size={18} />
                       Email me

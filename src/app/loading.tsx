@@ -10,22 +10,19 @@ export default function Loading() {
       <div className={LAYOUT.container}>
         <span className="sr-only">Loading</span>
 
-        {/* Hero shape: overlapping collage of two name lines, the two cards, hint and controls */}
-        <div className="mx-auto flex min-h-[calc(100dvh-76px)] w-full max-w-[72rem] flex-col justify-center lg:grid lg:content-center">
-          <div className="flex flex-col lg:col-start-1 lg:row-start-1">
-            <div className="h-9 w-32 bg-paper-sunken md:h-14 md:w-60" />
-            <div className="mt-2 h-9 w-28 bg-paper-sunken md:h-14 md:w-52" />
-          </div>
-          <div className="mt-6 lg:col-start-1 lg:row-start-1 lg:mt-[calc(0.48*clamp(2rem,6vw,5rem))] lg:ml-[max(calc(3.69*clamp(2rem,6vw,5rem)_+_16px),18.5rem)] lg:w-fit">
-            <div className="flex items-center justify-center gap-3 sm:gap-5 lg:justify-start">
-              <div className="aspect-[4/5] w-[38%] max-w-[21rem] -rotate-[3deg] bg-paper-sunken lg:w-[22.5rem] lg:max-w-[min(22.5rem,32vw)]" />
-              <div className="aspect-[90/55] w-[45%] max-w-[24rem] translate-y-4 rotate-[3deg] bg-paper-sunken lg:-ml-[5.6rem] lg:w-[26rem] lg:max-w-[min(26rem,38vw)] lg:translate-y-10" />
+        {/* Hero shape: masthead over the overlapping collage of cards, hint and controls */}
+        <div className="mx-auto flex min-h-[calc(100dvh-76px)] w-full max-w-[min(72rem,90vw)] flex-col items-center justify-center [container-type:inline-size]">
+          <div className="h-[12.44cqw] w-full bg-paper-sunken" />
+          <div className="mt-6 w-full">
+            <div className="flex items-center justify-center gap-3 sm:gap-5 lg:gap-4">
+              <div className="aspect-[4/5] w-[38%] max-w-[21rem] -rotate-[3deg] bg-paper-sunken lg:w-[22rem] lg:max-w-[min(22rem,26vw,calc(80vh_-_68px_-_8.85rem_-_9.95cqw))]" />
+              <div className="aspect-[90/55] w-[45%] max-w-[24rem] rotate-[3deg] bg-paper-sunken lg:w-[25.3rem] lg:max-w-[min(25.3rem,30vw,calc(92vh_-_78.2px_-_10.1775rem_-_11.4425cqw))]" />
             </div>
             <div className="mx-auto mt-3 h-2.5 w-20 bg-paper-sunken lg:mt-4" />
           </div>
-          <div className="mt-8 flex gap-3 md:mt-10 md:gap-4 lg:col-start-1 lg:row-start-1 lg:mt-[calc(1.72*clamp(2rem,6vw,5rem)_+_32px)] lg:self-start">
-            <div className="h-11 w-32 rounded-pill bg-paper-sunken" />
-            <div className="h-11 w-32 rounded-pill bg-paper-sunken" />
+          <div className="mt-6 flex flex-wrap justify-center gap-3 md:gap-4">
+            <div className="h-11 w-40 rounded-pill bg-paper-sunken lg:h-14 lg:w-[11rem]" />
+            <div className="h-11 w-36 rounded-pill bg-paper-sunken lg:h-14 lg:w-[10.25rem]" />
           </div>
         </div>
 
